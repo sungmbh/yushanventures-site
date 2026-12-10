@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="AUMOVIO SE co-pace strategy playbook 2027-2028: innovation-to-revenue and order-first white-label adjacency plan." />
+  <meta name="theme-color" content="#faf9f6" />
+  <title>AUMOVIO SE | Innovation-to-Revenue & Order-First White-Label Playbook (2027–2028)</title>
+  <!-- Chosen Palette: Warm Alabaster & Deep Slate Executive Palette -->
+  <!-- Application Structure Plan: The SPA is structured into six executive decision modules designed around capital efficiency and organizational realism: (1) Financial Imperative, German Fixed-Cost Overhang & Four Immediate Actions (diagnosing AUMOVIO's 2.3% EBIT margin, €645M+ cash drag, and high-cost German R&D inertia), (2) Order-First Back-to-Back White-Label & German Cost Arbitrage Lab (an interactive unit-economics simulator and Chart.js comparison proving why selling to captive customers first and sourcing from Tier-2 ODMs post-PO outperforms both German in-house R&D and speculative inventory white-labeling), (3) Five Patterns & 19-Peer Global Benchmark Matrix, (4) Initiative Stress-Test Lab for co-pace's 4 active theses, (5) 10-Adjacency White-Space Bubble Matrix & Dossier Explorer, and (6) 2027–2028 Revenue Bridge & 90-Day Sprint Tracker. -->
+  <!-- Visualization & Content Choices: (1) Horizontal Bar Chart (Chart.js Canvas) comparing AUMOVIO segment EBIT margins against adjacent non-auto peers; (2) Interactive Unit-Economics Grouped Bar Chart (Chart.js Canvas) comparing In-House German R&D vs. Speculative Retail White-Label vs. Order-First Back-to-Back B2B White-Label; (3) Grouped Horizontal Bar Chart (Chart.js Canvas) showing Time-to-Revenue compression across the 4 active initiatives; (4) Doughnut Chart (Chart.js Canvas) showing humanoid BOM allocation (sensors at 4% vs. actuators at 60%); (5) Interactive Bubble Chart (Chart.js Canvas) mapping all 10 White-Space Adjacencies by speed-to-market vs. EBIT margin; (6) Stacked Bar Chart (Chart.js Canvas) modeling the €300M–€600M 2027–2028 run-rate bridge. All charts use Canvas with responsive containers; zero SVG or Mermaid JS used. -->
+  <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    body {
+      background-color: #faf9f6;
+      color: #1e293b;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 310px;
+      max-height: 380px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 350px;
+      }
+    }
+    .chart-container-tall {
+      position: relative;
+      width: 100%;
+      max-width: 760px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 360px;
+      max-height: 420px;
+    }
+    @media (min-width: 768px) {
+      .chart-container-tall {
+        height: 400px;
+      }
+    }
+    .card-surface {
+      background-color: #ffffff;
+      border: 1px solid #e7e5e4;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .pill-active {
+      background-color: #0f766e;
+      color: #ffffff;
+      border-color: #0f766e;
+    }
+    .pill-inactive {
+      background-color: #f5f5f4;
+      color: #44403c;
+      border-color: #d6d3d1;
+    }
+    .pill-inactive:hover {
+      background-color: #e7e5e4;
+    }
+
+    /* Anchor targets must clear the sticky header */
+    section[id] {
+      scroll-margin-top: 128px;
+    }
+    @media (min-width: 768px) {
+      section[id] {
+        scroll-margin-top: 76px;
+      }
+    }
+    /* Respect reduced-motion preferences (overrides .scroll-smooth and transitions) */
+    @media (prefers-reduced-motion: reduce) {
+      html.scroll-smooth {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+    /* Keyboard focus visibility for JS-rendered interactive cards */
+    .action-card:focus-visible, .opp-card:focus-visible {
+      outline: 2px solid #0f766e;
+      outline-offset: 2px;
+    }
+    /* Print / PDF export */
+    @media print {
+      header {
+        position: static !important;
+        backdrop-filter: none;
+      }
+      header nav {
+        display: none !important;
+      }
+      .card-surface, section > div {
+        box-shadow: none !important;
+      }
+      .card-surface, .chart-container, .chart-container-tall {
+        break-inside: avoid;
+      }
+      section[id] {
+        scroll-margin-top: 0;
+      }
+      a[href^="#"] {
+        color: inherit;
+        text-decoration: none;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-teal-100 selection:text-teal-900">
+  <noscript><div style="padding:12px 16px;background:#fef3c7;color:#78350f;font-size:13px;text-align:center;">This playbook is interactive and needs JavaScript for its charts, simulator and dossiers.</div></noscript>
+
+  <header class="sticky top-0 z-40 bg-[#faf9f6]/95 backdrop-blur border-b border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-2">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-900 text-amber-400 font-bold text-sm tracking-tight">AU</span>
+            <div>
+              <span class="font-bold text-slate-900 tracking-tight text-sm sm:text-base block leading-tight">AUMOVIO SE · co-pace Strategy</span>
+              <span class="text-[11px] text-stone-500 block leading-tight">2027–2028 Adjacency & Order-First White-Label Playbook</span>
+            </div>
+          </div>
+          <span class="md:hidden text-[11px] font-medium px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">CMD: Jun 22, 2027</span>
+        </div>
+        <nav class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 text-xs font-medium">
+          <a href="#imperative" class="px-2.5 py-1.5 rounded-md text-stone-700 hover:bg-stone-200/70 whitespace-nowrap transition">1. Mandate & Cost Reality</a>
+          <a href="#whitelabel-lab" class="px-2.5 py-1.5 rounded-md text-stone-700 hover:bg-stone-200/70 whitespace-nowrap transition">2. Order-First White-Label</a>
+          <a href="#benchmark" class="px-2.5 py-1.5 rounded-md text-stone-700 hover:bg-stone-200/70 whitespace-nowrap transition">3. 19-Peer Benchmark</a>
+          <a href="#stresstest" class="px-2.5 py-1.5 rounded-md text-stone-700 hover:bg-stone-200/70 whitespace-nowrap transition">4. 4-Thesis Stress-Test</a>
+          <a href="#whitespace" class="px-2.5 py-1.5 rounded-md text-stone-700 hover:bg-stone-200/70 whitespace-nowrap transition">5. Top 10 Adjacencies</a>
+          <a href="#playbook" class="px-2.5 py-1.5 rounded-md bg-teal-700 text-white hover:bg-teal-800 whitespace-nowrap transition">6. 90-Day Sprint</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-14">
+
+    <section id="imperative" class="space-y-6">
+      <div class="card-surface rounded-2xl p-6 sm:p-8 bg-gradient-to-br from-white via-[#fcfbf9] to-stone-100/70">
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span class="text-xs font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-200">Executive Mandate · Dec 2026 Assessment</span>
+          <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-900 border border-rose-200">Survival Filter: Zero German R&D Empire-Building</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight leading-tight">
+          Escaping AUMOVIO's Margin & German Fixed-Cost Trap Beyond Automotive
+        </h1>
+        <p class="mt-3 text-sm sm:text-base text-stone-700 max-w-4xl leading-relaxed">
+          Entering its second year post-spin-off from Continental AG (September 18, 2025), AUMOVIO faces an existential squeeze: shrinking group sales (-9.8% YoY), heavy cash restructuring outflows, and a high-cost German engineering/admin structure ill-suited for agile hardware competition. To survive and re-rate ahead of the June 22, 2027 Frankfurt CMD, co-pace must stop funding slow German hardware R&D and pivot to <strong>captive-channel commercialization and back-to-back Tier-2 ODM fulfillment</strong>.
+        </p>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-6">
+          <div class="p-4 rounded-xl bg-white border border-stone-200">
+            <div class="text-xs font-medium text-stone-500">9M 2026 Adj. Sales & EBIT</div>
+            <div class="mt-1 text-xl sm:text-2xl font-bold text-slate-900">€12.6B <span class="text-xs font-semibold text-rose-700">(-9.8% YoY, group)</span></div>
+            <div class="mt-1 text-xs text-stone-600">Adj. EBIT €294M (<strong>2.3%</strong> margin vs. 6.0%–8.0% target)</div>
+          </div>
+          <div class="p-4 rounded-xl bg-white border border-stone-200">
+            <div class="text-xs font-medium text-stone-500">German Cost & Restructuring Drag</div>
+            <div class="mt-1 text-xl sm:text-2xl font-bold text-rose-800">&gt;10,000 Cuts</div>
+            <div class="mt-1 text-xs text-stone-600">€295M 9M26 cash burn; approx. €125k/yr German FTE cost (internal estimate) vs. Asian ODMs</div>
+          </div>
+          <div class="p-4 rounded-xl bg-white border border-stone-200">
+            <div class="text-xs font-medium text-stone-500">Valuation Multiple Discount</div>
+            <div class="mt-1 text-xl sm:text-2xl font-bold text-slate-900">0.17x <span class="text-xs font-normal text-stone-500">Sales</span></div>
+            <div class="mt-1 text-xs text-stone-600">€2.9B–€3.3B cap vs. Magna (0.39x) & BorgWarner (0.70x), as of Dec 9</div>
+          </div>
+          <div class="p-4 rounded-xl bg-teal-950 text-white border border-teal-900">
+            <div class="text-xs font-medium text-teal-300">2028 Adjacency Bridge Target</div>
+            <div class="mt-1 text-xl sm:text-2xl font-bold text-white">€300M–€600M</div>
+            <div class="mt-1 text-xs text-teal-100">CapEx-light run-rate via existing assets & order-first white-label</div>
+          </div>
+        </div>
+
+        <div class="mt-5 p-4 rounded-xl bg-rose-50/70 border border-rose-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="text-xs font-bold uppercase tracking-wider text-rose-950">Organizational Diagnosis: Why Legacy German R&D Fails in Adjacencies</div>
+            <p class="text-xs text-stone-800 leading-relaxed">
+              Despite announcing 7,150 global cuts (2024) plus 3,000 R&D cuts (2025) across Nuremberg, Wetzlar, Babenhausen, Regensburg, and Frankfurt, AUMOVIO remains burdened by high German engineering overhead, strict works-council timelines, and a legacy instinct to engineer every subsystem in-house. Healthy competitors win by <strong>selling to their existing B2B customer base first and issuing back-to-back POs to nimble Tier-2 ODMs only after the order is won</strong>.
+            </p>
+          </div>
+          <div class="shrink-0 bg-white px-3.5 py-2.5 rounded-lg border border-rose-200 text-xs">
+            <div class="text-stone-500 text-[11px]">New Governance Rule</div>
+            <div class="font-bold text-rose-900">0 Net German Hardware FTEs</div>
+            <div class="text-stone-600 text-[11px]">Sell First → Back-to-Back Tier-2 PO</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-bold text-slate-900">Four Immediate Portfolio Actions</h2>
+            <span class="text-xs text-stone-500">Click card to inspect</span>
+          </div>
+          <div id="four-actions-list" class="space-y-2.5"></div>
+        </div>
+
+        <div class="lg:col-span-7 card-surface rounded-2xl p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">Internal Profit Concentration vs. Adjacent Peer Margins</h3>
+              <p class="text-xs text-stone-600 mt-0.5">
+                ANS (6.0% EBIT) subsidizes SAM (1.6%), UX (0.7%), and ACM (0.6%), while peers in industrial sensing, A&D, AI thermal, and aftermarket earn 4x–12x AUMOVIO's 2.3% blended margin.
+              </p>
+            </div>
+            <span class="text-[11px] font-semibold px-2 py-1 rounded bg-stone-100 text-stone-700 self-start">EBIT / Op. Margin (%)</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="marginComparisonChart" role="img" aria-label="Bar chart: EBIT and operating margins of AUMOVIO segments versus adjacent industry peers, in percent"></canvas>
+          </div>
+          <p class="mt-3 text-xs text-stone-500 border-t border-stone-100 pt-2.5">
+            <strong>Key Takeaway:</strong> Passenger-car recovery alone cannot close AUMOVIO's valuation discount. Monetizing AUMOVIO's captive B2B channels, USMCA/EU SMT lines, and Elektrobit/VDO software unlocks 15%–35%+ EBIT pools without greenfield CapEx.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="whitelabel-lab" class="space-y-6 pt-4 border-t border-stone-200">
+      <div class="max-w-4xl">
+        <span class="text-xs font-semibold uppercase tracking-wider text-teal-800">Commercial Arbitrage Mechanics · How Healthy Companies Execute White-Label</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Order-First Back-to-Back White-Labeling ("Sell First, Source Tier-2 Post-PO")</h2>
+        <p class="mt-2 text-sm sm:text-base text-stone-700 leading-relaxed">
+          There is a fundamental difference between <strong>speculative retail white-labeling</strong> (buying generic chargers upfront to sell under an unknown consumer brand—which fails) and <strong>Order-First Back-to-Back B2B White-Labeling</strong>. Healthy industrial leaders leverage their entrenched B2B customer MSAs, regulatory certification umbrella, and fleet/workshop network to <strong>win binding customer orders first</strong>, and only then issue back-to-back purchase orders to cost-efficient Tier-2 ODMs—bypassing German R&D burn and inventory risk completely.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+        <div class="card-surface rounded-xl p-4 border-l-4 border-l-slate-900">
+          <div class="text-[11px] font-bold text-stone-500 uppercase">Step 1 · Captive Channel Access</div>
+          <h3 class="text-sm font-bold text-slate-900 mt-1">Sell to Existing Customers First</h3>
+          <p class="mt-1.5 text-xs text-stone-600 leading-relaxed">Pitch turnkey depot chargers, edge IPCs, or sensor kits directly into AUMOVIO's entrenched channels (est. 300k+ VDO Fleet vehicles, est. 6,000+ ATE workshops, OEM dealer & EMS accounts) using existing Tier-1 vendor codes.</p>
+        </div>
+        <div class="card-surface rounded-xl p-4 border-l-4 border-l-teal-700">
+          <div class="text-[11px] font-bold text-teal-800 uppercase">Step 2 · Binding Order Trigger</div>
+          <h3 class="text-sm font-bold text-slate-900 mt-1">Zero Speculative Inventory</h3>
+          <p class="mt-1.5 text-xs text-stone-600 leading-relaxed">AUMOVIO commits €0 in speculative finished-goods inventory or greenfield tooling. Procurement is triggered strictly <em>after</em> securing a binding customer PO and deposit.</p>
+        </div>
+        <div class="card-surface rounded-xl p-4 border-l-4 border-l-amber-600">
+          <div class="text-[11px] font-bold text-amber-800 uppercase">Step 3 · Back-to-Back Tier-2 ODM</div>
+          <h3 class="text-sm font-bold text-slate-900 mt-1">Source Cost-Competitive Hardware</h3>
+          <p class="mt-1.5 text-xs text-stone-600 leading-relaxed">Issue a back-to-back PO to a pre-qualified Tier-2 ODM (e.g., Zerova/Phihong, Delta, LITE-ON, Advantech) for proven, UL/CE-certified base hardware—eliminating 18–24 months of high-cost German R&D.</p>
+        </div>
+        <div class="card-surface rounded-xl p-4 border-l-4 border-l-indigo-700">
+          <div class="text-[11px] font-bold text-indigo-800 uppercase">Step 4 · Software & Compliance Wrapper</div>
+          <h3 class="text-sm font-bold text-slate-900 mt-1">Lock In Margin & Retention</h3>
+          <p class="mt-1.5 text-xs text-stone-600 leading-relaxed">Wrap the Tier-2 hardware with VDO Fleet OCPP SaaS, Elektrobit EU CRA cyber maintenance, and local ATE field service—turning a 15% hardware spread into a 20%–26% blended EBIT stream.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-5 card-surface rounded-2xl p-5 sm:p-6 space-y-4 bg-stone-50/70">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">Interactive Unit-Economics & Headcount Simulator</h3>
+            <p class="text-xs text-stone-600 mt-0.5">Test how Order-First Back-to-Back White-Labeling reshapes AUMOVIO's P&L compared to in-house German hardware engineering.</p>
+          </div>
+
+          <div class="space-y-3 text-xs">
+            <div>
+              <div class="flex justify-between font-semibold text-slate-800 mb-1">
+                <span>Target Annual B2B Order Book (€M)</span>
+                <span id="sim-vol-val" class="text-teal-800 font-bold">€60M</span>
+              </div>
+              <input id="sim-vol" aria-label="Target annual B2B order book in millions of euros" type="range" min="20" max="150" step="10" value="60" class="w-full accent-teal-700 cursor-pointer" />
+            </div>
+
+            <div>
+              <div class="flex justify-between font-semibold text-slate-800 mb-1">
+                <span>VDO / Elektrobit SaaS & Service Attach (%)</span>
+                <span id="sim-saas-val" class="text-teal-800 font-bold">20%</span>
+              </div>
+              <input id="sim-saas" aria-label="VDO and Elektrobit SaaS and service attach rate in percent" type="range" min="0" max="40" step="5" value="20" class="w-full accent-teal-700 cursor-pointer" />
+            </div>
+
+            <div>
+              <div class="flex justify-between font-semibold text-slate-800 mb-1">
+                <span>Tier-2 ODM Hardware Pass-Through Spread (%)</span>
+                <span id="sim-spread-val" class="text-teal-800 font-bold">16%</span>
+              </div>
+              <input id="sim-spread" aria-label="Tier-2 ODM hardware pass-through spread in percent" type="range" min="10" max="24" step="2" value="16" class="w-full accent-teal-700 cursor-pointer" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-stone-200 text-xs" id="sim-kpi-cards"></div>
+        </div>
+
+        <div class="lg:col-span-7 card-surface rounded-2xl p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">Fulfillment Model Comparison: EBIT Margin & Working Capital Risk</h3>
+              <p class="text-xs text-stone-600">Comparing Legacy German In-House R&D vs. Speculative Retail White-Label vs. Order-First Back-to-Back B2B White-Label.</p>
+            </div>
+          </div>
+          <div class="chart-container">
+            <canvas id="whiteLabelModelChart" role="img" aria-label="Bar chart comparing EBIT margin and working capital risk across three fulfillment models: German in-house R&D, speculative retail white-label, and order-first back-to-back white-label"></canvas>
+          </div>
+          <p class="mt-3 text-xs text-stone-500 border-t border-stone-100 pt-2.5">
+            <strong>Strategic Conclusion:</strong> In-house German R&D burns €12M–€18M/yr in fixed engineering payroll before selling a single unit, while speculative retail white-label locks up €15M+ in unsold inventory. Order-first back-to-back white-label delivers immediate positive EBIT with near-zero inventory risk.
+          </p>
+        </div>
+      </div>
+
+      <div class="card-surface rounded-2xl p-5 sm:p-6">
+        <h3 class="text-base font-bold text-slate-900 mb-3">Where AUMOVIO Can Immediately Deploy Order-First Back-to-Back White-Labeling</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="p-4 rounded-xl bg-stone-50 border border-stone-200">
+            <div class="font-bold text-teal-900">1. VDO Charge B2B Fleet & Bus Depots</div>
+            <p class="mt-1 text-stone-700 leading-relaxed"><strong>Captive Customer:</strong> est. 300,000+ VDO Fleet commercial vehicles & ASEAN bus/port operators.<br><strong>Tier-2 ODM Source:</strong> Zerova (Phihong), Delta, or Starcharge DC depot chargers.<br><strong>Value Capture:</strong> 15%–18% hardware spread + VDO Fleet OCPP energy SaaS + ATE depot maintenance.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-stone-50 border border-stone-200">
+            <div class="font-bold text-teal-900">2. EU CRA-Certified Industrial Edge Gateways</div>
+            <p class="mt-1 text-stone-700 leading-relaxed"><strong>Captive Customer:</strong> European factory/logistics automation accounts facing Dec 2027 EU CRA enforcement.<br><strong>Tier-2 ODM Source:</strong> Advantech or AAEON ruggedized industrial box PCs.<br><strong>Value Capture:</strong> Pre-flashed Elektrobit IEC 61508 SIL 2 Linux + 15-yr CVE patch subscription (65%–80% software GM).</p>
+          </div>
+          <div class="p-4 rounded-xl bg-stone-50 border border-stone-200">
+            <div class="font-bold text-teal-900">3. Off-Highway & Port Retrofit Safety Bundles</div>
+            <p class="mt-1 text-stone-700 leading-relaxed"><strong>Captive Customer:</strong> Agricultural, mining, and port fleet operators upgrading brownfield equipment.<br><strong>Tier-2 ODM Source:</strong> Ruggedized third-party LiDAR/compute boxes paired with AUMOVIO ARS540 radar & ProViu cameras.<br><strong>Value Capture:</strong> Turnkey BOM margin without building low-volume compute/LiDAR hardware in Germany.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="benchmark" class="space-y-6 pt-4 border-t border-stone-200">
+      <div class="max-w-4xl">
+        <span class="text-xs font-semibold uppercase tracking-wider text-teal-800">Global Peer Intelligence · 2024–2026</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Five Patterns of Capital-Efficient Diversification & 19-Peer Benchmark</h2>
+        <p class="mt-2 text-sm sm:text-base text-stone-700 leading-relaxed">
+          This section synthesizes capital allocation outcomes across 18 global automotive Tier-1 suppliers and sensor comparator Sensata Technologies. Explore the five repeatable patterns separating high-ROIC winners from costly write-downs, compare regional execution archetypes, and filter the full 19-company benchmark matrix by region or commercial status.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-3" id="patterns-grid"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 card-surface rounded-2xl p-5">
+          <h3 class="text-base font-bold text-slate-900 mb-3">Regional Diversification Archetypes</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
+              <div class="font-bold text-slate-900 flex items-center justify-between">
+                <span>🇺🇸 North America (Aptiv, BorgWarner, Magna, Sensata)</span>
+                <span class="text-teal-700 font-semibold">6–18 mo</span>
+              </div>
+              <p class="mt-1.5 text-stone-600 leading-relaxed">Enforces 15%+ ROIC hurdles, spins off low-margin harnesses (Aptiv/Versigent), uses existing plants (Magna) or exclusive channel partners (BorgWarner/Endeavour) for rapid cash flow.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
+              <div class="font-bold text-slate-900 flex items-center justify-between">
+                <span>🇨🇳 China (Sanhua, Tuopu, Joyson, Desay SV)</span>
+                <span class="text-amber-800 font-semibold">Split Speed/Risk</span>
+              </div>
+              <p class="mt-1.5 text-stone-600 leading-relaxed">Unmatched engineering speed and real AI liquid-cooling scale (Sanhua approx. $471M FY26E DC/ESS, estimate), but building multi-billion-RMB robotics factories ahead of proven end-demand.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
+              <div class="font-bold text-slate-900 flex items-center justify-between">
+                <span>🇪🇺 Europe (ZF, Bosch, Schaeffler, Valeo, MAHLE, FORVIA)</span>
+                <span class="text-slate-700 font-semibold">Hardware/RF Edge</span>
+              </div>
+              <p class="mt-1.5 text-stone-600 leading-relaxed">Strong defense RF, thermal, and precision mechanics (ZF-HENSOLDT, Valeo-Harmattan, MAHLE 4-mo Infineon sprint), weighed down by German restructuring and legacy H2/shuttle write-downs.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
+              <div class="font-bold text-slate-900 flex items-center justify-between">
+                <span>🇯🇵🇰🇷 Japan & Korea (DENSO, Aisin, Mobis, HL Mando)</span>
+                <span class="text-stone-600 font-semibold">2030–2040 Horizon</span>
+              </div>
+              <p class="mt-1.5 text-stone-600 leading-relaxed">Favors M&A-heavy AgTech (DENSO), captive group humanoids (Mobis/Atlas), and residential SOFCs—horizons too slow for AUMOVIO's 6–24 month cash mandate.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 card-surface rounded-2xl p-5 bg-rose-50/40 border-rose-200/80">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-base">⚠️</span>
+            <h3 class="text-base font-bold text-rose-950">Post-Mortem: Why Tier-1 Ventures Fail</h3>
+          </div>
+          <p class="text-xs text-stone-700 mb-3 leading-relaxed">
+            Every major 2024–2026 write-down—including AUMOVIO's own June 2026 wind-down of standalone cyber unit <strong>PlaxidityX</strong> (145 layoffs)—traced to greenfield R&D bets, complex JVs, or operator liability:
+          </p>
+          <ul class="space-y-2 text-xs text-stone-800">
+            <li class="flex justify-between gap-2 border-b border-rose-200/60 pb-1.5">
+              <span><strong>BorgWarner EV Charging Exit:</strong> Impairments, primarily PowerDrive goodwill (2024)</span>
+              <span class="font-bold text-rose-800 shrink-0">$577M</span>
+            </li>
+            <li class="flex justify-between gap-2 border-b border-rose-200/60 pb-1.5">
+              <span><strong>Aptiv Motional Stake Cut:</strong> Non-cash gain on reduced JV stake (Q1 2024)</span>
+              <span class="font-bold text-teal-800 shrink-0">$641M gain</span>
+            </li>
+            <li class="flex justify-between gap-2 border-b border-rose-200/60 pb-1.5">
+              <span><strong>Aptiv Wind River:</strong> Goodwill write-down</span>
+              <span class="font-bold text-rose-800 shrink-0">$648M</span>
+            </li>
+            <li class="flex justify-between gap-2 border-b border-rose-200/60 pb-1.5">
+              <span><strong>Bosch Stationary SOFC Halt:</strong> Reversed plan after China JV stall</span>
+              <span class="font-bold text-rose-800 shrink-0">€400M / 550 jobs</span>
+            </li>
+            <li class="flex justify-between gap-2 border-b border-rose-200/60 pb-1.5">
+              <span><strong>FORVIA Symbio H2 Write-Down:</strong> Stellantis H2 halt</span>
+              <span class="font-bold text-rose-800 shrink-0">€209M</span>
+            </li>
+            <li class="flex justify-between gap-2">
+              <span><strong>ZF Shuttle Exit & DENSO ROHM Bid:</strong> Closed Mar 2026 / Withdrawn</span>
+              <span class="font-bold text-rose-800 shrink-0">Terminated</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card-surface rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Global Tier-1 Competitor Diversification Matrix (19 Companies)</h3>
+            <p class="text-xs text-stone-600">Distinguishes [Confirmed Awards/Revenue] from [Pipelines/Pilots] and [Retreats]. Filter by region, status, or keyword.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="peer-region-filter" aria-label="Filter peer companies by region" class="text-xs rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-slate-800 font-medium focus:outline-none focus:border-teal-700">
+              <option value="ALL">All Regions (19)</option>
+              <option value="Europe">Europe (6)</option>
+              <option value="North America">North America (5)</option>
+              <option value="Japan & Korea">Japan & Korea (5)</option>
+              <option value="China">China (4)</option>
+            </select>
+            <select id="peer-status-filter" aria-label="Filter peer companies by commercial status" class="text-xs rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-slate-800 font-medium focus:outline-none focus:border-teal-700">
+              <option value="ALL">All Commercial Statuses</option>
+              <option value="Confirmed">Confirmed Scale / Awards</option>
+              <option value="Pilot">Pipeline / Early Batch</option>
+              <option value="Retreat">Notable Retreat / Prune</option>
+            </select>
+            <input id="peer-search" type="text" aria-label="Search peer companies by keyword" placeholder="Search company, tech, vertical..." class="text-xs rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-slate-800 w-48 focus:outline-none focus:border-teal-700" />
+          </div>
+        </div>
+
+        <div class="overflow-x-auto border border-stone-200 rounded-xl">
+          <table class="min-w-full divide-y divide-stone-200 text-xs">
+            <thead class="bg-stone-100 text-stone-700 font-semibold">
+              <tr>
+                <th class="px-3.5 py-2.5 text-left">Company & Scale</th>
+                <th class="px-3.5 py-2.5 text-left">Adjacent Verticals</th>
+                <th class="px-3.5 py-2.5 text-left">Repurposed Auto Tech & GTM</th>
+                <th class="px-3.5 py-2.5 text-left">Confirmed Revenue / Orders / Retreats</th>
+              </tr>
+            </thead>
+            <tbody id="peer-table-body" class="divide-y divide-stone-200 bg-white"></tbody>
+          </table>
+        </div>
+        <div class="flex items-center justify-between text-xs text-stone-500">
+          <span id="peer-count-label">Showing 19 of 19 benchmarked suppliers</span>
+          <span>Data verified through December 2026 primary IR & regulatory filings</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="stresstest" class="space-y-6 pt-4 border-t border-stone-200">
+      <div class="max-w-4xl">
+        <span class="text-xs font-semibold uppercase tracking-wider text-amber-800">co-pace Venture Portfolio Audit</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Stress-Test of AUMOVIO's Four Active Exploratory Theses</h2>
+        <p class="mt-2 text-sm sm:text-base text-stone-700 leading-relaxed">
+          Testing co-pace's four active exploratory initiatives against peer unit economics, German R&D cost constraints, and real-world qualification cycles shows that three require immediate structural redirection, while the Taiwan AI data center thesis should be broadened into a faster Tier-2 sensing and USMCA manufacturing wedge. Select any initiative below to inspect its structural bottleneck and recommended business-model adjustment.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="thesis-selector-grid"></div>
+
+      <div id="thesis-detail-panel" class="card-surface rounded-2xl p-6 sm:p-7"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 card-surface rounded-2xl p-5 sm:p-6">
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">Time-to-Revenue Compression: Current vs. Adjusted Strategy</h3>
+          <p class="text-xs text-stone-600 mt-0.5 mb-3">
+            Maximum months to first material commercial revenue before and after pivoting channels, scope, and order-first fulfillment.
+          </p>
+          <div class="chart-container">
+            <canvas id="timelineCompressionChart" role="img" aria-label="Horizontal bar chart: time to first revenue in months for the four active theses, current versus adjusted strategy"></canvas>
+          </div>
+          <p class="mt-3 text-xs text-stone-500 border-t border-stone-100 pt-2.5">
+            <strong>Key Takeaway:</strong> Avoiding direct hyperscaler AVL queues, bipedal humanoid volume delays, speculative retail charger inventory, and open-road robotaxi licensing cuts average time-to-revenue by more than 55%.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 card-surface rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">Why Bipedal Humanoids Fail AUMOVIO's 24-Mo Mandate</h3>
+            <p class="text-xs text-stone-600 mt-0.5 mb-3">
+              Target 2030 Humanoid BOM ($17,000, BofA) across just 13,318 units shipped globally in 2025 (Omdia). Sensing is only ~4% (~$680/unit).
+            </p>
+            <div class="chart-container">
+              <canvas id="humanoidBomChart" role="img" aria-label="Doughnut chart: 2030 humanoid robot bill-of-materials allocation, actuators about 60 percent, sensors about 4 percent"></canvas>
+            </div>
+          </div>
+          <p class="mt-3 text-xs text-stone-500 border-t border-stone-100 pt-2.5">
+            <strong>Key Takeaway:</strong> Actuators absorb ~60% of BOM (where Chinese prices fell an estimated 75% and OEMs vertically integrate). Pivoting to Heavy AMRs, Cobots & Quadrupeds unlocks immediate 4D radar, dry holding brake, and SIL 2 OS revenue.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="whitespace" class="space-y-6 pt-4 border-t border-stone-200">
+      <div class="max-w-4xl">
+        <span class="text-xs font-semibold uppercase tracking-wider text-teal-800">Platform Recombination · White-Space Ranking</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">10 High-Conviction Net-New Businesses Built on Existing Assets</h2>
+        <p class="mt-2 text-sm sm:text-base text-stone-700 leading-relaxed">
+          Converting AUMOVIO's asset base into 6-to-24-month revenue requires pairing existing automotive hardware, certified software, and regional SMT/sensor factories—or order-first back-to-back Tier-2 ODM fulfillment—against hard 2026–2027 regulatory deadlines, AI power constraints, tariff shifts, and allied defense procurement. Click any bubble on the chart or filter the ranked opportunity cards below.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 card-surface rounded-2xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">Speed-to-Market vs. EBIT Margin Potential (Ranks #1–#10)</h3>
+              <p class="text-xs text-stone-600">X-Axis: Midpoint Time-to-Revenue (Months) · Y-Axis: Target EBIT Margin (%) · Click any bubble to inspect</p>
+            </div>
+            <div class="flex items-center gap-3 text-[11px] font-medium">
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-teal-600 inline-block"></span> &lt;12 Mo Quick-Win</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-600 inline-block"></span> 12–24 Mo Platform</span>
+            </div>
+          </div>
+          <div class="chart-container-tall">
+            <canvas id="whitespaceBubbleChart" role="img" aria-label="Bubble chart: ten white-space adjacencies mapped by months to revenue on the horizontal axis and target EBIT margin on the vertical axis"></canvas>
+          </div>
+          <p class="mt-3 text-xs text-stone-500 border-t border-stone-100 pt-2.5">
+            <strong>Sweet Spot (Top-Left Quadrant):</strong> Elektrobit Industrial CRA Linux (#4), Utility/AI BBU Safety Sensing (#1), and VDO Fleet/Order-First Charge SaaS (#6) deliver 18%–35%+ EBIT margins within 6–12 months using minimal NRE.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 card-surface rounded-2xl p-5 sm:p-6 bg-stone-50/70" id="selected-opportunity-spotlight"></div>
+      </div>
+
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-1.5 text-xs font-medium" id="ba-filter-bar">
+            <button data-ba="ALL" aria-pressed="true" class="ba-btn pill-active px-3 py-1.5 rounded-lg border transition">All 10 Opportunities</button>
+            <button data-ba="SAM" aria-pressed="false" class="ba-btn pill-inactive px-3 py-1.5 rounded-lg border transition">SAM / PSS</button>
+            <button data-ba="ANS" aria-pressed="false" class="ba-btn pill-inactive px-3 py-1.5 rounded-lg border transition">ANS / EMS</button>
+            <button data-ba="ACM" aria-pressed="false" class="ba-btn pill-inactive px-3 py-1.5 rounded-lg border transition">ACM Radar/AD</button>
+            <button data-ba="Elektrobit" aria-pressed="false" class="ba-btn pill-inactive px-3 py-1.5 rounded-lg border transition">Elektrobit</button>
+            <button data-ba="VDO" aria-pressed="false" class="ba-btn pill-inactive px-3 py-1.5 rounded-lg border transition">VDO / ATE</button>
+            <button data-ba="UX" aria-pressed="false" class="ba-btn pill-inactive px-3 py-1.5 rounded-lg border transition">UX Displays</button>
+          </div>
+          <span class="text-xs text-stone-500">Click any card to load full buyer & regulatory dossier above</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="opportunities-grid"></div>
+      </div>
+    </section>
+
+    <section id="playbook" class="space-y-6 pt-4 border-t border-stone-200">
+      <div class="max-w-4xl">
+        <span class="text-xs font-semibold uppercase tracking-wider text-teal-800">Execution Architecture · Jan–Jun 2027</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">co-pace 2027–2028 Portfolio Bridge & 90-Day Action Sprint</h2>
+        <p class="mt-2 text-sm sm:text-base text-stone-700 leading-relaxed">
+          Operating within AUMOVIO's post-spin-off capital discipline (CapEx &lt;5% of sales; R&D &lt;10% by 2027; zero net German hardware FTE expansion), co-pace should organize into three Quick-Win Wedges (&lt;12 months) and three Platform Bets (12–24 months), dividing execution between Taiwan/APAC ecosystem partners and EU/NA industrial assets ahead of the June 22, 2027 Frankfurt Capital Markets Day.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-6 card-surface rounded-2xl p-5 sm:p-6">
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">2027–2028 Target Revenue Run-Rate Bridge (€M)</h3>
+          <p class="text-xs text-stone-600 mt-0.5 mb-3">
+            Planning run-rate ranges across the 3 Quick-Win Wedges (€105M–€230M) and 3 Platform Bets (€215M–€410M), supporting a €300M–€600M CMD bridge.
+          </p>
+          <div class="chart-container">
+            <canvas id="runRateBridgeChart" role="img" aria-label="Stacked bar chart: 2027 to 2028 target revenue run-rate bridge in millions of euros"></canvas>
+          </div>
+          <p class="mt-3 text-xs text-stone-500 border-t border-stone-100 pt-2.5">
+            <strong>Capital Discipline:</strong> Total combined planning run-rate reaches €320M (conservative) to €640M (upside) while enforcing BorgWarner's 15% ROIC hurdle and order-first back-to-back Tier-2 ODM fulfillment.
+          </p>
+        </div>
+
+        <div class="lg:col-span-6 card-surface rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">Regional Execution Split</h3>
+              <p class="text-xs text-stone-600">Toggle between Taiwan/APAC ecosystem and EU/North America industrial plays</p>
+            </div>
+            <div class="inline-flex rounded-lg border border-stone-300 p-0.5 bg-stone-100 text-xs font-medium">
+              <button id="geo-btn-apac" aria-pressed="true" class="px-3 py-1 rounded-md bg-white text-slate-900 shadow-sm transition">Taiwan & APAC</button>
+              <button id="geo-btn-euna" aria-pressed="false" class="px-3 py-1 rounded-md text-stone-600 hover:text-slate-900 transition">Europe & N. America</button>
+            </div>
+          </div>
+          <div id="geo-execution-panel" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <div class="card-surface rounded-2xl p-6 sm:p-7">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900">Phased 30 / 60 / 90-Day Execution Sprint (Q1 2027)</h3>
+            <p class="text-xs text-stone-600 mt-0.5">Concrete governance, engineering, and commercial milestones leading into AUMOVIO's June 22, 2027 Capital Markets Day in Frankfurt.</p>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <span class="px-2.5 py-1 rounded-full bg-teal-50 text-teal-900 border border-teal-200 font-semibold" id="sprint-progress-badge">0 / 9 Milestones Checked</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="sprint-grid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-stone-200 bg-white mt-12 py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500">
+      <span>AUMOVIO SE · co-pace Innovation-to-Revenue & Order-First White-Label Playbook (2027–2028)</span>
+      <span>Interactive Strategy Synthesis · Grounded in 19-Peer Benchmark & Primary Regulatory Filings</span>
+    </div>
+  </footer>
+
+  <script>
+    function wrapLabel(str, maxLen = 16) {
+      if (!str || str.length <= maxLen) return str;
+      const words = str.split(' ');
+      const lines = [];
+      let current = '';
+      for (const word of words) {
+        if ((current + ' ' + word).trim().length <= maxLen) {
+          current = (current + ' ' + word).trim();
+        } else {
+          if (current) lines.push(current);
+          current = word;
+        }
+      }
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    const fourActionsData = [
+      {
+        id: 'act1',
+        badge: 'SCALE & BROADEN',
+        badgeColor: 'bg-teal-100 text-teal-900 border-teal-200',
+        icon: '⚡',
+        title: '1. Taiwan AI Data Center Ecosystem',
+        summary: 'Sell PSS 800V–1,000V current, isolation & thermal-runaway modules Tier-2 inside Taiwanese power/BBU ODMs + bundle ANS Mexico/Texas USMCA PCBA capacity.',
+        detail: 'Bypass 12–24+ month direct NVIDIA RVL/AVL valve queues. Drop ASIL-D CSM/HVSU sensors directly into Delta, LITE-ON, AES-KY, and Simplo 800V power/BBU racks while offering tariff-shielded USMCA SMT capacity in Guadalajara, Aguascalientes, and New Braunfels, TX.'
+      },
+      {
+        id: 'act2',
+        badge: 'PIVOT',
+        badgeColor: 'bg-amber-100 text-amber-900 border-amber-200',
+        icon: '🤖',
+        title: '2. Robotics: Humanoids → AMRs, Cobots & Quadrupeds',
+        summary: 'De-prioritize low-volume bipedal humanoids (13,318 units in 2025; ~4% sensing BOM) and pivot to commercial heavy AMRs, cobots, and quadrupeds.',
+        detail: 'Keep humanoids solely as a zero-CapEx FLEXOO tactile-skin option. Target immediate commercial revenue in heavy outdoor AMRs, cobots (21.5% CAGR), and quadrupeds using ACM 4D radar, SAM fail-safe holding brakes, FLEXOO collision skins, and Elektrobit SIL 2 Linux.'
+      },
+      {
+        id: 'act3',
+        badge: 'ORDER-FIRST WHITE-LABEL',
+        badgeColor: 'bg-rose-100 text-rose-900 border-rose-200',
+        icon: '🔋',
+        title: '3. EV Charging: Order-First B2B White-Label + MCS Tier-2',
+        summary: 'Kill speculative consumer chargers; sell B2B depot chargers to captive VDO/OEM fleet customers FIRST and buy back-to-back from Tier-2 ODMs post-order.',
+        detail: 'Speculative public chargers earn <15% GM at 10%–15% utilization. Instead, execute Order-First Back-to-Back White-Labeling: win binding depot POs from captive VDO Fleet (>300k vehicles) & ASEAN transit accounts first, issue back-to-back POs to Tier-2 ODMs (Zerova/Delta) post-order (zero German R&D, zero unsold inventory), and attach VDO Fleet SaaS.'
+      },
+      {
+        id: 'act4',
+        badge: 'NARROW & RESTRUCTURE',
+        badgeColor: 'bg-indigo-100 text-indigo-900 border-indigo-200',
+        icon: '🚐',
+        title: '4. Korean Robotaxi: Aurora-Style HaaS Retrofit',
+        summary: 'Narrow strictly to an upfront-NRE, zero-fleet-equity Hardware-as-a-Service (HaaS) retrofit kit modeled on AUMOVIO’s Aurora trucking deal.',
+        detail: 'Reject open-road passenger robotaxi equity and tort liability (avoiding Aptiv Motional / ZF shuttle losses). Supply a turnkey L4 Retrofit Kit (4D radar, XELVE HPC, dry brake DBS C, Elektrobit OS + VDO Fleet Cloud) with 100% upfront NRE for geofenced UAE/Singapore shuttles.'
+      }
+    ];
+
+    const patternsData = [
+      {
+        num: '01',
+        title: 'Order-First Captive Channels Over Speculative Brands',
+        stat: '€0 Inv. Risk',
+        desc: 'Sell to captive B2B customers first and issue back-to-back Tier-2 ODM POs post-order (or sell via Endeavour/HENSOLDT). Zero retail CPO losses.'
+      },
+      {
+        num: '02',
+        title: 'CapEx-Light & Zero German Headcount Arbitrage',
+        stat: '3.5%–4% CapEx',
+        desc: 'Magna scales $700M to $2B+ using existing plants; MAHLE prototyped Infineon DC cooling in 4 months without adding high-cost German R&D staff.'
+      },
+      {
+        num: '03',
+        title: 'Prune Commodity & Bloated Hardware Units',
+        stat: '18.4% EBITDA',
+        desc: 'New Aptiv spun off $8.6B Versigent harnesses to unlock >$3B non-auto growth; Mobis, FORVIA & Lear are divesting low-margin units.'
+      },
+      {
+        num: '04',
+        title: 'Monetize Regulatory & Tariff Cliffs',
+        stat: '2026–27 Mandates',
+        desc: 'UL 9540A Ed. 6 (Jan 2027), EU CRA (Sep 2026/Dec 2027), LCV tachographs (Jul 2026), and USMCA audits force immediate orders.'
+      },
+      {
+        num: '05',
+        title: 'Attach Software & Aftermarket Wrapper',
+        stat: '15%–29% EBIT',
+        desc: 'Wrap Tier-2 or existing hardware with Elektrobit SIL 2 Linux and VDO Fleet / ATE workshop networks to block Asian price deflation.'
+      }
+    ];
+
+    const peerData = [
+      { name: 'ZF Friedrichshafen', region: 'Europe', scale: '€38.8B FY25 (4.5% EBIT)', verticals: 'C-UAS Radars, Armored Defense, Off-Highway, Marine, Rail', techGtm: 'High-freq RF lines → Spexer C-UAS radar contract mfg for HENSOLDT (IP stays w/ prime)', outcome: '[Confirmed Award] HENSOLDT Spexer pact (Nov 18, 2026). Retreat: Ended shuttles Mar 2026; selling ADAS to Harman.', status: 'Confirmed' },
+      { name: 'Schaeffler (incl. Vitesco)', region: 'Europe', scale: '€23.5B FY25 (B&IS 8.9%, VLS 15.1%)', verticals: 'Humanoid Robotics ("5th Div"), Defense, Industrial, Wind', techGtm: 'Vitesco e-motors + bearings/gears → rotary/linear actuators (~50% humanoid BOM); ~45 OEMs', outcome: '[Pipeline] 32 sample + 1 serial order (Feb 2026); ~€400M order book pipeline; cutting ~3,460 jobs.', status: 'Pilot' },
+      { name: 'Bosch Mobility / Group', region: 'Europe', scale: '€91.0B Group (2.0% EBIT); Mobility €55.8B', verticals: 'PEM Electrolyzers, HVAC/Heat Pumps, Robotics MEMS/OS', techGtm: 'Fuel cells → 1.25 MW Hybrion PEM stacks; Reutlingen MEMS + ctrlX OS; $8B JCI HVAC M&A', outcome: '[Confirmed Orders] 100 MW PEM stack pre-orders; Energy/Bldg +52% H1 26. Retreat: Halted stationary SOFC (€400M plan).', status: 'Confirmed' },
+      { name: 'MAHLE', region: 'Europe', scale: '€11.3B FY25 (3.9% Adj. EBIT)', verticals: 'Stationary BESS Cooling, AI Data Center Cooling, MCS Coolers', techGtm: 'E-bus cooling → 42 kW BESS cooler; EV cold plates → Infineon board cooler via idle auto lines', outcome: '[Confirmed Award] BESS cooler SOP 2026; Infineon DC cooling prototype built in 4 months (Jul 2026).', status: 'Confirmed' },
+      { name: 'Valeo', region: 'Europe', scale: '€20.9B FY25 (H1 26 5.0% Op Margin)', verticals: 'AI Data Center Liquid Cooling, Sovereign Defense Drone Motors', techGtm: 'Brazed Al heat exchangers → ZutaCore/OVHcloud cooling; rare-earth-free drone motors in France', outcome: '[Confirmed Awards] 4-yr ZutaCore cooling pact; Harmattan AI drone motors (SOP early 2027 at Sainte-Florine).', status: 'Confirmed' },
+      { name: 'FORVIA (Faurecia + HELLA)', region: 'Europe', scale: '€26.2B FY25 (6.0% H1 Op Margin)', verticals: 'Off-Highway (Ag, Construction, Mining), Commercial Vehicles', techGtm: 'LED lighting, CIPOS sensors & ergonomic seats via Lifecycle Solutions BG + HELLA Special OE', outcome: '[Confirmed Revenue] Lifecycle Solutions 9M 2026 €770M (+4.8% org); Spring 2027 launches. Retreat: €209M Symbio H2 write-down.', status: 'Confirmed' },
+      { name: 'Aptiv PLC (New Aptiv)', region: 'North America', scale: '$12.6–$12.8B FY26E (18.4% Adj. EBITDA)', verticals: 'Drones, AMRs, Utility BESS/Solar, 800V AI Data Centers, A&D', techGtm: 'Spun off Versigent harnesses (Apr 2026); sells radar, 800V interconnects & Wind River OS ($600M)', outcome: '[Confirmed Scale] >$3.0B FY26E non-auto (+11–12% YoY); >$500M 5-yr drone award; BESS >$150M. Retreat: Cut Motional stake ($641M non-cash gain, Q1 2024); Wind River goodwill write-down $648M.', status: 'Confirmed' },
+      { name: 'Magna International', region: 'North America', scale: '~$42B Run-Rate (6.4% FY26E EBIT)', verticals: 'Data Center Server Cabinets, Ground Defense, Drones, Robotics', techGtm: 'Existing metal stamping & plastic molding plants (3.5–4% CapEx); zero chip R&D', outcome: '[Confirmed Revenue] ~$700M–$720M FY26E adjacent sales → $2.0B+ target by 2030; 2026–27 industrial launches.', status: 'Confirmed' },
+      { name: 'BorgWarner', region: 'North America', scale: '$14.3B FY25 (10.7% Adj. Op Margin)', verticals: 'AI Data Center Turbine Generators, 800V Rack PSUs, BESS', techGtm: 'Turbochargers + 800V SiC → TurboCell™ gas/H2 turbine via exclusive Endeavour channel ($10–15M R&D)', outcome: '[Confirmed Award] >$300M Yr-1 TurboCell sales starting early 2027. Retreat: Exited EV Charging (2025); $577M impairments in 2024, primarily PowerDrive goodwill.', status: 'Confirmed' },
+      { name: 'Lear Corporation', region: 'North America', scale: '~$23B Run-Rate (Seating 76%)', verticals: 'Minimal External Adjacencies (Internal Palantir AI & Robotics)', techGtm: 'Internal smart-factory digitization (Palantir 5-yr pact) & harness automation (StoneShield)', outcome: '[Retreat / Prune] Exiting ~$600M low-margin OBCs, audio & lighting to protect core auto ROIC.', status: 'Retreat' },
+      { name: 'Sensata Technologies', region: 'North America', scale: '$3.7B FY25 (19.5%–21.5% Adj. Op Margin)', verticals: 'AI Data Centers (800V Protection & Flow), Aerospace & Defense, UAVs', techGtm: 'EV 800V contactors/pyrofuses & ±1% flow sensors → hyperscalers & OCP LVDC; rapid-prototype UAV motors', outcome: '[Confirmed High-Margin] Non-auto 44.6% of Q3 26 (Ind. 28.8% EBIT, A&D 26.7%); DC +76% YoY to $48M (7 hyperscaler wins).', status: 'Confirmed' },
+      { name: 'DENSO', region: 'Japan & Korea', scale: '¥7,540B (~$47B) FY26 (7.3% Op Margin)', verticals: 'Factory Automation (DENSO WAVE), Controlled AgTech, SOEC', techGtm: 'M&A-led vertical integration (Certhon greenhouses, FoodVentures, Axia Seeds in Jul 2025)', outcome: '[Confirmed / Long Horizon] FY26 Non-Auto ¥148.9B (~$940M, 2%); ¥400B FA+Ag 2030 target. Retreat: Withdrew ¥1.3T ROHM bid.', status: 'Confirmed' },
+      { name: 'Aisin', region: 'Japan & Korea', scale: '¥5,118B (~$33B) FY26 (4.5% Op Margin)', verticals: 'Residential SOFC (ENE-FARM), Perovskite Solar, Orchard AMRs', techGtm: 'Auto thermal/fluid → ENE-FARM SOFC (55% eff.); thin-film perovskite solar; $100M CVC fund', outcome: '[Confirmed Revenue] Non-auto mfg ~4% of sales (~¥205B / ~$1.3B), targeting 10% long-term.', status: 'Confirmed' },
+      { name: 'Astemo (fka Hitachi Astemo)', region: 'Japan & Korea', scale: '~€12.7B FY25 (61% Honda sub Oct 2026)', verticals: 'Exploratory Physical AI / Digital-Twin Platform w/ Hitachi', techGtm: 'Vehicle control/ADAS validation + Hitachi infrastructure AI; bought TDK auto power R&D', outcome: '[Exploratory R&D] May 2026 Hitachi Physical AI platform pact; no standalone non-auto commercial orders.', status: 'Pilot' },
+      { name: 'Hyundai Mobis', region: 'Japan & Korea', scale: 'KRW 61.12T (~$45B) FY25', verticals: 'Humanoid Robot Actuators (Boston Dynamics Atlas), Sensors', techGtm: 'Steering/chassis actuators (~60% humanoid BOM) → captive HMG/Boston Dynamics anchor; KRW 2T R&D', outcome: '[Pilot / Divesting] Atlas actuator pilot late 2026; selling ~$1.9B Lamp unit to OPmobility for ~$445M.', status: 'Pilot' },
+      { name: 'HL Mando', region: 'Japan & Korea', scale: 'KRW 9.46T (~$6.8B) FY25 (2.2% Q3 Margin)', verticals: 'Quadruped & Humanoid Joint Actuators, Parking Robots', techGtm: '50 yrs MDPS steering → 9 actuator types; Alabama US pilot line as de-China wedge', outcome: '[Confirmed Quadruped] Boston Dynamics Spot (~KRW 10B/yr); humanoid SOP 2029. Risk: KRW 200B CapEx; HL Robotics lost KRW 15.5B.', status: 'Pilot' },
+      { name: 'Desay SV', region: 'China', scale: 'RMB 32.5B (~$4.6B) FY25 (+17.9% YoY)', verticals: 'Embodied AI Robot Domain Controllers, L4 Unmanned Delivery', techGtm: 'AD domain controllers → AI Cube robot compute (up to 500 TOPS) & Chuanxing L4 delivery vans', outcome: '[Early Production] Robot domain controller designations entering mass production in 2026; filed HKEX IPO Apr 2026.', status: 'Pilot' },
+      { name: 'Ningbo Joyson Electronics', region: 'China', scale: 'RMB 61.18B (~$8.6B) FY25', verticals: 'Robot Brain Backpacks, Dexterous Hands (TeleHand), AI Heads', techGtm: 'AD HPC + 800V BMS → Hyperplane brain backpack & 20-DoF tactile hand; Unitree partner', outcome: '[Early Delivery] Delivered first brain backpack to Unitree (Nov 2026); scaling external buyers remains challenging.', status: 'Pilot' },
+      { name: 'Zhejiang Sanhua', region: 'China', scale: 'RMB 31.01B (~$4.51B) FY25 (17.1% Q2 EBIT)', verticals: 'AI Data Center Liquid Cooling, BESS Thermal, Humanoid Actuators', techGtm: 'EV thermal valves/HX → DC cold plates, brazed stainless HX & CDUs + RMB 3.8B robotics base', outcome: '[Confirmed Scale] 9M 26 DC+ESS ~RMB 1.8–2.1B (+50–100% YoY; FY26E approx. $471M, estimate); actuators batch ramping Aug 2026.', status: 'Confirmed' },
+      { name: 'Ningbo Tuopu Group', region: 'China', scale: 'RMB 29.58B (~$4.2B) FY25 (Tesla 35–40%)', verticals: 'Humanoid Linear/Rotary Actuators & Hand Motors, DC/BESS Cooling', techGtm: 'Brake-by-wire & air-suspension motors/reducers → Tier-0.5 actuators; RMB 5B campus + MX/TH lines', outcome: '[Small-Batch] H1 2026 small-batch actuator deliveries; revenue still modest vs. heavy preemptive CapEx.', status: 'Pilot' }
+    ];
+
+    const thesesData = [
+      {
+        id: 't1',
+        shortTitle: '1. AI Data Centers (Taiwan)',
+        verdict: 'SCALE & BROADEN',
+        verdictStyle: 'bg-teal-100 text-teal-900 border-teal-300',
+        currentTime: '18–30 Months (Direct AVL)',
+        adjustedTime: '6–15 Months (Tier-2 ODM + USMCA)',
+        currentScope: 'Pitching coolant control valves and UX optical components directly into NVIDIA RVL / hyperscaler AVLs.',
+        bottleneck: 'Direct NVIDIA/CSP AVL approval takes 12–24+ months; coolant valves require full loop re-qualification against consolidated thermal rivals (Sanhua, Ecolab/CoolIT, Siemens), while CPO optics are dominated by OSATs (SPIL).',
+        adjustment: 'Sell PSS ASIL-D 800V–1,000V CSM/HVSU & thermal-runaway modules Tier-2 inside Taiwanese power & BBU ODMs (Delta, LITE-ON, AES-KY, Simplo) for 2027 Vera Rubin / 600 kW Kyber ramps; join OCP; bundle ANS USMCA PCBA capacity in Mexico & Texas.',
+        metrics: [
+          { label: '2026 Top-5 CSP CapEx', val: '>$770B (+87% YoY)' },
+          { label: 'AI Rack BBU Market (2030E)', val: '$50.2B (87% CAGR)' },
+          { label: 'Mexico HS 8471 Server Exports', val: '>$85B (2025)' }
+        ]
+      },
+      {
+        id: 't2',
+        shortTitle: '2. Humanoid & Mobile Robotics',
+        verdict: 'PIVOT (TO AMRs / COBOTS)',
+        verdictStyle: 'bg-amber-100 text-amber-900 border-amber-300',
+        currentTime: '36–60+ Months (Humanoids)',
+        adjustedTime: '9–18 Months (AMRs / Cobots / Quadrupeds)',
+        currentScope: 'Targeting bipedal humanoid sensors and actuation components for long-term mass adoption.',
+        bottleneck: 'Only 13,318 humanoids shipped globally in 2025. Sensing captures just ~4% (~$680) of a $17k target 2030 BOM, while actuators (~60% BOM) face an estimated 75% Chinese price deflation and vertical integration by Tesla, Unitree, and Figure.',
+        adjustment: 'De-prioritize bipedal humanoids (keep only as zero-CapEx FLEXOO tactile-skin option). Pivot to Heavy Outdoor AMRs, Industrial Cobots (21.5% CAGR), and Commercial Quadrupeds selling ACM 4D radar + SAM fail-safe holding brakes + FLEXOO collision skin + Elektrobit SIL 2 Linux.',
+        metrics: [
+          { label: '2025 Global Humanoid Volume', val: '13,318 Units' },
+          { label: 'Sensing Share of Humanoid BOM', val: '~4% (~$680)' },
+          { label: 'Industrial / AGV / Cobot TAM', val: '$45.8B Combined' }
+        ]
+      },
+      {
+        id: 't3',
+        shortTitle: '3. EV Charging (White-Label)',
+        verdict: 'ORDER-FIRST B2B PIVOT',
+        verdictStyle: 'bg-rose-100 text-rose-900 border-rose-300',
+        currentTime: '12–24 Months (Speculative Stock)',
+        adjustedTime: '6–12 Months (Order-First Back-to-Back)',
+        currentScope: 'Buying/white-labeling public EV chargers upfront under the new "AUMOVIO" brand via a Southeast Asian systems integrator.',
+        bottleneck: 'Speculative retail/public white-label fails: AUMOVIO has near-zero consumer CPO brand equity, public chargers suffer 10%–15% utilization (<15% GM), and building chargers with German R&D is cost-prohibitive.',
+        adjustment: 'Execute Order-First Back-to-Back B2B White-Labeling: sell depot chargers first into captive VDO Fleet (>300k vehicles) & ASEAN transit customers, issue back-to-back POs to Tier-2 ODMs (Zerova/Delta) only after binding orders are signed, and bundle VDO Fleet SaaS + MCS Tier-2 sensing.',
+        metrics: [
+          { label: 'Upfront Speculative Inventory', val: '€0 (Post-Order PO)' },
+          { label: 'APAC Commercial EVSE Growth', val: '33.4% CAGR' },
+          { label: 'Blended Depot + SaaS EBIT', val: '18%–24%' }
+        ]
+      },
+      {
+        id: 't4',
+        shortTitle: '4. Cross-Border Robotaxi (Korea)',
+        verdict: 'NARROW & RESTRUCTURE',
+        verdictStyle: 'bg-indigo-100 text-indigo-900 border-indigo-300',
+        currentTime: '24–48+ Months (Open-Road L4)',
+        adjustedTime: '12–18 Months (HaaS Retrofit Kit)',
+        currentScope: 'Co-developing/deploying open-road third-country passenger robotaxis with a Korean autonomous driving partner.',
+        bottleneck: 'Open-city L4 faces multi-year tort/licensing hurdles, Waymo/Baidu competition, and severe balance-sheet burn (Aptiv Motional retreat, ZF shuttle shutdown Mar 2026). Coming off a €350M BMW settlement, AUMOVIO must reject fleet liability.',
+        adjustment: 'Zero fleet equity; replicate AUMOVIO’s Aurora Innovation trucking blueprint. Supply a turnkey L4 Retrofit Kit (ARS540/640 4D radar, XELVE HPC, redundant dry brake DBS C, Elektrobit OS + VDO Fleet Cloud) with 100% upfront NRE + per-km HaaS fees for geofenced UAE/Singapore shuttles.',
+        metrics: [
+          { label: 'Korea 2027 AV Export Budget', val: 'KRW 832.5B' },
+          { label: 'Space42 UAE TXAI Track Record', val: '950k+ Incident-Free km' },
+          { label: 'AUMOVIO Fleet Equity Cap', val: '0% (Pure HaaS)' }
+        ]
+      }
+    ];
+
+    const opportunitiesData = [
+      {
+        rank: 1,
+        title: 'Utility-Scale BESS, Microgrid & AI BBU Safety Sensing Suites',
+        ba: 'SAM',
+        baLabel: 'SAM (PSS) + co-pace (FLEXOO)',
+        horizon: 'Quick-Win',
+        timeText: '6–12 mo',
+        timeMid: 9,
+        nre: 'Low (€2M–€5M UL 9540A / 1,500V qual.)',
+        gm: '30%–40% GM',
+        ebit: '18%–25% EBIT',
+        ebitMid: 21.5,
+        radius: 17,
+        buyers: 'Fluence, Tesla Energy, Sungrow, Delta, AES-KY, Foxconn ESS Alliance, LGES Vertech, Hitachi Energy',
+        edge: 'UL 9540A Ed. 6 (eff. Jan 1, 2027) & NFPA 855:2026 mandate active thermal-runaway detection/TRPP. PSS already mass-produces ASIL-D 800V–1,000V CSM/HVSU & pyro-fuse drivers, paired with FLEXOO cell-swelling skins.'
+      },
+      {
+        rank: 2,
+        title: 'Build-to-Print+ (USMCA & EU Tariff-Compliant Harsh EMS)',
+        ba: 'ANS',
+        baLabel: 'ANS (B2P / EMS) + UX (EMI housings)',
+        horizon: 'Quick-Win',
+        timeText: '6–9 mo',
+        timeMid: 7.5,
+        nre: 'Very Low (€1M–€4M customer fixtures)',
+        gm: '12%–18% GM',
+        ebit: '7%–10% EBIT',
+        ebitMid: 8.5,
+        radius: 19,
+        buyers: 'Delta, LITE-ON, Foxconn, Quanta, Wistron, Compal, Pegatron, Vertiv, Eaton, Enphase, SMA',
+        edge: 'Instant USMCA PCBA tariff arbitrage via existing Guadalajara, Aguascalientes, Silao, Nogales & Texas IATF SMT lines amid tightened CBP RVC audits and Mexico’s 1,463-line tariff decree.'
+      },
+      {
+        rank: 3,
+        title: 'Dual-Use Defense, Counter-UAS Radar & Sovereign RF Mfg',
+        ba: 'ACM',
+        baLabel: 'ACM (4D Radar/Cam) + ANS (EU RF B2P)',
+        horizon: 'Platform',
+        timeText: '9–18 mo',
+        timeMid: 13.5,
+        nre: 'Low–Med (€5M–€12M, co-funded via EU EDIP)',
+        gm: '35%–45% GM',
+        ebit: '20%–26% EBIT',
+        ebitMid: 23,
+        radius: 18,
+        buyers: 'HENSOLDT, Rheinmetall, Diehl Defence, KNDS / Milrem Robotics, Saab, Thales, Quantum Systems, TYTAN',
+        edge: '200M+ radar production scale; ARS540DI already off-the-shelf for drone detection & maritime; non-China EU RF lines tap NATO $40B C-UAS & EU €1.5B EDIP ramp-up grants (ZF-HENSOLDT model).'
+      },
+      {
+        rank: 4,
+        title: 'EU CRA-Compliant & IEC 61508 Safety Embedded Linux OS (incl. Back-to-Back Edge IPCs)',
+        ba: 'Elektrobit',
+        baLabel: 'Elektrobit (ANS Software) + Tier-2 IPC ODM',
+        horizon: 'Quick-Win',
+        timeText: '6–12 mo',
+        timeMid: 9,
+        nre: 'Very Low (€2M–€5M CRA Annex I packaging)',
+        gm: '65%–80% GM',
+        ebit: '25%–35%+ EBIT',
+        ebitMid: 30,
+        radius: 14,
+        buyers: 'Advantech, AAEON, Kontron, Beckhoff, Phoenix Contact, KUKA, Agile Robots, MiR, Vecna, Alstom',
+        edge: 'EU Cyber Resilience Act reporting live Sep 11, 2026; full CE enforcement Dec 11, 2027. Sell CRA-certified edge gateways to existing EU industrial clients first and source box PCs back-to-back from Advantech/AAEON post-PO.'
+      },
+      {
+        rank: 5,
+        title: 'Autonomous Off-Highway, Port, Airport GSE & Mining Kits',
+        ba: 'ACM',
+        baLabel: 'ACM (ProViu/Radar) + UX + ANS (CoSmA)',
+        horizon: 'Platform',
+        timeText: '6–15 mo',
+        timeMid: 10.5,
+        nre: 'Low (€3M–€7M IP69K & EU Machinery Reg)',
+        gm: '30%–40% GM',
+        ebit: '15%–22% EBIT',
+        ebitMid: 18.5,
+        radius: 16,
+        buyers: 'John Deere, CNH, AGCO, Caterpillar, Komatsu, Liebherr, Volvo CE, Kalmar, Konecranes, Terberg, Oxa',
+        edge: 'Already demonstrated at AGRITECHNICA 2025; 68% of 2026 smart mining is brownfield retrofits; 77 GHz radar + digital mirrors outperform optical LiDAR in dust, rain, and ports.'
+      },
+      {
+        rank: 6,
+        title: 'Commercial Fleet Compliance, Order-First Depot Charging & ADAS SaaS',
+        ba: 'VDO',
+        baLabel: 'VDO + ATE + Tier-2 EVSE ODM (Back-to-Back)',
+        horizon: 'Quick-Win',
+        timeText: '<6 mo',
+        timeMid: 5,
+        nre: 'Low (€3M–€6M SaaS & ASEAN OCPP)',
+        gm: '45%–60% GM',
+        ebit: '15%–22% EBIT',
+        ebitMid: 18.5,
+        radius: 15,
+        buyers: 'EU/ASEAN Logistics & Transit Fleets (DHL, DB Schenker, Girteka, BMTA Bangkok, Handal Indah) & Workshops',
+        edge: 'Mandatory EU LCV >2.5t smart tachograph cliff (Jul 1, 2026, DTCO 4.1a); est. 300,000+ vehicles on VDO Fleet; sell depot chargers to captive fleet clients first and fulfill back-to-back via Tier-2 ODMs post-order.'
+      },
+      {
+        rank: 7,
+        title: 'Megawatt Charging (MCS, 1,250V) & Ultra-Fast EVSE Subsystems',
+        ba: 'SAM',
+        baLabel: 'SAM (PSS) + ANS (ISO 15118) + UX',
+        horizon: 'Platform',
+        timeText: '9–15 mo',
+        timeMid: 12,
+        nre: 'Low (€2M–€5M 1,250V–1,500V cert.)',
+        gm: '28%–38% GM',
+        ebit: '15%–20% EBIT',
+        ebitMid: 17.5,
+        radius: 14,
+        buyers: 'Alpitronic, Kempower, ABB E-mobility, Siemens eMobility, Delta, Zerova (Phihong), BTC Power',
+        edge: 'EU AFIR mandates 350 kW+ HGV chargers per 60 km; avoids CPO capital trap by supplying HV current/isolation sensors, liquid-cooled cable thermal sensing & V2G ECUs to MCS leaders.'
+      },
+      {
+        rank: 8,
+        title: 'Cobot & Heavy AMR Fail-Safe Holding Brakes + Tactile Skins',
+        ba: 'SAM',
+        baLabel: 'SAM (Dry-Brake) + FLEXOO + ACM',
+        horizon: 'Platform',
+        timeText: '12–18 mo',
+        timeMid: 15,
+        nre: 'Medium (€5M–€10M ISO 13849 PLd tooling)',
+        gm: '40%–52% GM',
+        ebit: '18%–24% EBIT',
+        ebitMid: 21,
+        radius: 15,
+        buyers: 'Universal Robots, ABB, FANUC, KUKA, Doosan Robotics, Techman Robot, MiR, Vecna, Standard Bots',
+        edge: 'Cobots growing 21.5% CAGR into 20–30 kg payloads; pairs SAM electromechanical holding brakes (Kendrion 56.2% GM benchmark) + FLEXOO printed tactile force skin for ISO/TS 15066 safety.'
+      },
+      {
+        rank: 9,
+        title: 'Smart Roadside Infrastructure, C-V2X & Rail-Crossing Radar',
+        ba: 'ACM',
+        baLabel: 'ACM (4D Radar) + ANS (C-V2X) + UX',
+        horizon: 'Platform',
+        timeText: '9–18 mo',
+        timeMid: 13.5,
+        nre: 'Low (€2M–€5M IP67 PoE & ETSI RSU cert.)',
+        gm: '32%–42% GM',
+        ebit: '15%–20% EBIT',
+        ebitMid: 17.5,
+        radius: 13,
+        buyers: 'ITS Primes (avoid direct city RFPs): Yunex Traffic, Kapsch TrafficCom, SWARCO, Iteris, Econolite, Siemens Mobility',
+        edge: 'Germany’s commitment to >14,000 V2X intersections by 2027; AUMOVIO Engineering Solutions already pitches off-the-shelf rail-platform & smart-infrastructure radar kits.'
+      },
+      {
+        rank: 10,
+        title: 'Specialty Ruggedized Cockpits & E Ink HMIs for Rail & Marine',
+        ba: 'UX',
+        baLabel: 'UX (OLED/E Ink/Tactile) + ANS + EB',
+        horizon: 'Platform',
+        timeText: '15–24 mo',
+        timeMid: 19.5,
+        nre: 'Medium (€6M–€12M EN 50155 / IEC 60945)',
+        gm: '32%–42% GM',
+        ebit: '14%–20% EBIT',
+        ebitMid: 17,
+        radius: 13,
+        buyers: 'Rail: Alstom, Stadler, Siemens Mobility, Hitachi Rail, Wabtec; Marine: Garmin, Navico, Furuno, Kongsberg',
+        edge: 'Explicitly bypasses 36–60 mo DO-178C aviation traps; clears rail/marine type approval in 12–24 mo using Dec 2026 tactile OLED, haptic rotary knobs, and zero-static-power E Ink.'
+      }
+    ];
+
+    const geoData = {
+      apac: [
+        { tag: 'Quick-Win #1 · Taiwan', title: 'AI Power / BBU Sensing & USMCA Bundle', text: 'co-pace APAC (Wilson Khoo) + PSS (Bin Huo) + ANS (Istvan Molnar) pitch 800V CSM/HVSU & thermal-runaway sensors + Mexico/TX USMCA PCBA directly to Delta, LITE-ON, AES-KY, Foxconn, Quanta & Compal.' },
+        { tag: 'Quick-Win #2 · ASEAN', title: 'Order-First VDO Charge B2B Fleet & Bus Depots', text: 'Win binding depot POs from Bangkok BMTA, Johor Bahru, and Singapore e-bus/port fleets first, then issue back-to-back POs to Tier-2 ODMs (Zerova/Delta) bundled with VDO Fleet Cloud.' },
+        { tag: 'Quick-Win #3 · Taiwan IPCs', title: 'Back-to-Back Elektrobit CRA Edge Gateways', text: 'Partner with Advantech and AAEON so AUMOVIO commercial teams sell CRA-certified edge gateways to EU industrial clients first and source hardware back-to-back post-PO.' },
+        { tag: 'Platform Bet #3 · Korea / UAE / SG', title: 'Aurora-Style L4 Retrofit HaaS & Cobots', text: 'Restructure Korean AV deal strictly as upfront-NRE L4 retrofit HaaS (ARS540/640 + XELVE + DBS C dry brake) for geofenced UAE/Singapore shuttles + Techman/Doosan cobot safety kits.' }
+      ],
+      euna: [
+        { tag: 'Quick-Win #1 · Mexico / Texas', title: 'USMCA Build-to-Print+ PCBA Capacity', text: 'Monetize open IATF Fuji NXT SMT & conformal-coating lines in Guadalajara, Aguascalientes, Silao, Nogales & New Braunfels, TX for tariff-pressured AI power and grid OEMs.' },
+        { tag: 'Quick-Win #2 · European Fleets', title: 'EU LCV Tachograph → Order-First VDO Charge Upsell', text: 'Convert mandatory Jul 1, 2026 >2.5t LCV smart tachograph (DTCO 4.1a) compliance across est. 300,000+ VDO Fleet vehicles into order-first back-to-back depot chargers, SaaS, and ATE ADAS retrofits.' },
+        { tag: 'Platform Bet #1 · European Defense', title: 'EU EDIP Feb 2027 Call & Sovereign RF B2P', text: 'Submit consortium bids for EU EDIP €170M C-UAS & €166.4M industrial ramp-up grants with HENSOLDT, Rheinmetall, Diehl, or Milrem/KNDS; supply off-the-shelf ARS540/640 4D radars.' },
+        { tag: 'Platform Bet #2 · EU / NA Grid & MCS', title: '1,500V UL 9540A BESS & 1,250V MCS Protection', text: 'Co-qualify 1,500V HVSU + FLEXOO thermal-runaway TRPP kits with Fluence, Alpitronic, Kempower, and Hitachi Energy ahead of the Jan 1, 2027 UL 9540A Ed. 6 enforcement.' }
+      ]
+    };
+
+    const sprintData = [
+      {
+        phase: 'Days 1–30 · January 2027',
+        subtitle: 'Governance Reset & Order-First Gate',
+        tasks: [
+          { id: 's1', text: 'Secure CEO/CFO/CTO Board approval for 15% ROIC hurdle & Zero-German-Hardware-FTE rule; mandate Order-First Back-to-Back Tier-2 ODM fulfillment.' },
+          { id: 's2', text: 'File Open Compute Project (OCP) membership & release 3 kits: PSS 800V BBU Dev Kit, ANS USMCA Capacity Dossier, and EB Industrial CRA Sandbox.' },
+          { id: 's3', text: 'Submit consortium EOIs ahead of Feb 2027 EU EDIP call deadline aligning ACM & Frankfurt Gov Affairs with a European defense prime.' }
+        ]
+      },
+      {
+        phase: 'Days 31–60 · February 2027',
+        subtitle: 'Taiwan Blitz & Tier-2 ODM Master Agreements',
+        tasks: [
+          { id: 's4', text: 'Execute 10-day Taipei/Taoyuan engineering & ODM roadshow across Delta, LITE-ON, AES-KY, Zerova, Foxconn, Quanta, Compal & Advantech.' },
+          { id: 's5', text: 'Sign master back-to-back ODM supply agreements with 2 EVSE/IPC Tier-2 ODMs so VDO & EU sales teams can quote captive fleet accounts with zero inventory risk.' },
+          { id: 's6', text: 'Issue revised APAC term sheets: transition ASEAN SI deal to Order-First VDO Charge depots and Korean AV partner to 100%-NRE Aurora-style HaaS.' }
+        ]
+      },
+      {
+        phase: 'Days 61–90 · March 2027',
+        subtitle: 'Paid Pilots, Commercial Desk & CMD Prep',
+        tasks: [
+          { id: 's7', text: 'Close >=2 paid Taiwan 800V/BBU qualification orders, >=1 USMCA PCBA RFQ (>= $25M run-rate), >=3 EB CRA licenses & >=1 defense/off-highway 4D radar eval.' },
+          { id: 's8', text: 'Stand up ring-fenced "Industrial & Adjacent Solutions" Commercial Desk with 10-day quoting SLAs, low-MOQ pricing & reserved pilot SMT capacity.' },
+          { id: 's9', text: 'Package audited non-auto awards, margins & capacity gains for disclosure at AUMOVIO’s June 22, 2027 Capital Markets Day in Frankfurt.' }
+        ]
+      }
+    ];
+
+    let whiteLabelChartInstance = null;
+
+    function updateWhiteLabelSimulator() {
+      const vol = Number(document.getElementById('sim-vol').value);
+      const saasPct = Number(document.getElementById('sim-saas').value);
+      const spreadPct = Number(document.getElementById('sim-spread').value);
+
+      document.getElementById('sim-vol-val').textContent = `€${vol}M`;
+      document.getElementById('sim-saas-val').textContent = `${saasPct}%`;
+      document.getElementById('sim-spread-val').textContent = `${spreadPct}%`;
+
+      const hwRev = vol * (1 - saasPct / 100);
+      const saasRev = vol * (saasPct / 100);
+      const grossProfit = hwRev * (spreadPct / 100) + saasRev * 0.72;
+      const leanSga = vol * 0.055 + 1.8;
+      const orderFirstEbit = grossProfit - leanSga;
+      const orderFirstEbitPct = (orderFirstEbit / vol) * 100;
+
+      const germanInHouseEbit = vol * 0.22 - 14.5;
+      const germanInHouseEbitPct = (germanInHouseEbit / vol) * 100;
+
+      const retailWhiteLabelEbit = vol * 0.12 - (vol * 0.11 + 2.5);
+      const retailWhiteLabelEbitPct = (retailWhiteLabelEbit / vol) * 100;
+
+      const kpiContainer = document.getElementById('sim-kpi-cards');
+      kpiContainer.innerHTML = `
+        <div class="p-3 rounded-xl bg-white border border-teal-200">
+          <div class="text-stone-500 text-[11px]">Order-First Blended EBIT</div>
+          <div class="text-base font-bold text-teal-800 mt-0.5">€${orderFirstEbit.toFixed(1)}M (${orderFirstEbitPct.toFixed(1)}%)</div>
+          <div class="text-[10px] text-stone-500">Zero German hardware R&D</div>
+        </div>
+        <div class="p-3 rounded-xl bg-white border border-stone-200">
+          <div class="text-stone-500 text-[11px]">Speculative Inventory Risk</div>
+          <div class="text-base font-bold text-slate-900 mt-0.5">€0.0M</div>
+          <div class="text-[10px] text-stone-500">Tier-2 PO triggered post-order</div>
+        </div>
+        <div class="p-3 rounded-xl bg-white border border-stone-200">
+          <div class="text-stone-500 text-[11px]">German Hardware FTEs Added</div>
+          <div class="text-base font-bold text-slate-900 mt-0.5">0 FTEs</div>
+          <div class="text-[10px] text-stone-500">Avoids ~€14.5M/yr R&D drag</div>
+        </div>
+        <div class="p-3 rounded-xl bg-white border border-stone-200">
+          <div class="text-stone-500 text-[11px]">Time-to-First-Cash</div>
+          <div class="text-base font-bold text-teal-800 mt-0.5">3–6 Months</div>
+          <div class="text-[10px] text-stone-500">Uses captive VDO/ATE/OEM MSAs</div>
+        </div>
+      `;
+
+      if (whiteLabelChartInstance) {
+        whiteLabelChartInstance.data.datasets[0].data = [
+          Number(germanInHouseEbitPct.toFixed(1)),
+          Number(retailWhiteLabelEbitPct.toFixed(1)),
+          Number(orderFirstEbitPct.toFixed(1))
+        ];
+        whiteLabelChartInstance.data.datasets[1].data = [
+          Number((vol * 0.35).toFixed(1)),
+          Number((vol * 0.28).toFixed(1)),
+          0
+        ];
+        whiteLabelChartInstance.update();
+      }
+    }
+
+    function renderFourActions() {
+      const container = document.getElementById('four-actions-list');
+      container.innerHTML = fourActionsData.map((item, idx) => `
+        <div class="action-card card-surface rounded-xl p-4 cursor-pointer transition hover:border-teal-600 ${idx === 0 ? 'ring-2 ring-teal-700/30 border-teal-700' : ''}" data-idx="${idx}" tabindex="0" role="button" aria-expanded="${idx === 0 ? 'true' : 'false'}">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-bold text-slate-900">${item.icon} ${item.title}</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded border shrink-0 ${item.badgeColor}">${item.badge}</span>
+          </div>
+          <p class="mt-1.5 text-xs text-stone-600 leading-relaxed">${item.summary}</p>
+          <div class="action-detail mt-2.5 pt-2.5 border-t border-stone-100 text-xs text-slate-800 bg-stone-50/80 p-2.5 rounded-lg ${idx === 0 ? '' : 'hidden'}">
+            ${item.detail}
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('.action-card').forEach(card => {
+        const activate = () => {
+          container.querySelectorAll('.action-card').forEach(c => {
+            c.classList.remove('ring-2', 'ring-teal-700/30', 'border-teal-700');
+            c.querySelector('.action-detail').classList.add('hidden');
+            c.setAttribute('aria-expanded', 'false');
+          });
+          card.classList.add('ring-2', 'ring-teal-700/30', 'border-teal-700');
+          card.querySelector('.action-detail').classList.remove('hidden');
+          card.setAttribute('aria-expanded', 'true');
+        };
+        card.addEventListener('click', activate);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            activate();
+          }
+        });
+      });
+    }
+
+    function renderPatterns() {
+      const grid = document.getElementById('patterns-grid');
+      grid.innerHTML = patternsData.map(p => `
+        <div class="card-surface rounded-xl p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-xs mb-2">
+              <span class="font-bold text-stone-400">PATTERN ${p.num}</span>
+              <span class="font-bold text-teal-800 bg-teal-50 px-2 py-0.5 rounded border border-teal-200">${p.stat}</span>
+            </div>
+            <h3 class="text-sm font-bold text-slate-900 leading-snug">${p.title}</h3>
+            <p class="mt-1.5 text-xs text-stone-600 leading-relaxed">${p.desc}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderPeerTable() {
+      const regionVal = document.getElementById('peer-region-filter').value;
+      const statusVal = document.getElementById('peer-status-filter').value;
+      const query = document.getElementById('peer-search').value.trim().toLowerCase();
+
+      const filtered = peerData.filter(row => {
+        const matchRegion = regionVal === 'ALL' || row.region === regionVal;
+        const matchStatus = statusVal === 'ALL' || row.status === statusVal;
+        const matchQuery = !query ||
+          row.name.toLowerCase().includes(query) ||
+          row.verticals.toLowerCase().includes(query) ||
+          row.techGtm.toLowerCase().includes(query) ||
+          row.outcome.toLowerCase().includes(query);
+        return matchRegion && matchStatus && matchQuery;
+      });
+
+      const tbody = document.getElementById('peer-table-body');
+      tbody.innerHTML = filtered.map(r => {
+        let badgeClass = 'bg-teal-50 text-teal-900 border-teal-200';
+        if (r.status === 'Pilot') badgeClass = 'bg-amber-50 text-amber-900 border-amber-200';
+        if (r.status === 'Retreat') badgeClass = 'bg-rose-50 text-rose-900 border-rose-200';
+        return `
+          <tr class="hover:bg-stone-50/90 transition">
+            <td class="px-3.5 py-3 align-top">
+              <div class="font-bold text-slate-900">${r.name}</div>
+              <div class="text-[11px] text-stone-500 mt-0.5">${r.region} · ${r.scale}</div>
+            </td>
+            <td class="px-3.5 py-3 align-top text-stone-700">${r.verticals}</td>
+            <td class="px-3.5 py-3 align-top text-stone-700">${r.techGtm}</td>
+            <td class="px-3.5 py-3 align-top">
+              <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded border mb-1 ${badgeClass}">${r.status}</span>
+              <div class="text-slate-800 leading-snug">${r.outcome}</div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('peer-count-label').textContent = `Showing ${filtered.length} of ${peerData.length} benchmarked suppliers`;
+    }
+
+    function renderThesisStressTest(selectedId = 't1') {
+      const selectorGrid = document.getElementById('thesis-selector-grid');
+      selectorGrid.innerHTML = thesesData.map(t => {
+        const active = t.id === selectedId;
+        return `
+          <button data-tid="${t.id}" aria-pressed="${active ? 'true' : 'false'}" class="thesis-btn text-left p-4 rounded-xl border transition ${active ? 'bg-slate-900 text-white border-slate-900 shadow-sm' : 'bg-white text-slate-900 border-stone-200 hover:border-teal-600'}">
+            <div class="text-xs font-bold ${active ? 'text-amber-300' : 'text-stone-500'}">ACTIVE THESIS</div>
+            <div class="text-sm font-bold mt-0.5">${t.shortTitle}</div>
+            <div class="mt-2 inline-block text-[10px] font-bold px-2 py-0.5 rounded border ${t.verdictStyle}">${t.verdict}</div>
+          </button>
+        `;
+      }).join('');
+
+      const activeThesis = thesesData.find(t => t.id === selectedId) || thesesData[0];
+      const detailPanel = document.getElementById('thesis-detail-panel');
+      detailPanel.innerHTML = `
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-4 border-b border-stone-200">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="text-xl font-bold text-slate-900">${activeThesis.shortTitle}</h3>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded border ${activeThesis.verdictStyle}">${activeThesis.verdict}</span>
+            </div>
+            <p class="text-xs text-stone-600 mt-1">Time-to-Revenue Shift: <span class="line-through text-rose-700 font-medium">${activeThesis.currentTime}</span> → <strong class="text-teal-800">${activeThesis.adjustedTime}</strong></p>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            ${activeThesis.metrics.map(m => `
+              <div class="px-3 py-2 rounded-lg bg-stone-50 border border-stone-200">
+                <div class="text-[10px] text-stone-500">${m.label}</div>
+                <div class="text-xs font-bold text-slate-900 mt-0.5">${m.val}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4 text-xs">
+          <div class="p-4 rounded-xl bg-stone-50 border border-stone-200">
+            <div class="font-bold text-stone-500 uppercase tracking-wider text-[10px] mb-1">Current Exploratory Framing</div>
+            <p class="text-slate-800 leading-relaxed">${activeThesis.currentScope}</p>
+          </div>
+          <div class="p-4 rounded-xl bg-rose-50/60 border border-rose-200">
+            <div class="font-bold text-rose-900 uppercase tracking-wider text-[10px] mb-1">Structural Bottleneck & Unit Economics</div>
+            <p class="text-slate-800 leading-relaxed">${activeThesis.bottleneck}</p>
+          </div>
+          <div class="p-4 rounded-xl bg-teal-50/70 border border-teal-200">
+            <div class="font-bold text-teal-900 uppercase tracking-wider text-[10px] mb-1">Recommended Business-Model Adjustment</div>
+            <p class="text-slate-900 font-medium leading-relaxed">${activeThesis.adjustment}</p>
+          </div>
+        </div>
+      `;
+
+      selectorGrid.querySelectorAll('.thesis-btn').forEach(btn => {
+        btn.addEventListener('click', () => renderThesisStressTest(btn.dataset.tid));
+      });
+    }
+
+    let selectedOpportunityRank = 1;
+    let activeBaFilter = 'ALL';
+
+    function renderOpportunitySpotlight(rank) {
+      selectedOpportunityRank = rank;
+      const opp = opportunitiesData.find(o => o.rank === rank) || opportunitiesData[0];
+      const spotlight = document.getElementById('selected-opportunity-spotlight');
+      const horizonBadge = opp.horizon === 'Quick-Win'
+        ? 'bg-teal-100 text-teal-900 border-teal-200'
+        : 'bg-amber-100 text-amber-900 border-amber-200';
+
+      spotlight.innerHTML = `
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-slate-900 text-white">RANK #${opp.rank} DOSSIER</span>
+          <span class="text-xs font-bold px-2.5 py-0.5 rounded border ${horizonBadge}">${opp.horizon} · ${opp.timeText}</span>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900 leading-snug">${opp.title}</h3>
+        <div class="text-xs font-medium text-teal-800 mt-1">Lead Asset: ${opp.baLabel}</div>
+
+        <div class="grid grid-cols-2 gap-2.5 my-4 text-xs">
+          <div class="p-3 rounded-xl bg-white border border-stone-200">
+            <div class="text-stone-500 text-[11px]">Benchmarked Margins</div>
+            <div class="font-bold text-slate-900 mt-0.5">${opp.gm}</div>
+            <div class="font-bold text-teal-800">${opp.ebit}</div>
+          </div>
+          <div class="p-3 rounded-xl bg-white border border-stone-200">
+            <div class="text-stone-500 text-[11px]">Est. Upfront NRE / CapEx</div>
+            <div class="font-bold text-slate-900 mt-0.5">${opp.nre}</div>
+          </div>
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <div class="p-3 rounded-xl bg-white border border-stone-200">
+            <div class="font-bold text-slate-900 mb-1">🎯 Named Target Buyer Archetypes</div>
+            <p class="text-stone-700 leading-relaxed">${opp.buyers}</p>
+          </div>
+          <div class="p-3 rounded-xl bg-teal-50/70 border border-teal-200">
+            <div class="font-bold text-teal-950 mb-1">🛡️ Why AUMOVIO Wins (Structural & Regulatory Edge)</div>
+            <p class="text-slate-800 leading-relaxed">${opp.edge}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderOpportunitiesGrid() {
+      const grid = document.getElementById('opportunities-grid');
+      const list = activeBaFilter === 'ALL'
+        ? opportunitiesData
+        : opportunitiesData.filter(o => o.ba === activeBaFilter || o.baLabel.includes(activeBaFilter));
+
+      grid.innerHTML = list.map(o => {
+        const isSelected = o.rank === selectedOpportunityRank;
+        const horizonBadge = o.horizon === 'Quick-Win'
+          ? 'bg-teal-50 text-teal-900 border-teal-200'
+          : 'bg-amber-50 text-amber-900 border-amber-200';
+        return `
+          <div data-rank="${o.rank}" tabindex="0" role="button" aria-pressed="${isSelected ? 'true' : 'false'}" class="opp-card card-surface rounded-xl p-4 cursor-pointer transition hover:border-teal-700 ${isSelected ? 'ring-2 ring-teal-700/30 border-teal-700' : ''}">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-slate-900 text-white text-xs font-bold shrink-0">#${o.rank}</span>
+                <h4 class="text-sm font-bold text-slate-900 leading-snug">${o.title}</h4>
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded border shrink-0 ${horizonBadge}">${o.timeText}</span>
+            </div>
+            <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-stone-600">
+              <span class="font-semibold text-slate-800">${o.baLabel}</span>
+              <span>·</span>
+              <span class="font-semibold text-teal-800">${o.ebit}</span>
+            </div>
+            <p class="mt-2 text-xs text-stone-600 line-clamp-2 leading-relaxed">${o.edge}</p>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.opp-card').forEach(card => {
+        const activate = () => {
+          const r = Number(card.dataset.rank);
+          renderOpportunitySpotlight(r);
+          renderOpportunitiesGrid();
+          const motionOK = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          document.getElementById('selected-opportunity-spotlight').scrollIntoView({ behavior: motionOK ? 'smooth' : 'auto', block: 'nearest' });
+        };
+        card.addEventListener('click', activate);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            activate();
+          }
+        });
+      });
+    }
+
+    function renderGeoPanel(regionKey = 'apac') {
+      const panel = document.getElementById('geo-execution-panel');
+      const items = geoData[regionKey];
+      panel.innerHTML = items.map(i => `
+        <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-slate-900">${i.title}</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-teal-100 text-teal-900 shrink-0">${i.tag}</span>
+          </div>
+          <p class="mt-1 text-xs text-stone-600 leading-relaxed">${i.text}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderSprint() {
+      const grid = document.getElementById('sprint-grid');
+      grid.innerHTML = sprintData.map(col => `
+        <div class="rounded-xl bg-stone-50 border border-stone-200 p-4 flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-bold text-teal-800 uppercase tracking-wider">${col.phase}</div>
+            <h4 class="text-sm font-bold text-slate-900 mt-0.5 mb-3">${col.subtitle}</h4>
+            <div class="space-y-2.5">
+              ${col.tasks.map(t => `
+                <label class="flex items-start gap-2.5 p-2.5 rounded-lg bg-white border border-stone-200 cursor-pointer hover:border-teal-600 transition text-xs">
+                  <input type="checkbox" class="sprint-chk mt-0.5 rounded text-teal-700 focus:ring-teal-600" data-sid="${t.id}" />
+                  <span class="text-stone-700 leading-relaxed">${t.text}</span>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      const totalTasks = sprintData.reduce((n, col) => n + col.tasks.length, 0);
+      const updateCount = () => {
+        const checked = grid.querySelectorAll('.sprint-chk:checked').length;
+        document.getElementById('sprint-progress-badge').textContent = `${checked} / ${totalTasks} Milestones Checked`;
+      };
+      grid.querySelectorAll('.sprint-chk').forEach(chk => chk.addEventListener('change', updateCount));
+    }
+
+    function initCharts() {
+      const ctxMargin = document.getElementById('marginComparisonChart').getContext('2d');
+      new Chart(ctxMargin, {
+        type: 'bar',
+        data: {
+          labels: [
+            wrapLabel('AUMOVIO ACM (9M26)', 18),
+            wrapLabel('AUMOVIO UX (9M26)', 18),
+            wrapLabel('AUMOVIO SAM (9M26)', 18),
+            wrapLabel('AUMOVIO Blended (9M26)', 18),
+            wrapLabel('AUMOVIO ANS (9M26)', 18),
+            wrapLabel('Celestica CCS (Q3 26)', 18),
+            wrapLabel('Schaeffler B&IS (9M26)', 18),
+            wrapLabel('BorgWarner (FY25)', 18),
+            wrapLabel('Schaeffler VLS (9M26)', 18),
+            wrapLabel('Sanhua Thermal (Q2 26)', 18),
+            wrapLabel('Sensata A&D (Q3 26)', 18),
+            wrapLabel('Sensata Industrial (Q3 26)', 18)
+          ],
+          datasets: [{
+            label: 'EBIT / Operating Margin (%)',
+            data: [0.6, 0.7, 1.6, 2.3, 6.0, 8.9, 8.9, 10.7, 15.1, 17.1, 26.7, 28.8],
+            backgroundColor: [
+              '#dc2626', '#dc2626', '#ea580c', '#b45309', '#0f766e',
+              '#334155', '#334155', '#334155', '#1e3a8a', '#1e3a8a', '#0f766e', '#0f766e'
+            ],
+            borderRadius: 5
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: ctx => ` Operating / EBIT Margin: ${ctx.parsed.x}%`
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              max: 32,
+              grid: { color: '#f1f5f9' },
+              ticks: { callback: v => v + '%', font: { size: 11 } }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { font: { size: 10.5 } }
+            }
+          }
+        }
+      });
+
+      const ctxWl = document.getElementById('whiteLabelModelChart').getContext('2d');
+      whiteLabelChartInstance = new Chart(ctxWl, {
+        type: 'bar',
+        data: {
+          labels: [
+            wrapLabel('In-House German R&D & Mfg', 18),
+            wrapLabel('Speculative Retail White-Label', 18),
+            wrapLabel('Order-First B2B Back-to-Back', 18)
+          ],
+          datasets: [
+            {
+              label: 'Net EBIT Margin (%)',
+              data: [-2.2, -3.2, 18.7],
+              backgroundColor: ['#dc2626', '#d97706', '#0f766e'],
+              borderRadius: 5,
+              yAxisID: 'y'
+            },
+            {
+              label: 'Upfront CapEx / Inventory Exposure (€M)',
+              data: [21.0, 16.8, 0.0],
+              backgroundColor: '#64748b',
+              borderRadius: 5,
+              yAxisID: 'y1'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                label: ctx => ctx.datasetIndex === 0
+                  ? ` Net EBIT Margin: ${ctx.parsed.y}%`
+                  : ` Upfront Capital / Inventory Risk: €${ctx.parsed.y}M`
+              }
+            }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+            y: {
+              type: 'linear',
+              position: 'left',
+              title: { display: true, text: 'Net EBIT Margin (%)', font: { size: 11 } },
+              grid: { color: '#f1f5f9' },
+              ticks: { callback: v => v + '%', font: { size: 11 } }
+            },
+            y1: {
+              type: 'linear',
+              position: 'right',
+              beginAtZero: true,
+              title: { display: true, text: 'Capital / Inventory Risk (€M)', font: { size: 11 } },
+              grid: { drawOnChartArea: false },
+              ticks: { callback: v => '€' + v + 'M', font: { size: 11 } }
+            }
+          }
+        }
+      });
+
+      const ctxTimeline = document.getElementById('timelineCompressionChart').getContext('2d');
+      new Chart(ctxTimeline, {
+        type: 'bar',
+        data: {
+          labels: [
+            wrapLabel('AI Data Centers (Taiwan)', 16),
+            wrapLabel('Robotics (AMRs/Cobots)', 16),
+            wrapLabel('EV Charging (Order-First B2B)', 16),
+            wrapLabel('Korean Robotaxi (HaaS)', 16)
+          ],
+          datasets: [
+            {
+              label: 'Current Thesis Max (Months)',
+              data: [30, 60, 24, 48],
+              backgroundColor: '#cbd5e1',
+              borderRadius: 5
+            },
+            {
+              label: 'Adjusted Strategy Max (Months)',
+              data: [15, 18, 12, 18],
+              backgroundColor: '#0f766e',
+              borderRadius: 5
+            }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                label: ctx => ` ${ctx.dataset.label}: ${ctx.parsed.x} months`
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              max: 65,
+              grid: { color: '#f1f5f9' },
+              ticks: { callback: v => v + ' mo', font: { size: 11 } }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { font: { size: 11 } }
+            }
+          }
+        }
+      });
+
+      const ctxBom = document.getElementById('humanoidBomChart').getContext('2d');
+      new Chart(ctxBom, {
+        type: 'doughnut',
+        data: {
+          labels: [
+            'Joint Actuators & Hands (~60%)',
+            'Structure, Battery & Other (~26%)',
+            'Onboard AI Compute (~10%)',
+            'Vision, IMU & Force Sensors (~4%)'
+          ],
+          datasets: [{
+            data: [60, 26, 10, 4],
+            backgroundColor: ['#334155', '#cbd5e1', '#d97706', '#0f766e'],
+            borderWidth: 2,
+            borderColor: '#ffffff'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '60%',
+          plugins: {
+            legend: { position: 'bottom', labels: { font: { size: 10.5 }, boxWidth: 12 } },
+            tooltip: {
+              callbacks: {
+                label: ctx => ` ${ctx.label}: ~$${Math.round(17000 * ctx.parsed / 100).toLocaleString()} per unit`
+              }
+            }
+          }
+        }
+      });
+
+      const ctxBubble = document.getElementById('whitespaceBubbleChart').getContext('2d');
+      const bubbleDatasets = [
+        {
+          label: 'Quick-Win Wedges (<12 Mo)',
+          data: opportunitiesData.filter(o => o.horizon === 'Quick-Win').map(o => ({
+            x: o.timeMid,
+            y: o.ebitMid,
+            r: o.radius,
+            opp: o
+          })),
+          backgroundColor: 'rgba(15, 118, 110, 0.78)',
+          borderColor: '#0f766e',
+          borderWidth: 1.5
+        },
+        {
+          label: 'Platform Bets (12–24 Mo)',
+          data: opportunitiesData.filter(o => o.horizon === 'Platform').map(o => ({
+            x: o.timeMid,
+            y: o.ebitMid,
+            r: o.radius,
+            opp: o
+          })),
+          backgroundColor: 'rgba(217, 119, 6, 0.78)',
+          borderColor: '#b45309',
+          borderWidth: 1.5
+        }
+      ];
+
+      new Chart(ctxBubble, {
+        type: 'bubble',
+        data: { datasets: bubbleDatasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          onClick: (evt, elements) => {
+            if (elements.length > 0) {
+              const el = elements[0];
+              const opp = bubbleDatasets[el.datasetIndex].data[el.index].opp;
+              renderOpportunitySpotlight(opp.rank);
+              renderOpportunitiesGrid();
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: ctx => {
+                  const o = ctx.raw.opp;
+                  return [
+                    `#${o.rank}: ${o.title}`,
+                    `Time-to-Revenue: ${o.timeText} | Target EBIT: ${o.ebit}`
+                  ];
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              title: { display: true, text: 'Midpoint Time-to-Revenue (Months — Left is Faster)', font: { size: 11, weight: 'bold' } },
+              min: 3,
+              max: 22,
+              grid: { color: '#f1f5f9' },
+              ticks: { callback: v => v + 'm', font: { size: 11 } }
+            },
+            y: {
+              title: { display: true, text: 'Midpoint Target EBIT Margin (%)', font: { size: 11, weight: 'bold' } },
+              min: 5,
+              max: 35,
+              grid: { color: '#f1f5f9' },
+              ticks: { callback: v => v + '%', font: { size: 11 } }
+            }
+          }
+        }
+      });
+
+      const ctxBridge = document.getElementById('runRateBridgeChart').getContext('2d');
+      new Chart(ctxBridge, {
+        type: 'bar',
+        data: {
+          labels: [
+            wrapLabel('QW1: Taiwan AI Power & USMCA', 16),
+            wrapLabel('QW2: Order-First VDO Charge & SaaS', 16),
+            wrapLabel('QW3: Elektrobit CRA & Edge IPCs', 16),
+            wrapLabel('PB1: Defense C-UAS & RF B2P', 16),
+            wrapLabel('PB2: 1,500V BESS & MCS', 16),
+            wrapLabel('PB3: Off-Hwy, AMR & L4 HaaS', 16)
+          ],
+          datasets: [
+            {
+              label: 'Base Target Run-Rate (€M)',
+              data: [50, 30, 25, 80, 60, 75],
+              backgroundColor: '#0f766e',
+              borderRadius: 4
+            },
+            {
+              label: 'Upside Incremental (€M)',
+              data: [70, 30, 25, 70, 60, 65],
+              backgroundColor: '#99f6e4',
+              borderRadius: 4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                label: ctx => ` ${ctx.dataset.label}: €${ctx.parsed.y}M`
+              }
+            }
+          },
+          scales: {
+            x: {
+              stacked: true,
+              grid: { display: false },
+              ticks: { font: { size: 10.5 } }
+            },
+            y: {
+              stacked: true,
+              beginAtZero: true,
+              grid: { color: '#f1f5f9' },
+              ticks: { callback: v => '€' + v + 'M', font: { size: 11 } }
+            }
+          }
+        }
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderFourActions();
+      renderPatterns();
+      renderPeerTable();
+      renderThesisStressTest('t1');
+      renderOpportunitySpotlight(1);
+      renderOpportunitiesGrid();
+      renderGeoPanel('apac');
+      renderSprint();
+      initCharts();
+      updateWhiteLabelSimulator();
+
+      document.getElementById('sim-vol').addEventListener('input', updateWhiteLabelSimulator);
+      document.getElementById('sim-saas').addEventListener('input', updateWhiteLabelSimulator);
+      document.getElementById('sim-spread').addEventListener('input', updateWhiteLabelSimulator);
+
+      document.getElementById('peer-region-filter').addEventListener('change', renderPeerTable);
+      document.getElementById('peer-status-filter').addEventListener('change', renderPeerTable);
+      document.getElementById('peer-search').addEventListener('input', renderPeerTable);
+
+      document.querySelectorAll('.ba-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.ba-btn').forEach(b => {
+            b.classList.remove('pill-active');
+            b.classList.add('pill-inactive');
+            b.setAttribute('aria-pressed', 'false');
+          });
+          btn.classList.remove('pill-inactive');
+          btn.classList.add('pill-active');
+          btn.setAttribute('aria-pressed', 'true');
+          activeBaFilter = btn.dataset.ba;
+          renderOpportunitiesGrid();
+        });
+      });
+
+      const btnApac = document.getElementById('geo-btn-apac');
+      const btnEuna = document.getElementById('geo-btn-euna');
+      btnApac.addEventListener('click', () => {
+        btnApac.className = 'px-3 py-1 rounded-md bg-white text-slate-900 shadow-sm transition';
+        btnEuna.className = 'px-3 py-1 rounded-md text-stone-600 hover:text-slate-900 transition';
+        btnApac.setAttribute('aria-pressed', 'true');
+        btnEuna.setAttribute('aria-pressed', 'false');
+        renderGeoPanel('apac');
+      });
+      btnEuna.addEventListener('click', () => {
+        btnEuna.className = 'px-3 py-1 rounded-md bg-white text-slate-900 shadow-sm transition';
+        btnApac.className = 'px-3 py-1 rounded-md text-stone-600 hover:text-slate-900 transition';
+        btnEuna.setAttribute('aria-pressed', 'true');
+        btnApac.setAttribute('aria-pressed', 'false');
+        renderGeoPanel('euna');
+      });
+    });
+  </script>
+</body>
+</html>

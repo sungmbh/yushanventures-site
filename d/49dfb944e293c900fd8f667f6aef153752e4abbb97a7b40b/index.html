@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Automotive and small/medium MicroLED BOM cost teardown 2025-2035 (private share)." />
+  <meta name="theme-color" content="#0F766E" />
+  <title>Automotive & Small/Medium MicroLED BOM Cost Teardown (2025–2035)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1E293B;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 310px;
+      max-height: 380px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 350px;
+      }
+    }
+    .chart-container-sm {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 270px;
+      max-height: 320px;
+    }
+    input[type="range"] {
+      accent-color: #0F4C5C;
+    }
+    .tab-active {
+      background-color: #0F4C5C;
+      color: #FFFFFF;
+      border-color: #0F4C5C;
+    }
+    .tab-inactive {
+      background-color: #FFFFFF;
+      color: #334155;
+      border-color: #E2DBD0;
+    }
+    .tab-inactive:hover {
+      background-color: #F3EFEA;
+    }
+  </style>
+
+  <style>
+    /* accessibility & print improvements (code-only) */
+    [id] { scroll-margin-top: 84px; }
+    a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, [tabindex]:focus-visible {
+      outline: 2px solid #0F766E; outline-offset: 2px; border-radius: 4px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    }
+    @media print {
+      nav, .nav-btn, button, select, input, .no-print { display: none !important; }
+      * { box-shadow: none !important; text-shadow: none !important; }
+      body { background: #fff !important; }
+      .chart-container, canvas { max-width: 100% !important; page-break-inside: avoid; }
+      section, article, [id] { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#0F4C5C] selection:text-white">
+<noscript><div style="padding:12px 16px;background:#FEF3C7;color:#78350F;font-family:sans-serif;font-size:14px;text-align:center">This interactive document needs JavaScript for charts and filters; the summary text remains readable without it.</div></noscript>
+<!-- Chosen Palette: Warm Alabaster & Slate Teal Minimalist (#FAF8F5 warm neutral canvas, #FFFFFF and #F3EFEA elevated stone cards, #0F4C5C deep slate teal primary, #C86D51 muted terracotta secondary, #3D7A68 sage green parity indicator, #1E293B charcoal typography) -->
+<!-- Application Structure Plan: Designed as a decision-oriented, 5-section interactive executive workspace rather than a linear document mirror. Top sticky navigation integrates a global USD/EUR (€0.92/$) currency switcher and evidentiary tier legend that dynamically updates all KPIs, charts, tables, and simulator math. Section 1 establishes the headline cost cliff and commercial timeline split via 4 live KPI cards. Section 2 organizes diagonal benchmarks into interactive tier tabs (1.3–2.1" Wearable, 4–7"+ HUD/Transparent, 12–16" Direct-View Cockpit) paired with a toggleable Total vs. Normalized ($/cm²) Chart.js comparison and searchable benchmark matrix. Section 3 breaks down the 6 manufacturing subsystems via a master-detail selector, UBI Research BOM split chart, wafer die-yield table, UPH equipment throughput chart, and ArrayFIX ACF vs. Au–Sn interconnect comparison. Section 4 provides a real-time parametric Cost-Parity Crossover Simulator (die size, wafer diameter, transfer nines, UPH) plotted against the 1.0x–1.5x 2030 Tandem OLED parity band. Section 5 synthesizes the 2025–2035 commercial roadmap and parameter crossover matrix. -->
+<!-- Visualization & Content Choices: 1) Diagonal Tier BOM Comparison (Grouped Bar Chart via Chart.js Canvas with Total vs. $/cm² toggle and 16-char label wrapping) -> Goal: Compare MicroLED vs. Tandem OLED & MiniLED LCD across diagonals. 2) UBI Research 101" Primary BOM Split (Doughnut Chart via Chart.js Canvas) -> Goal: Inform on >50% chip share vs. 30.6% TFT backplane. 3) Mass Transfer Throughput Benchmark (Horizontal Bar Chart via Chart.js Canvas) -> Goal: Compare UPH across mechanical, laser SCAN/Precision, stamp, and fluidic tools. 4) Interactive Parity Crossover Simulator (Stacked Bar + Reference Band via Chart.js Canvas + Vanilla JS math engine) -> Goal: Explore coupled physical thresholds required to hit 1.0x–1.5x automotive OLED parity. All icons and diagrams built with Unicode symbols and structured HTML/Tailwind CSS. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+  <header class="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur border-b border-[#E5DFD6]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#0F4C5C] text-white font-bold text-base">◈</span>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold text-[#1E293B] leading-tight">MicroLED Display BOM &amp; Automotive Cost Teardown</h1>
+            <p class="text-xs text-[#64748B]">2025–2035 Benchmark Audit • Source-Attributed Evidence &amp; Parity Simulator</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 sm:gap-4">
+          <nav class="flex flex-wrap items-center gap-1 text-xs font-medium">
+            <a href="#overview" class="px-2.5 py-1.5 rounded-md text-[#334155] hover:bg-[#EFEAE2] transition">Overview</a>
+            <a href="#diagonals" class="px-2.5 py-1.5 rounded-md text-[#334155] hover:bg-[#EFEAE2] transition">Diagonal BOMs</a>
+            <a href="#subsystems" class="px-2.5 py-1.5 rounded-md text-[#334155] hover:bg-[#EFEAE2] transition">6-Subsystem Split</a>
+            <a href="#simulator" class="px-2.5 py-1.5 rounded-md text-[#334155] hover:bg-[#EFEAE2] transition">Parity Simulator</a>
+            <a href="#roadmap" class="px-2.5 py-1.5 rounded-md text-[#334155] hover:bg-[#EFEAE2] transition">2035 Matrix</a>
+          </nav>
+
+          <div class="flex items-center bg-[#EFEAE2] p-0.5 rounded-lg border border-[#E2DBD0]" role="group" aria-label="Currency Selector">
+            <button id="btn-usd" type="button" class="px-3 py-1 text-xs font-semibold rounded-md bg-[#0F4C5C] text-white transition">USD ($)</button>
+            <button id="btn-eur" type="button" class="px-3 py-1 text-xs font-semibold rounded-md text-[#334155] hover:text-[#1E293B] transition">EUR (€0.92)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+    <section id="overview" class="space-y-6">
+      <div class="bg-white rounded-2xl border border-[#E5DFD6] p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-[#0F4C5C]/10 text-[#0F4C5C]">WS1 Deliverables 2 &amp; 5</span>
+          <span class="px-2.5 py-0.5 text-xs font-medium rounded-full bg-[#F3EFEA] text-[#475569]">Reference FX: $1.00 = €0.92 (Late-2026)</span>
+          <span class="px-2.5 py-0.5 text-xs font-medium rounded-full bg-[#C86D51]/10 text-[#9A4A32]">Strict Evidentiary Tagging</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#1E293B] tracking-tight mb-3">The MicroLED Cost Cliff: Three Commercial Timelines (2025–2035)</h2>
+        <p class="text-sm sm:text-base text-[#475569] leading-relaxed max-w-4xl">
+          This interactive teardown synthesizes published primary filings, analyst models (Omdia, TrendForce, UBI Research, Yole Group, DSCC/Counterpoint), SID Display Week 2025/2026 technical panels, and MicroLED Industry Association (MIA) benchmarks across 1.3-inch to 16-inch panels. Because MicroLED costs scale with discrete emitter count (three dies per RGB pixel) rather than glass area alone, wearable LTPS panels sit at 2.1×–3.9× OLED cost, while 12–16-inch direct-view automotive cockpits remain 4.6×–12.0× above Tandem OLED even after a projected 75% cost drop by 2027—especially as Gen 8.6/8.7 fabs drive Tandem OLED costs down another 20%–39%. Use the currency switch above and interactive controls below to explore every benchmark, subsystem bottleneck, and parity crossover requirement.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+          <div class="bg-[#FAF8F5] rounded-xl border border-[#E5DFD6] p-4">
+            <div class="flex items-center justify-between text-xs font-medium text-[#64748B] mb-1">
+              <span>1.4"–2.1" Wearable MicroLED</span>
+              <span class="px-1.5 py-0.5 rounded bg-[#0F4C5C]/10 text-[#0F4C5C] text-[10px] font-semibold">Analyst / Assoc.</span>
+            </div>
+            <div id="kpi-wearable" class="text-xl sm:text-2xl font-bold text-[#1E293B]">$47.76–$150.00</div>
+            <p class="text-xs text-[#475569] mt-1">2.1×–3.9× vs. LTPO AMOLED ($17.50–$38); 3× panel power draw on Garmin fēnix 8 Pro.</p>
+          </div>
+
+          <div class="bg-[#FAF8F5] rounded-xl border border-[#E5DFD6] p-4">
+            <div class="flex items-center justify-between text-xs font-medium text-[#64748B] mb-1">
+              <span>12.1"–14.6" Direct-View (2027F)</span>
+              <span class="px-1.5 py-0.5 rounded bg-[#0F4C5C]/10 text-[#0F4C5C] text-[10px] font-semibold">Omdia Roadmap</span>
+            </div>
+            <div id="kpi-auto-2027" class="text-xl sm:text-2xl font-bold text-[#C86D51]">$1,800–$2,400</div>
+            <p class="text-xs text-[#475569] mt-1">Down ~75% from $8k–$10k (2023), yet still 4.6×–12.0× above 12–16" Auto OLED ($160–$390).</p>
+          </div>
+
+          <div class="bg-[#FAF8F5] rounded-xl border border-[#E5DFD6] p-4">
+            <div class="flex items-center justify-between text-xs font-medium text-[#64748B] mb-1">
+              <span>Chip &amp; Epi Share of BOM</span>
+              <span class="px-1.5 py-0.5 rounded bg-[#0F4C5C]/10 text-[#0F4C5C] text-[10px] font-semibold">UBI / SID 2025</span>
+            </div>
+            <div class="text-xl sm:text-2xl font-bold text-[#1E293B]">&gt;50% (55.6%)</div>
+            <p class="text-xs text-[#475569] mt-1">#1 cost driver globally; TFT backplane adds 30.6% ($5,665/m² in UBI Feb 2026 teardown).</p>
+          </div>
+
+          <div class="bg-[#FAF8F5] rounded-xl border border-[#E5DFD6] p-4">
+            <div class="flex items-center justify-between text-xs font-medium text-[#64748B] mb-1">
+              <span>2030+ Auto Parity Target (1.0–1.5×)</span>
+              <span class="px-1.5 py-0.5 rounded bg-[#3D7A68]/15 text-[#2B594B] text-[10px] font-semibold">Parity Envelope</span>
+            </div>
+            <div id="kpi-parity" class="text-xl sm:text-2xl font-bold text-[#3D7A68]">$160–$375/panel</div>
+            <p class="text-xs text-[#475569] mt-1">Requires ≤10×10 µm dies, 8" GaN-on-Si, ≥5.5–6 nines yield &amp; ≥30M UPH (2032–2035).</p>
+          </div>
+        </div>
+
+        <div class="mt-5 pt-4 border-t border-[#EFEAE2] flex flex-wrap items-center gap-2 text-xs text-[#475569]">
+          <span class="font-semibold text-[#1E293B]">Evidentiary Legend:</span>
+          <span class="px-2 py-0.5 rounded bg-[#0F4C5C] text-white font-medium">Primary Filing / Pricing</span>
+          <span class="px-2 py-0.5 rounded bg-[#0F4C5C]/15 text-[#0F4C5C] font-medium">Analyst Report</span>
+          <span class="px-2 py-0.5 rounded bg-[#3D7A68]/15 text-[#2B594B] font-medium">Industry Assoc. / Peer-Reviewed</span>
+          <span class="px-2 py-0.5 rounded bg-[#D97706]/15 text-[#92400E] font-medium">Vendor Claim / Catalog</span>
+          <span class="px-2 py-0.5 rounded bg-[#64748B]/15 text-[#334155] font-medium">Derived / Secondary</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="diagonals" class="space-y-6">
+      <div class="bg-white rounded-2xl border border-[#E5DFD6] p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#0F4C5C]">Section 01 • Diagonal Segment Teardown</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-[#1E293B] mt-1">Absolute &amp; Area-Normalized BOM Benchmarks by Diagonal Tier</h2>
+            <p class="text-sm text-[#475569] mt-2 max-w-3xl">
+              Explore unit panel costs across wearables (1.3"–2.1"), automotive HUD PGUs &amp; transparent glass (4"–7"+), and direct-view cockpit displays (12"–16"). Switch between diagonal categories and toggle the chart metric between total panel BOM and area-normalized cost per cm² to see why subpixel count dominates MicroLED economics.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-tier="wearable" class="tier-btn tab-active px-3.5 py-2 rounded-lg border text-xs font-semibold transition">⌚ 1.3"–2.1" Wearables</button>
+            <button type="button" data-tier="hud" class="tier-btn tab-inactive px-3.5 py-2 rounded-lg border text-xs font-semibold transition">🚘 4"–7"+ HUD &amp; Transparent</button>
+            <button type="button" data-tier="cockpit" class="tier-btn tab-inactive px-3.5 py-2 rounded-lg border text-xs font-semibold transition">🖥️ 12"–16" Auto Cockpit</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 bg-[#FAF8F5] rounded-xl border border-[#E5DFD6] p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 id="tier-chart-title" class="text-sm font-bold text-[#1E293B]">1.3"–2.1" Wearable Display Unit BOM Comparison</h3>
+                <p id="tier-chart-sub" class="text-xs text-[#64748B]">Mid-point / upper bound published benchmarks vs. LTPO AMOLED baseline</p>
+              </div>
+              <div class="flex items-center bg-white p-0.5 rounded-lg border border-[#E2DBD0]">
+                <button id="metric-total" type="button" class="px-2.5 py-1 text-xs font-semibold rounded bg-[#0F4C5C] text-white">Total Panel Cost</button>
+                <button id="metric-area" type="button" class="px-2.5 py-1 text-xs font-semibold rounded text-[#334155]">Normalized / cm²</button>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas role="img" aria-label="BOM cost diagonal chart across panel sizes" id="diagonalChart"></canvas>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-4">
+            <div id="tier-insight-box" class="bg-[#F3EFEA] rounded-xl border border-[#E2DBD0] p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <span id="tier-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#0F4C5C] text-white">Commercial First Mover</span>
+                <span id="tier-parity-window" class="text-xs font-bold text-[#0F4C5C]">Parity Window: 2028–2030</span>
+              </div>
+              <h3 id="tier-insight-title" class="text-lg font-bold text-[#1E293B]">Garmin fēnix 8 Pro &amp; Wearable LTPS Reality</h3>
+              <p id="tier-insight-body" class="text-xs sm:text-sm text-[#334155] leading-relaxed"></p>
+              <div id="tier-bullets" class="space-y-2 pt-2 border-t border-[#E2DBD0] text-xs text-[#334155]"></div>
+            </div>
+
+            <div class="bg-white rounded-xl border border-[#E5DFD6] p-4">
+              <div class="text-xs font-bold text-[#1E293B] mb-1">Disclosure Boundary Note</div>
+              <p id="tier-disclosure" class="text-xs text-[#64748B] leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+            <h3 class="text-sm font-bold text-[#1E293B]">Audited Diagonal Benchmark Ledger (All Tiers)</h3>
+            <div class="flex flex-wrap items-center gap-2">
+              <select aria-label="Filter benchmarks by evidence level" id="filter-evidence" class="text-xs bg-white border border-[#E2DBD0] rounded-lg px-2.5 py-1.5 text-[#334155]">
+                <option value="all">All Evidentiary Classes</option>
+                <option value="Analyst Report">Analyst Reports</option>
+                <option value="Primary">Primary Filings / Pricing</option>
+                <option value="Industry Association">Industry Association</option>
+                <option value="Vendor Claim">Vendor Claims / Catalogs</option>
+                <option value="Derived">Derived / Secondary</option>
+              </select>
+              <input aria-label="Search benchmarks" id="search-benchmark" type="text" placeholder="Filter by panel, OEM, or source..." class="text-xs bg-white border border-[#E2DBD0] rounded-lg px-3 py-1.5 text-[#334155] w-48 sm:w-56" />
+            </div>
+          </div>
+          <div class="overflow-x-auto rounded-xl border border-[#E5DFD6]">
+            <table class="min-w-full divide-y divide-[#E5DFD6] text-xs">
+              <thead class="bg-[#F3EFEA] text-[#334155] font-semibold">
+                <tr>
+                  <th class="px-3.5 py-2.5 text-left">Segment</th>
+                  <th class="px-3.5 py-2.5 text-left">Panel Specification</th>
+                  <th class="px-3.5 py-2.5 text-right">Active Area</th>
+                  <th class="px-3.5 py-2.5 text-right">Unit BOM / Price</th>
+                  <th class="px-3.5 py-2.5 text-right">Normalized / cm²</th>
+                  <th class="px-3.5 py-2.5 text-left">Source &amp; Evidentiary Class</th>
+                </tr>
+              </thead>
+              <tbody id="benchmark-tbody" class="divide-y divide-[#EFEAE2] bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="subsystems" class="space-y-6">
+      <div class="bg-white rounded-2xl border border-[#E5DFD6] p-6 sm:p-8 shadow-sm">
+        <div class="mb-6">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#0F4C5C]">Section 02 • Granular Manufacturing Teardown</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-[#1E293B] mt-1">Six-Subsystem Cost Architecture &amp; Process Bottlenecks</h2>
+          <p class="text-sm text-[#475569] mt-2 max-w-4xl">
+            At SID Display Week 2025, executives from AUO, BOE, PlayNitride, and Yole Group confirmed that discrete MicroLED chips still consume over 50% of total panel BOM, while mass transfer and defect repair govern downstream conversion costs. Select any of the six manufacturing subsystems below to inspect published cost splits, equipment throughput, and interconnect trade-offs.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 mb-6">
+          <button type="button" data-sub="epi" class="sub-btn tab-active p-3 rounded-xl border text-left transition">
+            <div class="text-xs font-bold">1. Epi &amp; COC</div>
+            <div class="text-[11px] opacity-85 mt-0.5">6" vs 8" GaN/AlGaInP</div>
+          </button>
+          <button type="button" data-sub="transfer" class="sub-btn tab-inactive p-3 rounded-xl border text-left transition">
+            <div class="text-xs font-bold">2. Mass Transfer</div>
+            <div class="text-[11px] opacity-85 mt-0.5">UPH &amp; CapEx Amort.</div>
+          </button>
+          <button type="button" data-sub="repair" class="sub-btn tab-inactive p-3 rounded-xl border text-left transition">
+            <div class="text-xs font-bold">3. Test &amp; Repair</div>
+            <div class="text-[11px] opacity-85 mt-0.5">Single-Die &amp; 4-Nine Gap</div>
+          </button>
+          <button type="button" data-sub="backplane" class="sub-btn tab-inactive p-3 rounded-xl border text-left transition">
+            <div class="text-xs font-bold">4. LTPS Backplane</div>
+            <div class="text-[11px] opacity-85 mt-0.5">Gen 3.5 / 4.5 / 6 $/m²</div>
+          </button>
+          <button type="button" data-sub="driver" class="sub-btn tab-inactive p-3 rounded-xl border text-left transition">
+            <div class="text-xs font-bold">5. Driver &amp; Micro-IC</div>
+            <div class="text-[11px] opacity-85 mt-0.5">PWM/PAM &amp; Power Loss</div>
+          </button>
+          <button type="button" data-sub="bonding" class="sub-btn tab-inactive p-3 rounded-xl border text-left transition">
+            <div class="text-xs font-bold">6. ACF vs. Au–Sn</div>
+            <div class="text-[11px] opacity-85 mt-0.5">Dexerials ArrayFIX®</div>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-5 space-y-4">
+            <div class="bg-[#FAF8F5] rounded-xl border border-[#E5DFD6] p-4">
+              <h3 class="text-sm font-bold text-[#1E293B]">UBI Research Primary BOM Split (Feb 2026)</h3>
+              <p class="text-xs text-[#64748B] mb-2">101" TFT-Backplane MicroLED TV ($52,000 Total BOM • $18,491/m²)</p>
+              <div class="chart-container-sm">
+                <canvas role="img" aria-label="UBI 101-inch TV BOM cost breakdown chart" id="ubiBomChart"></canvas>
+              </div>
+              <p class="text-[11px] text-[#64748B] mt-2 leading-relaxed">
+                Panel materials capture 86.2% of total BOM ($28,913 chips + $15,932 TFT backplane). SID 2025 panelists unanimously ranked chips #1 (&gt;50%), with mass transfer (AUO #2) and defect repair (BOE #2) driving conversion cost.
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-[#FAF8F5] rounded-xl border border-[#E5DFD6] p-5 sm:p-6">
+            <div id="subsystem-detail"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulator" class="space-y-6">
+      <div class="bg-white rounded-2xl border border-[#E5DFD6] p-6 sm:p-8 shadow-sm">
+        <div class="mb-6">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#0F4C5C]">Section 03 • Interactive Cost-Parity Modeling</span>
+            <span class="px-2 py-0.5 rounded bg-[#3D7A68]/15 text-[#2B594B] text-[11px] font-semibold">Grounded in MIA / Omdia / UBI Geometry</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-[#1E293B] mt-1">Automotive MicroLED Cost-Parity Crossover Simulator</h2>
+          <p class="text-sm text-[#475569] mt-2 max-w-4xl">
+            Adjust emitter die footprint, epiwafer diameter and processed wafer price, pre-repair mass-transfer yield (in nines), and transfer throughput (UPH) to test the exact engineering conditions required to enter the 1.0×–1.5× automotive Tandem OLED cost envelope ($160–$375/panel for 12–16" cockpits by 2030–2035).
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-5 bg-[#FAF8F5] rounded-xl border border-[#E5DFD6] p-5 space-y-4">
+            <div>
+              <label for="sim-format" class="block text-xs font-bold text-[#1E293B] mb-1">1. Target Display Format &amp; Discrete Emitter Count</label>
+              <select aria-label="Simulator panel format" id="sim-format" class="w-full text-xs bg-white border border-[#E2DBD0] rounded-lg px-3 py-2 text-[#1E293B] font-medium">
+                <option value="fhd" selected>14.6" Automotive FHD Cockpit (1920×1080 = 6.22M RGB dies)</option>
+                <option value="qhd">14.6" Automotive 2K QHD Cockpit (2560×1440 = 11.06M RGB dies)</option>
+                <option value="watch">1.4" Wearable Smartwatch (454×454 circle = 0.49M RGB dies)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="sim-die" class="block text-xs font-bold text-[#1E293B] mb-1">2. RGB Emitter Die Footprint (µm)</label>
+              <select aria-label="Simulator die size" id="sim-die" class="w-full text-xs bg-white border border-[#E2DBD0] rounded-lg px-3 py-2 text-[#1E293B] font-medium">
+                <option value="20x40">20×40 µm (Current Transparent Retail Standard)</option>
+                <option value="15x30" selected>15×30 µm (Garmin fēnix 8 Pro / 2025–2026 Commercial)</option>
+                <option value="10x10">10×10 µm (Near-Term Shrink / Requires InGaN Red or QD)</option>
+                <option value="10x5">10×5 µm (Automotive Parity Target • MIA Geometry)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="sim-wafer" class="block text-xs font-bold text-[#1E293B] mb-1">3. Epiwafer Diameter &amp; Processed Wafer Cost</label>
+              <select aria-label="Simulator wafer size" id="sim-wafer" class="w-full text-xs bg-white border border-[#E2DBD0] rounded-lg px-3 py-2 text-[#1E293B] font-medium">
+                <option value="6in_2500" selected>6-inch Sapphire ($2,500 processed wafer • MIA Base)</option>
+                <option value="6in_3500">6-inch RGB COC ($3,500 • TrendForce 2028F Midpoint)</option>
+                <option value="8in_2500">8-inch GaN-on-Si ($2,500 early 200mm CMOS flow)</option>
+                <option value="8in_1500">8-inch GaN-on-Si ($1,500 scaled 200mm volume)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="sim-yield" class="block text-xs font-bold text-[#1E293B] mb-1">4. Pre-Repair Mass Transfer Yield (Nines)</label>
+              <select aria-label="Simulator yield" id="sim-yield" class="w-full text-xs bg-white border border-[#E2DBD0] rounded-lg px-3 py-2 text-[#1E293B] font-medium">
+                <option value="99.95">99.95% (3.3 Nines • Contrel Datasheet Baseline)</option>
+                <option value="99.99" selected>99.99% (4.0 Nines • Late-2025 Production Standard)</option>
+                <option value="99.999">99.999% (5.0 Nines • VueReal / K&amp;S Target)</option>
+                <option value="99.9995">99.9995% (5.5 Nines • Automotive Parity Threshold)</option>
+                <option value="99.9999">99.9999% (6.0 Nines • Near-Zero Rework Target)</option>
+              </select>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between text-xs font-bold text-[#1E293B] mb-1">
+                <label for="sim-uph">5. Transfer Equipment Throughput (UPH)</label>
+                <span id="sim-uph-label" class="text-[#0F4C5C] font-bold">5.0M UPH</span>
+              </div>
+              <input aria-label="Simulator throughput, units per hour" id="sim-uph" type="range" min="1" max="40" step="1" value="5" class="w-full" />
+              <div class="flex justify-between text-[10px] text-[#64748B] mt-0.5">
+                <span>1M (Early Laser)</span>
+                <span>22M (SID P-103)</span>
+                <span>30M (K&amp;S SCAN)</span>
+                <span>40M (Gen 4.5)</span>
+              </div>
+            </div>
+
+            <div class="pt-2 flex flex-wrap gap-2">
+              <button id="preset-2026" type="button" class="px-3 py-1.5 rounded-lg bg-white border border-[#E2DBD0] hover:bg-[#EFEAE2] text-xs font-semibold text-[#334155] transition">Load 2026 Baseline</button>
+              <button id="preset-parity" type="button" class="px-3 py-1.5 rounded-lg bg-[#0F4C5C] hover:bg-[#0B3945] text-xs font-semibold text-white transition">Load 2033 Parity State</button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-4">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="bg-[#FAF8F5] rounded-xl border border-[#E5DFD6] p-3">
+                <div class="text-[11px] text-[#64748B] font-medium">Simulated Panel BOM</div>
+                <div id="out-total-bom" class="text-lg sm:text-xl font-bold text-[#1E293B] mt-0.5">$1,892</div>
+                <div id="out-oled-mult" class="text-[11px] font-semibold text-[#C86D51] mt-0.5">8.6× 2030 Auto OLED</div>
+              </div>
+
+              <div class="bg-[#FAF8F5] rounded-xl border border-[#E5DFD6] p-3">
+                <div class="text-[11px] text-[#64748B] font-medium">Raw LED Chip Cost</div>
+                <div id="out-chip-cost" class="text-lg sm:text-xl font-bold text-[#0F4C5C] mt-0.5">$1,055</div>
+                <div id="out-chip-share" class="text-[11px] text-[#475569] mt-0.5">55.8% of BOM</div>
+              </div>
+
+              <div class="bg-[#FAF8F5] rounded-xl border border-[#E5DFD6] p-3">
+                <div class="text-[11px] text-[#64748B] font-medium">Defects / Panel</div>
+                <div id="out-defects" class="text-lg sm:text-xl font-bold text-[#1E293B] mt-0.5">622</div>
+                <div id="out-repair-cost" class="text-[11px] text-[#475569] mt-0.5">~$311 repair sens.</div>
+              </div>
+
+              <div class="bg-[#FAF8F5] rounded-xl border border-[#E5DFD6] p-3">
+                <div class="text-[11px] text-[#64748B] font-medium">Wafers / 1M Panels</div>
+                <div id="out-wafers-yr" class="text-lg sm:text-xl font-bold text-[#1E293B] mt-0.5">422k</div>
+                <div id="out-good-dies" class="text-[11px] text-[#475569] mt-0.5">14.7M good dies/wfr</div>
+              </div>
+            </div>
+
+            <div class="bg-[#FAF8F5] rounded-xl border border-[#E5DFD6] p-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h3 class="text-sm font-bold text-[#1E293B]">Simulated BOM Stack vs. Target OLED Parity Ceiling</h3>
+                <span id="out-status-pill" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#C86D51]/15 text-[#9A4A32]">Above Parity Envelope</span>
+              </div>
+              <div class="chart-container">
+                <canvas role="img" aria-label="BOM cost simulator output chart" id="simulatorChart"></canvas>
+              </div>
+              <p class="text-[11px] text-[#64748B] mt-2 leading-relaxed">
+                Model assumptions: Good dies/wafer = MIA full-circle die density × 90% usable area × 90% epi yield. Transfer tool depreciation modeled on a $2.0M tool over 5 yrs (7,000 hrs/yr at 65% OEE). Defect repair sensitivity anchored at $0.50/defect (scaled selective mass repair) to $1.50/defect (secondary single-die benchmark). Backplane + DDIC + bonding + module reflects Gen 4.5 ($340 FHD / $450 QHD / $22 watch) vs. Gen 6 quarter-cut scaled ($145 FHD / $185 QHD / $14 watch).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmap" class="space-y-6">
+      <div class="bg-white rounded-2xl border border-[#E5DFD6] p-6 sm:p-8 shadow-sm">
+        <div class="mb-6">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#0F4C5C]">Section 04 • Commercial Trajectory &amp; Synthesis</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-[#1E293B] mt-1">2025–2035 Adoption Roadmap &amp; Explicit Crossover Matrix</h2>
+          <p class="text-sm text-[#475569] mt-2 max-w-4xl">
+            Audited FY2025 financial losses across MicroLED epi and driver suppliers (PlayNitride, Ennostar, BOE HC SemiTek, San'an, Macroblock, Sapien) and AIXTRON's slowing CVD orders confirm that capital is pivoting toward higher-margin AI data-center optical interconnects ($848M by 2030) while 8-inch Kulim 2 scales gradually into the mid-2030s.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+          <div class="rounded-xl border border-[#E5DFD6] bg-[#FAF8F5] p-5">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#0F4C5C]">Phase 1 • 2025–2027</span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded bg-[#0F4C5C]/10 text-[#0F4C5C]">Gen 4.5 &amp; 6" Base</span>
+            </div>
+            <h3 class="text-base font-bold text-[#1E293B] mb-2">Niche Wearables &amp; Concept Cockpits</h3>
+            <ul class="space-y-1.5 text-xs text-[#334155] leading-relaxed">
+              <li>• Garmin fēnix 8 Pro ships on AUO Gen 4.5 / PlayNitride 15×30 µm chips; retail cut $1,999 → $1,699 in Feb 2026.</li>
+              <li>• Global MicroLED panel revenue stays modest ($52.4M in 2025; $105.4M in 2026) as Samsung exits MicroLED TVs.</li>
+              <li>• Auto OEMs favor FALD MiniLED LCD and Gen 8.6/8.7 Tandem OLED (-20% to -39% cost vs Gen 6).</li>
+            </ul>
+          </div>
+
+          <div class="rounded-xl border border-[#E5DFD6] bg-[#FAF8F5] p-5">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#3D7A68]">Phase 2 • 2028–2030</span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded bg-[#3D7A68]/15 text-[#2B594B]">Wearable &amp; HUD Ramp</span>
+            </div>
+            <h3 class="text-base font-bold text-[#1E293B] mb-2">Wearable 1.5× Zone &amp; Flagship AR-HUD</h3>
+            <ul class="space-y-1.5 text-xs text-[#334155] leading-relaxed">
+              <li>• Wearables enter 1.5× OLED zone ($20–$57) via LTPO backplanes (cutting 70% driver loss) and Kunshan/Asan lines.</li>
+              <li>• PlayNitride guides 2028 automotive volume ramp; luxury OEMs adopt 50k–200k nit AR-HUD PGUs &amp; &gt;60% transparent glazing.</li>
+              <li>• 6" RGB COC drops to $3,000–$4,000 (TrendForce), but 12–16" direct-view remains above Tandem OLED ($160–$250).</li>
+            </ul>
+          </div>
+
+          <div class="rounded-xl border border-[#E5DFD6] bg-[#FAF8F5] p-5">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#C86D51]">Phase 3 • 2032–2035</span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded bg-[#C86D51]/15 text-[#9A4A32]">8"/12" GaN-on-Si</span>
+            </div>
+            <h3 class="text-base font-bold text-[#1E293B] mb-2">Direct-View 12–16" Cockpit Crossover</h3>
+            <ul class="space-y-1.5 text-xs text-[#334155] leading-relaxed">
+              <li>• Samsung Display / ams OSRAM 8" Kulim 2 reaches full scale in mid-2030s alongside 300mm CMOS lines.</li>
+              <li>• ≤10×5 µm InGaN red/QD emitters, ≥5.5–6 nines transfer, and ArrayFIX ACF unlock 1.0×–1.5× Tandem OLED parity.</li>
+              <li>• GMI Insights projects MicroLED reaching 6.0% of automotive display revenue by 2035.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-[#E5DFD6]">
+          <table class="min-w-full divide-y divide-[#E5DFD6] text-xs">
+            <thead class="bg-[#0F4C5C] text-white">
+              <tr>
+                <th class="px-4 py-3 text-left font-semibold">Crossover Parameter</th>
+                <th class="px-4 py-3 text-left font-semibold">2025–2026 State of the Art</th>
+                <th class="px-4 py-3 text-left font-semibold">1.0×–1.5× Wearable Parity ($20–$57)</th>
+                <th class="px-4 py-3 text-left font-semibold">1.0×–1.5× Auto Tandem OLED Parity ($160–$375)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#EFEAE2] bg-white text-[#334155]">
+              <tr>
+                <td class="px-4 py-3 font-bold text-[#1E293B]">RGB Emitter Die Size</td>
+                <td class="px-4 py-3">15×30 µm to 20×40 µm</td>
+                <td class="px-4 py-3">≤10×10 µm (or 10×5 µm)</td>
+                <td class="px-4 py-3 font-semibold text-[#0F4C5C]">≤10×10 µm down to 10×5 µm (InGaN red or QD conversion)</td>
+              </tr>
+              <tr class="bg-[#FAF8F5]">
+                <td class="px-4 py-3 font-bold text-[#1E293B]">Epiwafer Platform</td>
+                <td class="px-4 py-3">6" (150 mm) GaN/Sapphire + AlGaInP/GaAs</td>
+                <td class="px-4 py-3">6" (&gt;80% util.) or 8" GaN-on-Si</td>
+                <td class="px-4 py-3 font-semibold text-[#0F4C5C]">8" (200 mm) GaN-on-Si minimum; 12" (300 mm) post-2030</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-bold text-[#1E293B]">Pre-Repair Transfer Yield</td>
+                <td class="px-4 py-3">99.95%–99.99% (3.5–4 nines)</td>
+                <td class="px-4 py-3">≥99.999% (5 nines = ~5 defects/watch)</td>
+                <td class="px-4 py-3 font-semibold text-[#0F4C5C]">≥99.9995%–99.9999% (5.5–6 nines = 6–31 FHD defects)</td>
+              </tr>
+              <tr class="bg-[#FAF8F5]">
+                <td class="px-4 py-3 font-bold text-[#1E293B]">Mass Transfer Speed</td>
+                <td class="px-4 py-3">0.5M–5M UPH prod.; 22M–40M demo/batch</td>
+                <td class="px-4 py-3">≥5M–10M UPH (~3–6 min/watch)</td>
+                <td class="px-4 py-3 font-semibold text-[#0F4C5C]">≥30M–40M UPH (&lt;12 min/panel; ~$13–$25 tool deprec.)</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-bold text-[#1E293B]">Backplane &amp; Bonding</td>
+                <td class="px-4 py-3">Gen 4.5 LTPS (17–24 masks); Au–Sn LAB</td>
+                <td class="px-4 py-3">Gen 4.5–5.5 LTPO (cuts 70% power loss)</td>
+                <td class="px-4 py-3 font-semibold text-[#0F4C5C]">Gen 6 LTPS cut to Gen 4.5 (or &gt;50 cm²/V·s Oxide) + ArrayFIX ACF</td>
+              </tr>
+              <tr class="bg-[#FAF8F5]">
+                <td class="px-4 py-3 font-bold text-[#1E293B]">Dedicated Wafer Scale</td>
+                <td class="px-4 py-3">~96k–120k 6" active demand (182k cap.)</td>
+                <td class="px-4 py-3">~30k–60k 6" eq. wafers/yr</td>
+                <td class="px-4 py-3 font-semibold text-[#0F4C5C]">~180k–300k+ 8" wafers/yr (for 3–5M 12–16" panels/yr)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-[#E5DFD6] bg-[#F3EFEA] py-6 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#64748B]">
+      <div>MicroLED Display Cost Teardown &amp; Automotive BOM Benchmark Explorer (2025–2035)</div>
+      <div>Sources: Omdia, TrendForce, UBI Research, Yole Group, Counterpoint/DSCC, SID 2025/2026, MIA &amp; Supplier Filings</div>
+    </div>
+  </footer>
+
+  <script>
+    const FX_EUR = 0.92;
+    let currentCurrency = 'USD';
+    let currentTier = 'wearable';
+    let currentMetric = 'total';
+    let currentSubsystem = 'epi';
+
+    let diagonalChartInstance = null;
+    let ubiBomChartInstance = null;
+    let throughputChartInstance = null;
+    let simulatorChartInstance = null;
+
+    function fmtMoney(usd, decimals = 0) {
+      const val = currentCurrency === 'USD' ? usd : usd * FX_EUR;
+      const sym = currentCurrency === 'USD' ? '$' : '€';
+      return sym + val.toLocaleString('en-US', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      });
+    }
+
+    function fmtRange(lowUsd, highUsd, decimals = 0) {
+      return `${fmtMoney(lowUsd, decimals)}–${fmtMoney(highUsd, decimals)}`;
+    }
+
+    function wrapLabel(str, maxChars = 16) {
+      if (str.length <= maxChars) return str;
+      const words = str.split(' ');
+      const lines = [];
+      let current = '';
+      words.forEach(w => {
+        if ((current + ' ' + w).trim().length <= maxChars) {
+          current = (current + ' ' + w).trim();
+        } else {
+          if (current) lines.push(current);
+          current = w;
+        }
+      });
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    const tierDetails = {
+      wearable: {
+        title: '1.3"–2.1" Wearable Display Unit BOM Comparison',
+        sub: 'Published smartwatch MicroLED BOMs vs. LTPO AMOLED incumbents',
+        badge: 'Commercial First Mover (2025)',
+        parityWindow: 'Parity Window: 2028–2030',
+        insightTitle: 'Garmin fēnix 8 Pro & Wearable LTPS Reality',
+        insightBody: 'Launched in September 2025 at $1,999 (+$700 over AMOLED) and permanently cut by $300 to $1,699 in February 2026, Garmin’s 1.39" fēnix 8 Pro combines AUO’s Gen 4.5 LTPS backplane, PlayNitride 15×30 µm chips, and Raydium DDICs. Independent analyst teardowns put 1.78"–2.12" wearable MicroLED BOMs at $47.76–$150.00 (2.1×–3.9× OLED), while MIA’s Nov 2026 report reveals the panel draws ~3× AMOLED power—with ~70% lost inside the LTPS backplane—cutting smartwatch battery life from 27 days to 10 days.',
+        bullets: [
+          '• Yole Group (2024): $85/panel Year-1 Apple Watch 2.1" MicroLED vs. <$40 LTPO OLED (>2.1×).',
+          '• TrendForce (2024): $120–$150/panel on 2.12" Watch Ultra vs. ~$38 LTPO OLED (2.5×–3.9×).',
+          '• MIA Jan 2023 Target: $40/panel long-term wearable goal (vs. $20 Series 8 AMOLED); direct wafer bonding without transfer costs ~$500/panel in raw LEDs alone.'
+        ],
+        disclosure: 'TrendForce’s Nov 2025 Garmin BOM analysis and MIA’s Nov 2026 Table 4 wearable model sit behind paywalls; Garmin unit economics are bounded via primary retail price cuts ($700 → $400 premium) and audited 1.78"–2.12" teardowns.',
+        labels: [
+          '1.4" Circular AMOLED (Panox)',
+          '1.78" Watch S8 AMOLED',
+          '2.12" Watch Ultra OLED',
+          '1.78" MicroLED Target (MIA)',
+          '1.78" MicroLED Model (90% Yld)',
+          '2.1" MicroLED Yr-1 (Yole)',
+          '2.12" MicroLED (TrendForce)'
+        ],
+        totalUsd: [16, 18.75, 39, 40, 47.76, 85, 135],
+        areaUsd: [1.63, 1.87, 2.74, 3.99, 4.76, 5.98, 9.50],
+        colors: ['#94A3B8', '#94A3B8', '#64748B', '#3D7A68', '#0F4C5C', '#0F4C5C', '#C86D51']
+      },
+      hud: {
+        title: '4"–7"+ Automotive HUD PGU & Transparent Panel Benchmarks',
+        sub: 'Incumbent AR-HUD PGU cost ceilings vs. transparent MicroLED pricing',
+        badge: 'High-Luminance Niche',
+        parityWindow: 'Flagship OEM Ramp: 2028–2030',
+        insightTitle: 'Beating OLED on Luminance (>50k nits) & Transparency (>60%)',
+        insightBody: 'In automotive HUDs and transparent glazing, MicroLED avoids head-on price fights with $90–$130 small automotive OLEDs by targeting >50,000–200,000 nits pre-projection luminance and >60% optical transmittance. PlayNitride guided for a 2028 automotive volume ramp on its Q2 2026 earnings call, while Tianma (7" 61% transmittance), Innolux/CarUX (50,000-nit HUD), and AUO (Aero Module) lead standardized sampling.',
+        bullets: [
+          '• Ping An Securities AR-HUD Teardown: Total 2D AR-HUD fell to RMB 1,823 (~$253) in 2025E; PGU takes 30%–55% (~$76–$125 TFT-LCD, ~$101–$167 LCoS, ~$139–$229 DLP).',
+          '• Commercial Transparent Anchor: Oct 2026 retail catalog (DisplayMan) lists a 9.4" LTPS transparent MicroLED module (20×40 µm dies) at $4,400 ($18.06/cm²).',
+          '• Macroblock Dec 2025 Investor Deck classifies >80 PPI automotive mirror/A-pillar MicroLED as "High cost (technology not mature yet)".'
+        ],
+        disclosure: 'No tier-1 analyst publishes an unpaywalled unit BOM for 4"–7" MicroLED HUD PGUs (TrendForce’s transparent auto cost report is paywalled). Incumbent PGU budgets are derived directly from Ping An Securities’ published AR-HUD BOM shares.',
+        labels: [
+          '6.7" Auto OLED Console (Panox)',
+          'AR-HUD TFT-LCD PGU (30% share)',
+          'AR-HUD LCoS PGU (40% share)',
+          'AR-HUD DLP PGU (55% share)',
+          '9.4" Transparent MicroLED (Retail)'
+        ],
+        totalUsd: [110, 100.5, 134, 184, 4400],
+        areaUsd: [0.95, 2.50, 3.35, 4.60, 18.06],
+        colors: ['#94A3B8', '#64748B', '#64748B', '#475569', '#C86D51']
+      },
+      cockpit: {
+        title: '12"–16" Direct-View Automotive Cockpit BOM Comparison',
+        sub: 'MicroLED 2023–2027F cost trajectory vs. Gen 6/8.7 Tandem OLED & MiniLED LCD',
+        badge: 'Severe Cost Cliff',
+        parityWindow: 'Parity Window: 2032–2035',
+        insightTitle: 'Chasing a Moving Target: Gen 8.6/8.7 Tandem OLED',
+        insightBody: 'Omdia forecasts 12.1" and 14.6" direct-view MicroLED manufacturing costs falling ~75% from $8,000–$10,000 (2023) to $1,800–$2,400 by 2027—still 4.6×–12.0× above 12.3"–15.6" automotive OLED and Gen 6 Tandem OLED ($160–$390). Worse, Samsung Display, BOE, and TCL CSOT are ramping Gen 8.6/8.7 fabs in 2026–2027 that cut Tandem OLED manufacturing costs by 20%–39% (toward ~$177 on 11.1"), prompting Omdia to cut its MicroLED forecast in Oct 2026.',
+        bullets: [
+          '• Counterpoint Nov 2026: 15.6" FHD IT LCD is $31 ($41 QHD / $73 UHD); MiniLED BLU retains a ~$35 premium over conventional LCD by 2030.',
+          '• Omdia May 2024: 12.9" Gen 6 Tandem OLED ($380–$390) cost just 14% more to make than ultra-high-zone (>2,000-zone) MiniLED LCD (~$342 derived proxy).',
+          '• UBI Research Feb 2026: 101" MicroLED TV teardown sits at $52,000 ($1.85/cm²), disproving simplistic signage $/m² extrapolations.'
+        ],
+        disclosure: 'Gen 8.7 Tandem OLED ~$177 and 2030F 15.6" MiniLED LCD ~$66–$76 are explicitly tagged as derived arithmetic from Counterpoint’s published -39% Gen 8.7 step and +$35 2030 BLU premium applied to Omdia/Counterpoint base quotes.',
+        labels: [
+          '15.6" FHD Conv. LCD (2026)',
+          '15.6" MiniLED LCD Floor (2030F)',
+          '11.1" Tandem OLED Gen 8.7 (-39%)',
+          '12.3" Auto OLED Cluster (Panox)',
+          '15.6" Auto OLED CID (Panox)',
+          '12.9" High-Zone MiniLED Proxy',
+          '12.9" Gen 6 Tandem OLED (Omdia)',
+          '12.1" MicroLED 2027F (Omdia)',
+          '14.6" MicroLED 2027F (Omdia)',
+          '16.1" Transparent MicroLED (Retail)'
+        ],
+        totalUsd: [31, 71, 177, 200, 250, 342, 385, 1800, 2400, 5150],
+        areaUsd: [0.046, 0.106, 0.476, 0.623, 0.373, 0.664, 0.747, 4.24, 4.08, 7.21],
+        colors: ['#94A3B8', '#94A3B8', '#3D7A68', '#64748B', '#64748B', '#475569', '#0F4C5C', '#C86D51', '#C86D51', '#9A4A32']
+      }
+    };
+
+    const masterBenchmarks = [
+      { seg: 'Wearable', spec: '1.4" Circular AMOLED (454×454, 500 nit)', area: '9.79 cm²', low: 12, high: 20, normLow: 1.23, normHigh: 2.04, source: 'Panox Display Mar 2026', ev: 'Vendor Claim' },
+      { seg: 'Wearable', spec: '1.78" Apple Watch S7/S8 AMOLED (448×368)', area: '10.03 cm²', low: 17.5, high: 20, normLow: 1.74, normHigh: 1.99, source: 'Counterpoint / MIA 2023', ev: 'Analyst Report' },
+      { seg: 'Wearable', spec: '1.92–2.12" Watch Ultra 2 LTPO OLED', area: '14.21 cm²', low: 38, high: 40, normLow: 2.67, normHigh: 2.82, source: 'Yole 2024 / TrendForce', ev: 'Analyst Report' },
+      { seg: 'Wearable', spec: '1.78" Smartwatch MicroLED (Long-Term Target)', area: '10.03 cm²', low: 40, high: 40, normLow: 3.99, normHigh: 3.99, source: 'MIA Jan 2023 White Paper', ev: 'Industry Association' },
+      { seg: 'Wearable', spec: '1.78–2.1" Wearable MicroLED (6" Wafer, 90% Yld)', area: '10.03 cm²', low: 47.76, high: 47.76, normLow: 4.76, normHigh: 4.76, source: 'Display Daily / Counterpoint Model', ev: 'Derived' },
+      { seg: 'Wearable', spec: '2.1" Apple Watch MicroLED (Year-1 Ramp)', area: '14.21 cm²', low: 85, high: 85, normLow: 5.98, normHigh: 5.98, source: 'Yole Group 2024', ev: 'Analyst Report' },
+      { seg: 'Wearable', spec: '2.12" Apple Watch Ultra MicroLED (2024–2026)', area: '14.21 cm²', low: 120, high: 150, normLow: 8.45, normHigh: 10.56, source: 'TrendForce 2024', ev: 'Analyst Report' },
+      { seg: 'HUD / Transp.', spec: '6.7" Automotive OLED Console (1080×1920, 800 nit)', area: '115.6 cm²', low: 90, high: 130, normLow: 0.78, normHigh: 1.12, source: 'Panox Display Mar 2026', ev: 'Vendor Claim' },
+      { seg: 'HUD / Transp.', spec: '2D AR-HUD Incumbent PGU Budget (TFT / LCoS / DLP)', area: 'PGU Core', low: 76, high: 229, normLow: null, normHigh: null, source: 'Derived from Ping An Securities (30–55% PGU)', ev: 'Derived' },
+      { seg: 'HUD / Transp.', spec: '9.4" Transparent MicroLED Module (LTPS, 20×40 µm)', area: '243.6 cm²', low: 4400, high: 4400, normLow: 18.06, normHigh: 18.06, source: 'DisplayMan Oct 2026 Retail Catalog', ev: 'Vendor Claim' },
+      { seg: '12–16" Cockpit', spec: '15.6" FHD Conventional LCD (IT, excl. touch, 2026)', area: '670.9 cm²', low: 31, high: 31, normLow: 0.046, normHigh: 0.046, source: 'Counterpoint / DSCC Nov 2026', ev: 'Analyst Report' },
+      { seg: '12–16" Cockpit', spec: '15.6" QHD / UHD Conventional LCD (IT, 2026)', area: '670.9 cm²', low: 41, high: 73, normLow: 0.061, normHigh: 0.109, source: 'Counterpoint / DSCC Nov 2026', ev: 'Analyst Report' },
+      { seg: '12–16" Cockpit', spec: '15.6" MiniLED LCD Floor (2030F, +$35 BLU premium)', area: '670.9 cm²', low: 66, high: 76, normLow: 0.098, normHigh: 0.113, source: 'Derived: Counterpoint 2026 LCD + 2030 BLU', ev: 'Derived' },
+      { seg: '12–16" Cockpit', spec: '12.3" Automotive OLED Cluster (1920×720, 1,000 nit)', area: '320.9 cm²', low: 160, high: 240, normLow: 0.50, normHigh: 0.75, source: 'Panox Display Mar 2026', ev: 'Vendor Claim' },
+      { seg: '12–16" Cockpit', spec: '15.6" Automotive OLED CID (1920×1080, 800 nit)', area: '670.9 cm²', low: 200, high: 300, normLow: 0.30, normHigh: 0.45, source: 'Panox Display Mar 2026', ev: 'Vendor Claim' },
+      { seg: '12–16" Cockpit', spec: '11.1" Tandem OLED on Gen 8.7 (-39% vs Gen 6)', area: '371.4 cm²', low: 177, high: 177, normLow: 0.476, normHigh: 0.476, source: 'Derived: Counterpoint -39% on Omdia $290 G6', ev: 'Derived' },
+      { seg: '12–16" Cockpit', spec: '12.9" Ultra-High-Zone (>2,000-zone) MiniLED LCD', area: '515.3 cm²', low: 342, high: 342, normLow: 0.664, normHigh: 0.664, source: 'Derived Proxy: Omdia $390 Tandem ÷ 1.14', ev: 'Derived' },
+      { seg: '12–16" Cockpit', spec: '11.1" / 12.9" Gen 6 LTPO Tandem OLED (2024–25)', area: '371–515 cm²', low: 280, high: 390, normLow: 0.76, normHigh: 0.78, source: 'Omdia / BusinessKorea', ev: 'Analyst Report' },
+      { seg: '12–16" Cockpit', spec: '12.1" / 14.6" Direct-View MicroLED (2023 Actual)', area: '425–588 cm²', low: 8000, high: 10000, normLow: 17.02, normHigh: 18.84, source: 'Omdia 2023 Cost Roadmap', ev: 'Analyst Report' },
+      { seg: '12–16" Cockpit', spec: '12.1" / 14.6" Direct-View MicroLED (2027F)', area: '425–588 cm²', low: 1800, high: 2400, normLow: 4.08, normHigh: 4.24, source: 'Omdia 2023–2027F Forecast', ev: 'Analyst Report' },
+      { seg: '12–16" Cockpit', spec: '16.1" Transparent MicroLED (LTPS, 20×40 µm)', area: '714.6 cm²', low: 5150, high: 5150, normLow: 7.21, normHigh: 7.21, source: 'DisplayMan Oct 2026 Retail Catalog', ev: 'Vendor Claim' },
+      { seg: 'Large TV Ref.', spec: '101" TFT-Backplane MicroLED TV (Feb 2026)', area: '28,120 cm²', low: 52000, high: 52000, normLow: 1.85, normHigh: 1.85, source: 'UBI Research Primary Teardown', ev: 'Analyst Report' }
+    ];
+
+    function renderDiagonalSection() {
+      const data = tierDetails[currentTier];
+      document.getElementById('tier-chart-title').textContent = data.title;
+      document.getElementById('tier-chart-sub').textContent = data.sub;
+      document.getElementById('tier-badge').textContent = data.badge;
+      document.getElementById('tier-parity-window').textContent = data.parityWindow;
+      document.getElementById('tier-insight-title').textContent = data.insightTitle;
+      document.getElementById('tier-insight-body').textContent = data.insightBody;
+      document.getElementById('tier-disclosure').textContent = data.disclosure;
+
+      const bulletsEl = document.getElementById('tier-bullets');
+      bulletsEl.innerHTML = data.bullets.map(b => `<div>${b}</div>`).join('');
+
+      const values = (currentMetric === 'total' ? data.totalUsd : data.areaUsd).map(v =>
+        currentCurrency === 'USD' ? v : +(v * FX_EUR).toFixed(currentMetric === 'total' ? 2 : 3)
+      );
+      const sym = currentCurrency === 'USD' ? '$' : '€';
+      const unitLabel = currentMetric === 'total' ? `Unit Cost (${sym}/panel)` : `Normalized Cost (${sym}/cm²)`;
+
+      const ctx = document.getElementById('diagonalChart').getContext('2d');
+      if (diagonalChartInstance) diagonalChartInstance.destroy();
+
+      diagonalChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: data.labels.map(l => wrapLabel(l, 16)),
+          datasets: [{
+            label: unitLabel,
+            data: values,
+            backgroundColor: data.colors,
+            borderRadius: 6,
+            maxBarThickness: 42
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                title: (items) => data.labels[items[0].dataIndex],
+                label: (ctx) => {
+                  const val = ctx.parsed.y;
+                  return currentMetric === 'total'
+                    ? ` ${sym}${val.toLocaleString('en-US', { maximumFractionDigits: 2 })} / panel`
+                    : ` ${sym}${val.toFixed(3)} / cm²`;
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              grid: { color: '#EFEAE2' },
+              ticks: {
+                font: { size: 11 },
+                callback: (val) => sym + val.toLocaleString()
+              }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { font: { size: 10 } }
+            }
+          }
+        }
+      });
+    }
+
+    function renderBenchmarkTable() {
+      const evFilter = document.getElementById('filter-evidence').value;
+      const query = document.getElementById('search-benchmark').value.toLowerCase().trim();
+      const tbody = document.getElementById('benchmark-tbody');
+
+      const filtered = masterBenchmarks.filter(row => {
+        const matchEv = evFilter === 'all' || row.ev.includes(evFilter);
+        const matchQuery = !query ||
+          row.spec.toLowerCase().includes(query) ||
+          row.source.toLowerCase().includes(query) ||
+          row.seg.toLowerCase().includes(query);
+        return matchEv && matchQuery;
+      });
+
+      tbody.innerHTML = filtered.map(row => {
+        const priceStr = row.low === row.high
+          ? fmtMoney(row.low, row.low < 100 ? 2 : 0)
+          : `${fmtMoney(row.low, row.low < 100 ? 2 : 0)}–${fmtMoney(row.high, row.high < 100 ? 2 : 0)}`;
+
+        let normStr = 'N/A (System Share)';
+        if (row.normLow !== null) {
+          normStr = row.normLow === row.normHigh
+            ? `${fmtMoney(row.normLow, 3)}/cm²`
+            : `${fmtMoney(row.normLow, 2)}–${fmtMoney(row.normHigh, 2)}/cm²`;
+        }
+
+        let badgeClass = 'bg-[#64748B]/15 text-[#334155]';
+        if (row.ev === 'Analyst Report') badgeClass = 'bg-[#0F4C5C]/15 text-[#0F4C5C]';
+        if (row.ev === 'Industry Association') badgeClass = 'bg-[#3D7A68]/15 text-[#2B594B]';
+        if (row.ev === 'Vendor Claim') badgeClass = 'bg-[#D97706]/15 text-[#92400E]';
+
+        return `
+          <tr class="hover:bg-[#FAF8F5] transition">
+            <td class="px-3.5 py-2.5 font-semibold text-[#0F4C5C] whitespace-nowrap">${row.seg}</td>
+            <td class="px-3.5 py-2.5 font-medium text-[#1E293B]">${row.spec}</td>
+            <td class="px-3.5 py-2.5 text-right text-[#475569] whitespace-nowrap">${row.area}</td>
+            <td class="px-3.5 py-2.5 text-right font-bold text-[#1E293B] whitespace-nowrap">${priceStr}</td>
+            <td class="px-3.5 py-2.5 text-right text-[#475569] whitespace-nowrap">${normStr}</td>
+            <td class="px-3.5 py-2.5">
+              <div class="text-[#334155]">${row.source}</div>
+              <span class="inline-block mt-0.5 px-2 py-0.5 rounded text-[10px] font-semibold ${badgeClass}">${row.ev}</span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderUbiChart() {
+      const ctx = document.getElementById('ubiBomChart').getContext('2d');
+      if (ubiBomChartInstance) ubiBomChartInstance.destroy();
+      const rawUsd = [28913, 15932, 3016, 4160];
+      const vals = rawUsd.map(v => currentCurrency === 'USD' ? v : Math.round(v * FX_EUR));
+      const sym = currentCurrency === 'USD' ? '$' : '€';
+
+      ubiBomChartInstance = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: [
+            'MicroLED Chips (55.6%)',
+            'TFT Backplane (30.6%)',
+            'Module Components (5.8%)',
+            'Set / Chassis Assembly (8.0%)'
+          ],
+          datasets: [{
+            data: vals,
+            backgroundColor: ['#0F4C5C', '#C86D51', '#3D7A68', '#94A3B8'],
+            borderWidth: 2,
+            borderColor: '#FAF8F5'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '60%',
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { font: { size: 11 }, boxWidth: 12, padding: 10 }
+            },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => ` ${ctx.label}: ${sym}${ctx.parsed.toLocaleString()}`
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function renderSubsystemDetail() {
+      const container = document.getElementById('subsystem-detail');
+      if (throughputChartInstance) {
+        throughputChartInstance.destroy();
+        throughputChartInstance = null;
+      }
+
+      if (currentSubsystem === 'epi') {
+        container.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-bold text-[#1E293B]">1. 6-Inch vs. 8-Inch GaN/AlGaInP Epiwafer &amp; Chip-on-Carrier (COC)</h3>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#0F4C5C]/15 text-[#0F4C5C]">#1 BOM Driver (&gt;50%)</span>
+            </div>
+            <p class="text-xs sm:text-sm text-[#334155] leading-relaxed">
+              While bare 4" sapphire fell to $12–$18 in 2025, display-grade 6" blue GaN epiwafers require ≤1 nm wavelength σ and cost ~$500–$800 bare, rising to <strong>${fmtMoney(2500)}</strong> after wafer-level mesa/passivation processing (MIA Jan 2023). Native AlGaInP red on GaAs costs more and loses <strong>31.7% peak EQE after 280 hrs</strong> below ~10 µm (MDPI Crystals 2025), driving migration to native InGaN red (&gt;20% peak EQE on 5 µm devices) or blue+QD conversion. TrendForce projects 6" RGB COC falling to <strong>${fmtRange(3000, 4000)} by 2028</strong> as Chip-on-Wafer (COW) replaces temporary carriers.
+            </p>
+            <div class="overflow-x-auto rounded-lg border border-[#E2DBD0] bg-white">
+              <table class="min-w-full divide-y divide-[#E2DBD0] text-xs">
+                <thead class="bg-[#F3EFEA] font-semibold text-[#1E293B]">
+                  <tr>
+                    <th class="px-3 py-2 text-left">Wafer Platform</th>
+                    <th class="px-3 py-2 text-right">Total / Usable Area</th>
+                    <th class="px-3 py-2 text-right">Dies @ 30×15 µm</th>
+                    <th class="px-3 py-2 text-right">Dies @ 10×5 µm</th>
+                    <th class="px-3 py-2 text-left">Cost &amp; Commercial Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#EFEAE2]">
+                  <tr>
+                    <td class="px-3 py-2 font-semibold">4" Sapphire (100mm)</td>
+                    <td class="px-3 py-2 text-right">8,107 / 4,900 mm²</td>
+                    <td class="px-3 py-2 text-right">8.1M / 4.9M</td>
+                    <td class="px-3 py-2 text-right">54.0M / 32.6M</td>
+                    <td class="px-3 py-2">Bare $12–$18; legacy R&amp;D only</td>
+                  </tr>
+                  <tr class="bg-[#FAF8F5]">
+                    <td class="px-3 py-2 font-semibold text-[#0F4C5C]">6" Sapphire (150mm)</td>
+                    <td class="px-3 py-2 text-right">18,241 / 10,000 mm²</td>
+                    <td class="px-3 py-2 text-right">18.2M / 10.0M</td>
+                    <td class="px-3 py-2 text-right">121.6M / 66.6M</td>
+                    <td class="px-3 py-2">Processed ${fmtMoney(2500)}; 2028F COC ${fmtRange(3000, 4000)}</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3 py-2 font-semibold text-[#3D7A68]">8" GaN-on-Si (200mm)</td>
+                    <td class="px-3 py-2 text-right">32,430 / 19,600 mm²</td>
+                    <td class="px-3 py-2 text-right">32.4M / 19.6M</td>
+                    <td class="px-3 py-2 text-right font-bold text-[#3D7A68]">216.2M / 130.6M</td>
+                    <td class="px-3 py-2">Bare Si ~$5; ALLOS/Ennostar parity; Kulim 2 mid-2030s</td>
+                  </tr>
+                  <tr class="bg-[#FAF8F5]">
+                    <td class="px-3 py-2 font-semibold">12" GaN-on-Si (300mm)</td>
+                    <td class="px-3 py-2 text-right">~70,686 mm² (2.25× 8")</td>
+                    <td class="px-3 py-2 text-right">~70M+</td>
+                    <td class="px-3 py-2 text-right">~485M+</td>
+                    <td class="px-3 py-2">CMOS pilot (imec/MICLEDI, Mojo Vision, Starksemi)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      } else if (currentSubsystem === 'transfer') {
+        container.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-bold text-[#1E293B]">2. Mass Transfer Throughput (UPH) &amp; Equipment Depreciation</h3>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#C86D51]/15 text-[#9A4A32]">AUO #2 Cost Driver</span>
+            </div>
+            <p class="text-xs sm:text-sm text-[#334155] leading-relaxed">
+              Equipment vendors do not publish audited per-tool prices in filings (secondary reports cite ~$2.0M illustrative tool CapEx). On a 14.6" FHD cockpit (6.22M chips), a $2.0M tool depreciated over 5 years (7,000 hrs/yr = ${fmtMoney(57.14, 2)}/hr) adds <strong>${fmtMoney(71.09, 2)}/panel</strong> at 5M UPH, <strong>${fmtMoney(16.16, 2)}/panel</strong> nominal at SID P-103’s 22M UPH, and <strong>${fmtMoney(8.89, 2)}/panel</strong> nominal at 40M UPH (~${fmtRange(13, 18)} at 50%–70% OEE). Below 20M UPH, depreciation breaks automotive BOM targets.
+            </p>
+            <div class="chart-container-sm bg-white p-3 rounded-lg border border-[#E2DBD0]">
+              <canvas role="img" aria-label="Mass-transfer throughput chart" id="throughputChart"></canvas>
+            </div>
+          </div>
+        `;
+        const tCtx = document.getElementById('throughputChart').getContext('2d');
+        throughputChartInstance = new Chart(tCtx, {
+          type: 'bar',
+          data: {
+            labels: [
+              'Mechanical Pick & Place',
+              'K&S LUMINEX (Precision)',
+              'Coherent UVtransfer Base',
+              'X-Celeprint Elastomer Stamp',
+              'SID P-103 Direct Laser',
+              'K&S LUMINEX (SCAN Mode)',
+              'Gen 4.5 Batch Laser (Analyst)',
+              'eLux Fluidic Self-Assembly'
+            ].map(l => wrapLabel(l, 22)),
+            datasets: [{
+              label: 'Throughput (Million UPH)',
+              data: [0.025, 0.54, 4.0, 6.4, 22.0, 30.0, 40.0, 50.0],
+              backgroundColor: ['#94A3B8', '#64748B', '#0F4C5C', '#0F4C5C', '#0F4C5C', '#3D7A68', '#3D7A68', '#D97706'],
+              borderRadius: 4
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => ` ${ctx.parsed.x} Million UPH`
+                }
+              }
+            },
+            scales: {
+              x: {
+                beginAtZero: true,
+                title: { display: true, text: 'Million Units Per Hour (UPH)', font: { size: 10 } },
+                ticks: { font: { size: 10 } }
+              },
+              y: {
+                ticks: { font: { size: 10 } }
+              }
+            }
+          }
+        });
+      } else if (currentSubsystem === 'repair') {
+        container.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-bold text-[#1E293B]">3. Single-Die Laser Inspection &amp; Defect Repair Economics</h3>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#C86D51]/15 text-[#9A4A32]">BOE #2 Cost Driver</span>
+            </div>
+            <p class="text-xs sm:text-sm text-[#334155] leading-relaxed">
+              At SID Display Week 2025, PlayNitride CEO Charles Li named <strong>inspection equipment</strong> the sector’s primary operational bottleneck, while BOE CTO Alex Chen ranked <strong>defect detection &amp; repair</strong> #2 in total BOM. Even at 99.99999% (7-nine) yield, a 4K screen (&gt;24M subpixels) still leaves ~2 bad LEDs; at late-2025’s 99.99% (4-nine) yield, a 14.6" FHD automotive panel has <strong>622 defective subpixels</strong> and a 4K panel has <strong>2,400 defects</strong>—requiring separate thermal/laser recipes for AlGaInP Red vs. InGaN Green/Blue dies.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="bg-white p-3.5 rounded-lg border border-[#E2DBD0]">
+                <div class="font-bold text-[#0F4C5C] mb-1">Cycle Time Compression</div>
+                <p class="text-[#334155]">Early manual/semi-automated repair took <strong>~1 minute/chip</strong> (~1 hr per smartwatch at 4-nine yield = 50 defects, MIA Jan 2023). Automated laser repair has compressed single-die cycle time to <strong>0.6 seconds/chip (~1.67 chips/sec)</strong> (ACS AMI 2025).</p>
+              </div>
+              <div class="bg-white p-3.5 rounded-lg border border-[#E2DBD0]">
+                <div class="font-bold text-[#0F4C5C] mb-1">Tooling &amp; Sensitivity Anchors</div>
+                <p class="text-[#334155]">Contrel’s CµL-LRM (515/257 nm, ±1.5 µm) targets &gt;99.999% post-repair yield; InZiv R-EL Glide tests millions of LEDs/hr; Chengdu Vistar combines selective mass repair with single-die rework. Unverified secondary trade sources cite $1–$3/defect as a sensitivity anchor.</p>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (currentSubsystem === 'backplane') {
+        container.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-bold text-[#1E293B]">4. Gen 3.5 vs. Gen 4.5 vs. Gen 6 LTPS Backplane Cost per m²</h3>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#0F4C5C]/15 text-[#0F4C5C]">30.6% of UBI BOM</span>
+            </div>
+            <p class="text-xs sm:text-sm text-[#334155] leading-relaxed">
+              While quarterly $/m² LTPS tables are paywalled (Omdia/Counterpoint), IHS/Omdia’s fab-scaling model shows migrating from <strong>Gen 4/4.5 (730×920 mm = 0.672 m²)</strong> to <strong>Gen 6 (1,500×1,850 mm = 2.775 m², 4.13× area)</strong> cuts total panel cost by <strong>27%–32%</strong> (from 1.09×–1.18× down to 0.80×–0.82×). Standard AMOLED LTPS uses 9–11 masks ($48–$84/m² raw array materials), whereas MicroLED LTPS requires <strong>17–24 photomasks</strong> (Omdia) for PWM compensation and sidewall wiring—costing <strong>${fmtMoney(5665)}/m² (${fmtMoney(0.567, 3)}/cm²)</strong> in UBI’s Feb 2026 teardown.
+            </p>
+            <div class="overflow-x-auto rounded-lg border border-[#E2DBD0] bg-white">
+              <table class="min-w-full divide-y divide-[#E2DBD0] text-xs">
+                <thead class="bg-[#F3EFEA] font-semibold">
+                  <tr>
+                    <th class="px-3 py-2 text-left">TFT Generation</th>
+                    <th class="px-3 py-2 text-right">Glass Size &amp; Area</th>
+                    <th class="px-3 py-2 text-right">14.6" Cuts</th>
+                    <th class="px-3 py-2 text-left">2025–2027 Industry Deployment</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#EFEAE2]">
+                  <tr>
+                    <td class="px-3 py-2 font-semibold">Gen 3.5 LTPS</td>
+                    <td class="px-3 py-2 text-right">620×750 mm (0.465 m²)</td>
+                    <td class="px-3 py-2 text-right">~6 panels</td>
+                    <td class="px-3 py-2">Wearables &amp; legacy pilot runs</td>
+                  </tr>
+                  <tr class="bg-[#FAF8F5]">
+                    <td class="px-3 py-2 font-semibold text-[#0F4C5C]">Gen 4.5 LTPS (Standard)</td>
+                    <td class="px-3 py-2 text-right">730×920 mm (0.672 m²)</td>
+                    <td class="px-3 py-2 text-right">~8 panels</td>
+                    <td class="px-3 py-2">AUO (Garmin/42" tile), Chengdu Vistar (RMB 3B), PlayNitride Kunshan (RMB 3.5B, Dec 2026)</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3 py-2 font-semibold text-[#3D7A68]">Gen 6 LTPS (Quarter-Cut)</td>
+                    <td class="px-3 py-2 text-right">1,500×1,850 mm (2.775 m²)</td>
+                    <td class="px-3 py-2 text-right">~36 panels</td>
+                    <td class="px-3 py-2">Amortized Gen 6 array cut into Gen 4.5 quarters for mass transfer (PlayNitride/BOE SID 2025)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      } else if (currentSubsystem === 'driver') {
+        container.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-bold text-[#1E293B]">5. Driver IC, TCON &amp; Micro-IC Architectures</h3>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#D97706]/15 text-[#92400E]">70% Wearable Power Loss</span>
+            </div>
+            <p class="text-xs sm:text-sm text-[#334155] leading-relaxed">
+              Standard AMOLED DDICs take 10%–15% of BOM ($0.30–$0.60 per 960-ch chip), but automotive MicroLED requires <strong>Hybrid PWM/PAM driving</strong> plus pixel-level <strong>Demura</strong> to prevent current-induced wavelength shifts across AlGaInP Red and InGaN Green/Blue emitters. Mature-node foundry hikes (TSMC, UMC, Vanguard, PSMC) are also raising DDIC costs in 2026–2027.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="bg-white p-3.5 rounded-lg border border-[#E2DBD0]">
+                <div class="font-bold text-[#0F4C5C] mb-1">LTPS + COF Stack (Macroblock / Raydium)</div>
+                <p class="text-[#334155]">Macroblock pairs a MicroLED TCON with COF Gate + Source Drivers and Demura. On Garmin’s fēnix 8 Pro (Raydium DDIC), MIA Nov 2026 notes ~70% of display power is consumed by the LTPS backplane/driver circuit, requiring LTPO adoption.</p>
+              </div>
+              <div class="bg-white p-3.5 rounded-lg border border-[#E2DBD0]">
+                <div class="font-bold text-[#0F4C5C] mb-1">CMOS Micro-ICs on Glass (Daktronics / CEA-Leti)</div>
+                <p class="text-[#334155]">Transferred silicon micro-ICs simplify PWM and Known Good Die screening, but AUO CTO Wei-Lung Liau confirmed at SID 2025 they cost more than TFT backplanes. Macroblock (FY25 rev -19%, net loss NT$81.8M) and Sapien (99% H1 26 NRE) remain pre-volume.</p>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (currentSubsystem === 'bonding') {
+        container.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-bold text-[#1E293B]">6. Dexerials Particle-Arrayed ACF (ArrayFIX®) vs. Au–Sn Eutectic</h3>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#3D7A68]/15 text-[#2B594B]">Low-Temp Gen 4.5 Enabler</span>
+            </div>
+            <p class="text-xs sm:text-sm text-[#334155] leading-relaxed">
+              Dexerials holds <strong>79.4% global ACF share</strong> (FY25 net sales ¥113.8B / €650M; 35% business margin) and shrunk ArrayFIX® conductive particles to <strong>2.2 µm at 58 kpcs/mm²</strong>, enabling bonding on pads down to <strong>30–100 µm²</strong> (TrendForce Nov 2025). While Dexerials remained cautious on MicroLED ACF volume in May 2026 due to market delays, ArrayFIX eliminates Au/Sn micro-bump electroplating and cuts thermal warpage on direct-view glass.
+            </p>
+            <div class="overflow-x-auto rounded-lg border border-[#E2DBD0] bg-white">
+              <table class="min-w-full divide-y divide-[#E2DBD0] text-xs">
+                <thead class="bg-[#F3EFEA] font-semibold">
+                  <tr>
+                    <th class="px-3 py-2 text-left">Attribute</th>
+                    <th class="px-3 py-2 text-left text-[#0F4C5C]">Dexerials ArrayFIX® Particle-Arrayed ACF</th>
+                    <th class="px-3 py-2 text-left text-[#C86D51]">Au–Sn Eutectic / Cu-Sn Micro-Bump</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#EFEAE2]">
+                  <tr>
+                    <td class="px-3 py-2 font-semibold">Process Temperature</td>
+                    <td class="px-3 py-2">RT–50°C temporary tacking; ~140°C collective cure</td>
+                    <td class="px-3 py-2">220°C–280°C+ reflow / laser-assisted bonding (LAB)</td>
+                  </tr>
+                  <tr class="bg-[#FAF8F5]">
+                    <td class="px-3 py-2 font-semibold">Wafer Bump Prep</td>
+                    <td class="px-3 py-2">None required (standard flat electrodes)</td>
+                    <td class="px-3 py-2">Requires electroplated Au/Sn micro-bumps (e.g., 3 µm Sn + 100 nm Au)</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3 py-2 font-semibold">Pitch &amp; Bridging Risk</td>
+                    <td class="px-3 py-2">2.2 µm arrayed particles; ≤30–100 µm² pads; zero lateral bridging</td>
+                    <td class="px-3 py-2">Down to 1 µm bump / 4 µm pitch (ETRI SITRAB 4,000 PPI), higher short risk</td>
+                  </tr>
+                  <tr class="bg-[#FAF8F5]">
+                    <td class="px-3 py-2 font-semibold">Primary Auto Fit</td>
+                    <td class="px-3 py-2 font-semibold text-[#0F4C5C]">12–16" direct-view Gen 4.5/6 glass &amp; laser-selective rework</td>
+                    <td class="px-3 py-2 font-semibold text-[#C86D51]">&gt;100,000-nit AR-HUD PGUs requiring high thermal dissipation</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function runSimulator() {
+      const format = document.getElementById('sim-format').value;
+      const die = document.getElementById('sim-die').value;
+      const wafer = document.getElementById('sim-wafer').value;
+      const yieldPct = parseFloat(document.getElementById('sim-yield').value);
+      const uphMillions = parseFloat(document.getElementById('sim-uph').value);
+
+      document.getElementById('sim-uph-label').textContent = `${uphMillions.toFixed(1)}M UPH`;
+
+      const formatSpecs = {
+        fhd: { emitters: 6220800, backplaneUsd: uphMillions >= 25 ? 145 : 340, oledTargetLow: 160, oledTargetHigh: 375, oledBase: 220, label: '2030 Auto OLED' },
+        qhd: { emitters: 11059200, backplaneUsd: uphMillions >= 25 ? 185 : 450, oledTargetLow: 200, oledTargetHigh: 420, oledBase: 260, label: '2030 2K OLED' },
+        watch: { emitters: 485650, backplaneUsd: uphMillions >= 10 ? 14 : 22, oledTargetLow: 20, oledTargetHigh: 57, oledBase: 38, label: 'Ultra OLED' }
+      }[format];
+
+      const fullCircleDies6in = {
+        '20x40': 10800000,
+        '15x30': 18241000,
+        '10x10': 68000000,
+        '10x5': 121600000
+      }[die];
+
+      const is8in = wafer.startsWith('8in');
+      const waferCostUsd = wafer.endsWith('3500') ? 3500 : (wafer.endsWith('1500') ? 1500 : 2500);
+      const areaMult = is8in ? 1.778 : 1.0;
+      const goodDiesPerWafer = fullCircleDies6in * areaMult * 0.90 * 0.90;
+
+      const wafersPerPanel = formatSpecs.emitters / goodDiesPerWafer;
+      const chipCostUsd = wafersPerPanel * waferCostUsd;
+
+      const toolHourlyRate = 2000000 / (5 * 7000 * 0.65);
+      const hoursPerPanel = formatSpecs.emitters / (uphMillions * 1000000);
+      const transferCostUsd = hoursPerPanel * toolHourlyRate;
+
+      const defectRate = (100 - yieldPct) / 100;
+      const defects = Math.round(formatSpecs.emitters * defectRate);
+      const repairUnitUsd = yieldPct >= 99.999 ? 0.50 : 1.00;
+      const repairCostUsd = defects * repairUnitUsd;
+
+      const totalBomUsd = chipCostUsd + transferCostUsd + repairCostUsd + formatSpecs.backplaneUsd;
+      const oledMult = totalBomUsd / formatSpecs.oledBase;
+      const wafersPerMillionPanels = Math.round(wafersPerPanel * 1000000);
+
+      document.getElementById('out-total-bom').textContent = fmtMoney(totalBomUsd, 0);
+      document.getElementById('out-oled-mult').textContent = `${oledMult.toFixed(1)}× ${formatSpecs.label}`;
+      document.getElementById('out-chip-cost').textContent = fmtMoney(chipCostUsd, 0);
+      document.getElementById('out-chip-share').textContent = `${((chipCostUsd / totalBomUsd) * 100).toFixed(1)}% of BOM`;
+      document.getElementById('out-defects').textContent = defects.toLocaleString();
+      document.getElementById('out-repair-cost').textContent = `~${fmtMoney(repairCostUsd, 0)} repair sens.`;
+      document.getElementById('out-wafers-yr').textContent = wafersPerMillionPanels >= 1000
+        ? `${Math.round(wafersPerMillionPanels / 1000)}k`
+        : wafersPerMillionPanels.toLocaleString();
+      document.getElementById('out-good-dies').textContent = `${(goodDiesPerWafer / 1000000).toFixed(1)}M good dies/wfr`;
+
+      const pill = document.getElementById('out-status-pill');
+      if (totalBomUsd <= formatSpecs.oledTargetHigh) {
+        pill.textContent = 'Inside 1.0×–1.5× Parity Envelope!';
+        pill.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#3D7A68]/20 text-[#2B594B]';
+      } else {
+        pill.textContent = `${oledMult.toFixed(1)}× OLED — Above Parity Ceiling`;
+        pill.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#C86D51]/15 text-[#9A4A32]';
+      }
+
+      const mult = currentCurrency === 'USD' ? 1 : FX_EUR;
+      const sym = currentCurrency === 'USD' ? '$' : '€';
+
+      const ctx = document.getElementById('simulatorChart').getContext('2d');
+      if (simulatorChartInstance) simulatorChartInstance.destroy();
+
+      simulatorChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['Simulated MicroLED BOM', '1.5× OLED Parity Ceiling', '1.0× OLED Parity Target'],
+          datasets: [
+            {
+              label: 'Epi & MicroLED Chips',
+              data: [+(chipCostUsd * mult).toFixed(1), 0, 0],
+              backgroundColor: '#0F4C5C'
+            },
+            {
+              label: 'Mass Transfer Deprec.',
+              data: [+(transferCostUsd * mult).toFixed(1), 0, 0],
+              backgroundColor: '#4F6D7A'
+            },
+            {
+              label: 'Inspection & Repair',
+              data: [+(repairCostUsd * mult).toFixed(1), 0, 0],
+              backgroundColor: '#C86D51'
+            },
+            {
+              label: 'Backplane + DDIC + Bonding',
+              data: [+(formatSpecs.backplaneUsd * mult).toFixed(1), 0, 0],
+              backgroundColor: '#94A3B8'
+            },
+            {
+              label: 'Target OLED Benchmark',
+              data: [0, +(formatSpecs.oledTargetHigh * mult).toFixed(1), +(formatSpecs.oledTargetLow * mult).toFixed(1)],
+              backgroundColor: '#3D7A68'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom', labels: { font: { size: 10 }, boxWidth: 11 } },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => ctx.parsed.y > 0 ? ` ${ctx.dataset.label}: ${sym}${ctx.parsed.y.toLocaleString()}` : null
+              }
+            }
+          },
+          scales: {
+            x: { stacked: true, grid: { display: false }, ticks: { font: { size: 11 } } },
+            y: {
+              stacked: true,
+              beginAtZero: true,
+              grid: { color: '#EFEAE2' },
+              ticks: { font: { size: 11 }, callback: (v) => sym + v.toLocaleString() }
+            }
+          }
+        }
+      });
+    }
+
+    function updateAllCurrencyDisplays() {
+      document.getElementById('kpi-wearable').textContent = fmtRange(47.76, 150, 2);
+      document.getElementById('kpi-auto-2027').textContent = fmtRange(1800, 2400, 0);
+      document.getElementById('kpi-parity').textContent = `${fmtRange(160, 375, 0)}/panel`;
+
+      renderDiagonalSection();
+      renderBenchmarkTable();
+      renderUbiChart();
+      renderSubsystemDetail();
+      runSimulator();
+    }
+
+    document.getElementById('btn-usd').addEventListener('click', () => {
+      currentCurrency = 'USD';
+      document.getElementById('btn-usd').className = 'px-3 py-1 text-xs font-semibold rounded-md bg-[#0F4C5C] text-white transition';
+      document.getElementById('btn-eur').className = 'px-3 py-1 text-xs font-semibold rounded-md text-[#334155] hover:text-[#1E293B] transition';
+      updateAllCurrencyDisplays();
+    });
+
+    document.getElementById('btn-eur').addEventListener('click', () => {
+      currentCurrency = 'EUR';
+      document.getElementById('btn-eur').className = 'px-3 py-1 text-xs font-semibold rounded-md bg-[#0F4C5C] text-white transition';
+      document.getElementById('btn-usd').className = 'px-3 py-1 text-xs font-semibold rounded-md text-[#334155] hover:text-[#1E293B] transition';
+      updateAllCurrencyDisplays();
+    });
+
+    document.querySelectorAll('.tier-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tier-btn').forEach(b => {
+          b.classList.remove('tab-active');
+          b.classList.add('tab-inactive');
+        });
+        btn.classList.remove('tab-inactive');
+        btn.classList.add('tab-active');
+        currentTier = btn.getAttribute('data-tier');
+        renderDiagonalSection();
+      });
+    });
+
+    document.getElementById('metric-total').addEventListener('click', () => {
+      currentMetric = 'total';
+      document.getElementById('metric-total').className = 'px-2.5 py-1 text-xs font-semibold rounded bg-[#0F4C5C] text-white';
+      document.getElementById('metric-area').className = 'px-2.5 py-1 text-xs font-semibold rounded text-[#334155]';
+      renderDiagonalSection();
+    });
+
+    document.getElementById('metric-area').addEventListener('click', () => {
+      currentMetric = 'area';
+      document.getElementById('metric-area').className = 'px-2.5 py-1 text-xs font-semibold rounded bg-[#0F4C5C] text-white';
+      document.getElementById('metric-total').className = 'px-2.5 py-1 text-xs font-semibold rounded text-[#334155]';
+      renderDiagonalSection();
+    });
+
+    document.getElementById('filter-evidence').addEventListener('change', renderBenchmarkTable);
+    document.getElementById('search-benchmark').addEventListener('input', renderBenchmarkTable);
+
+    document.querySelectorAll('.sub-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.sub-btn').forEach(b => {
+          b.classList.remove('tab-active');
+          b.classList.add('tab-inactive');
+        });
+        btn.classList.remove('tab-inactive');
+        btn.classList.add('tab-active');
+        currentSubsystem = btn.getAttribute('data-sub');
+        renderSubsystemDetail();
+      });
+    });
+
+    ['sim-format', 'sim-die', 'sim-wafer', 'sim-yield', 'sim-uph'].forEach(id => {
+      document.getElementById(id).addEventListener('input', runSimulator);
+      document.getElementById(id).addEventListener('change', runSimulator);
+    });
+
+    document.getElementById('preset-2026').addEventListener('click', () => {
+      document.getElementById('sim-format').value = 'fhd';
+      document.getElementById('sim-die').value = '15x30';
+      document.getElementById('sim-wafer').value = '6in_2500';
+      document.getElementById('sim-yield').value = '99.99';
+      document.getElementById('sim-uph').value = '5';
+      runSimulator();
+    });
+
+    document.getElementById('preset-parity').addEventListener('click', () => {
+      document.getElementById('sim-format').value = 'fhd';
+      document.getElementById('sim-die').value = '10x5';
+      document.getElementById('sim-wafer').value = '8in_1500';
+      document.getElementById('sim-yield').value = '99.9999';
+      document.getElementById('sim-uph').value = '35';
+      runSimulator();
+    });
+
+    window.addEventListener('DOMContentLoaded', updateAllCurrencyDisplays);
+  </script>
+</body>
+</html>

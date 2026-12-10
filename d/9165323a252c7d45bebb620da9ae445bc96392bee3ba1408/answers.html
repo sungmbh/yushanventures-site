@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="description" content="Private document portal." />
+<meta name="theme-color" content="#0F766E" />
+<title>AUMOVIO × co-pace × Yushan - MicroLED Workstream 1</title>
+<style>
+  :root {
+    --bg: #FAF8F5; --ink: #1E293B; --muted: #64748B;
+    --teal: #0F766E; --teal-deep: #0F4C5C; --amber: #B45309;
+    --line: #E7E1D8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background:
+      radial-gradient(1200px 500px at 85% -10%, rgba(15,118,110,.10), transparent 60%),
+      radial-gradient(900px 420px at -10% 8%, rgba(180,83,9,.07), transparent 55%),
+      var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 40px 20px 72px; }
+  .hero {
+    position: relative; overflow: hidden;
+    background: linear-gradient(135deg, rgba(255,255,255,.85), rgba(255,255,255,.55));
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,.7);
+    border-radius: 24px;
+    box-shadow: 0 1px 2px rgba(30,41,59,.06), 0 12px 32px -12px rgba(30,41,59,.18), 0 32px 64px -32px rgba(15,76,92,.25);
+    padding: 36px 32px 30px;
+  }
+  .logos { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-bottom: 22px; }
+  .logos img { height: 34px; border-radius: 6px; width: auto; object-fit: contain; }
+  .logos .x { color: var(--muted); font-weight: 300; font-size: 20px; }
+  .copace-mark {
+    font-weight: 800; font-size: 22px; letter-spacing: -0.02em; color: var(--teal-deep);
+    padding: 2px 0;
+  }
+  .copace-mark span { color: var(--amber); }
+  .backpill {
+    display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+    font-size: 12.5px; font-weight: 700; color: var(--teal-deep);
+    background: #fff; border: 1px solid var(--line); border-radius: 999px;
+    padding: 8px 16px; margin-bottom: 18px;
+    box-shadow: 0 1px 2px rgba(30,41,59,.05), 0 6px 16px -8px rgba(30,41,59,.15);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .backpill:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(30,41,59,.06), 0 12px 24px -10px rgba(30,41,59,.2); }
+  .eyebrow {
+    display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--teal); margin-bottom: 10px;
+  }
+  h1 { font-size: clamp(26px, 4.5vw, 40px); line-height: 1.12; letter-spacing: -0.02em; font-weight: 800; }
+  h1 em { font-style: normal; color: var(--teal); }
+  .sub { margin-top: 12px; color: var(--muted); font-size: 15px; line-height: 1.55; max-width: 660px; }
+
+  .nextstep {
+    margin-top: 22px;
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, var(--teal), var(--teal-deep));
+    color: #fff; border-radius: 16px; padding: 16px 18px;
+    box-shadow: 0 10px 26px -10px rgba(15,76,92,.55), inset 0 1px 0 rgba(255,255,255,.25);
+  }
+  .nextstep .ns-tag {
+    flex: none; font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+    background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35);
+    padding: 4px 8px; border-radius: 999px; margin-top: 2px;
+  }
+  .nextstep p { font-size: 14.5px; line-height: 1.5; }
+  .nextstep strong { color: #FDE68A; }
+
+  .sect {
+    margin: 44px 0 4px; font-size: 11px; font-weight: 800; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--teal-deep);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .sect::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .sect-sub { color: var(--muted); font-size: 13px; margin: 8px 0 0; max-width: 720px; line-height: 1.55; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; margin-top: 18px; }
+  .card {
+    display: flex; flex-direction: column; text-decoration: none; color: inherit;
+    background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 24px;
+    box-shadow: 0 1px 2px rgba(30,41,59,.05), 0 8px 24px -10px rgba(30,41,59,.14), 0 24px 48px -28px rgba(15,76,92,.22);
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    position: relative; overflow: hidden;
+  }
+  .card::before {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 4px;
+    background: linear-gradient(90deg, var(--teal), var(--amber)); opacity: .85;
+  }
+  a.card:hover, a.card:focus-visible {
+    transform: translateY(-4px); border-color: #D8D0C2;
+    box-shadow: 0 2px 4px rgba(30,41,59,.06), 0 16px 36px -12px rgba(30,41,59,.2), 0 40px 80px -36px rgba(15,76,92,.3);
+  }
+  a.card:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+  .tag { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--amber); margin-bottom: 10px; }
+  .card h2, .card h3 { font-size: 19px; line-height: 1.25; font-weight: 750; letter-spacing: -0.01em; }
+  .card p { margin-top: 10px; font-size: 13.5px; line-height: 1.55; color: var(--muted); flex: 1; }
+  .meta { margin-top: 18px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--muted); }
+  .open { font-weight: 700; color: var(--teal); display: inline-flex; align-items: center; gap: 6px; }
+  .open::after { content: "→"; }
+
+  /* Our role */
+  .role {
+    margin-top: 18px; background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 26px;
+    box-shadow: 0 1px 2px rgba(30,41,59,.05), 0 8px 24px -10px rgba(30,41,59,.14), 0 24px 48px -28px rgba(15,76,92,.22);
+  }
+  .role p.lead { font-size: 15px; line-height: 1.65; color: var(--ink); max-width: 860px; }
+  .role p.lead strong { color: var(--teal-deep); }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 20px; }
+  .split .box { border-radius: 14px; padding: 16px 18px; font-size: 13.5px; line-height: 1.6; }
+  .split .lead-box { background: rgba(15,118,110,.08); border: 1px solid rgba(15,118,110,.25); }
+  .split .sup-box { background: rgba(180,83,9,.06); border: 1px solid rgba(180,83,9,.2); }
+  .split .box b { display: block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 8px; }
+  .split .lead-box b { color: var(--teal); }
+  .split .sup-box b { color: var(--amber); }
+  .team { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+  .person {
+    display: flex; align-items: center; gap: 12px; background: var(--bg);
+    border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px 6px 6px;
+  }
+  .person img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+  .person .nm { font-size: 13.5px; font-weight: 700; }
+  .person .rl { font-size: 11.5px; color: var(--muted); }
+
+  /* Answer cards */
+  .answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-top: 18px; }
+  .ans {
+    background: #fff; border-radius: 20px; padding: 22px 22px 20px;
+    border: 1px solid rgba(15,118,110,.35);
+    box-shadow:
+      0 1px 2px rgba(30,41,59,.06),
+      0 10px 28px -8px rgba(15,118,110,.22),
+      0 30px 60px -30px rgba(15,76,92,.4),
+      inset 0 1px 0 rgba(255,255,255,.9);
+    position: relative; overflow: hidden;
+  }
+  .ans::before {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 5px;
+    background: linear-gradient(90deg, var(--teal), var(--amber));
+  }
+  .ans .q { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+  .ans .q b { color: var(--ink); font-weight: 650; }
+  .ans .who { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--teal); background: rgba(15,118,110,.1); border-radius: 999px; padding: 3px 9px; margin-bottom: 10px; }
+  .ans .a {
+    margin-top: 12px; border-left: 3px solid var(--teal); padding: 2px 0 2px 14px;
+    font-size: 14px; line-height: 1.6; color: var(--ink);
+  }
+  .ans .a .chip { font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--amber); display: block; margin-bottom: 6px; }
+  .ans .a .so { display: block; margin-top: 8px; font-weight: 750; color: var(--teal-deep); }
+
+  .openq {
+    margin-top: 20px; border: 1px dashed rgba(180,83,9,.5); background: rgba(180,83,9,.05);
+    border-radius: 16px; padding: 18px 20px; font-size: 13.5px; line-height: 1.6;
+  }
+  .openq b { color: var(--amber); display: block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 8px; }
+  .openq ul { margin-left: 18px; color: var(--ink); }
+  .openq li { margin-top: 4px; }
+
+  /* Next steps flow */
+  .flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 18px; }
+  .step {
+    background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 20px;
+    box-shadow: 0 1px 2px rgba(30,41,59,.05), 0 8px 24px -10px rgba(30,41,59,.14);
+    position: relative;
+  }
+  .step .n {
+    width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--teal), var(--teal-deep)); color: #fff;
+    font-weight: 800; font-size: 14px; margin-bottom: 12px;
+    box-shadow: 0 6px 14px -6px rgba(15,76,92,.5);
+  }
+  .step h3 { font-size: 15.5px; font-weight: 750; letter-spacing: -0.01em; }
+  .step p { margin-top: 8px; font-size: 13px; line-height: 1.55; color: var(--muted); }
+
+  .mini-cal { margin-top: 16px; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+  .mini-cal .cal-head { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; color: var(--teal-deep); margin-bottom: 8px; }
+  .mini-cal .cal-head span:last-child { color: var(--amber); }
+  .mini-cal table { width: 100%; border-collapse: collapse; font-size: 10.5px; text-align: center; color: var(--muted); }
+  .mini-cal th { font-weight: 700; color: var(--teal); padding: 2px 0; }
+  .mini-cal td { padding: 2.5px 0; border-radius: 6px; }
+  .mini-cal td.ces { background: var(--teal); color: #fff; font-weight: 700; }
+
+  .sp-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .sp-head img { height: 16px; width: auto; }
+  .sp-head span { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--amber); }
+
+  .foot { margin-top: 44px; text-align: center; font-size: 12px; color: var(--muted); line-height: 1.7; }
+
+  @media (max-width: 640px) {
+    .wrap { padding: 20px 14px 56px; }
+    .hero { padding: 24px 20px 22px; border-radius: 20px; }
+    .logos img { height: 28px; }
+    .copace-mark { font-size: 19px; }
+    .nextstep { flex-direction: column; gap: 8px; }
+    .split { grid-template-columns: 1fr; }
+    .answers { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+  @media print {
+    .card, .ans { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="backpill" href="./">&larr; Portal</a>
+
+  <header class="hero">
+    <div class="logos">
+      <img src="../../assets/aumovio-logo.png" alt="AUMOVIO" />
+      <span class="x">×</span>
+      <span class="copace-mark">co<span>-</span>pace</span>
+      <span class="x">×</span>
+      <img src="../../assets/yushan-logo.png" alt="Yushan Ventures" />
+    </div>
+    <span class="eyebrow">MicroLED Diversification · Workstream 1</span>
+    <h1>Our role, <em>our answers</em>, what happens next</h1>
+    <p class="sub">Workstream 1 turns the shortlisted microLED applications into a business case. This page states what Yushan Ventures does in it, what we came back with on your viability questions, and the next step. Confidential - shared directly, not listed anywhere public.</p>
+    <div class="nextstep">
+      <span class="ns-tag">Next logical step</span>
+      <p><strong>Pick the application first, then the technology.</strong> Once AUMOVIO selects the target applications, Yushan takes those product candidates to suppliers and checks the bill of materials to estimate a selling price.</p>
+    </div>
+  </header>
+
+  <p class="sect">Our role</p>
+  <div class="role">
+    <p class="lead">Yushan Ventures is co-pace's scouting and analysis partner in Workstream 1. <strong>We lead the technology-route and supplier work:</strong> route economics across uCMOS, LTPS and MiP, and cost, yield and roadmap data from our supplier network. <strong>We support</strong> AUMOVIO Market Intelligence and Business Controlling, who lead market sizing and the business case itself.</p>
+    <div class="split">
+      <div class="box lead-box"><b>Yushan leads</b>Technology route assessment · route economics · supplier options and quotations · ecosystem business case · technology readiness timing</div>
+      <div class="box sup-box"><b>Yushan supports</b>Application market assessment · revenue forecast · business case development · market entry timing recommendation</div>
+    </div>
+    <div class="team">
+      <div class="person"><img src="../../assets/VH.jpeg" alt="Volker Heistermann" /><div><div class="nm">Volker Heistermann</div><div class="rl">Project management</div></div></div>
+      <div class="person"><img src="../../assets/kyle-hu.jpg" alt="Kyle Hu" /><div><div class="nm">Kyle Hu</div><div class="rl">Technology lead</div></div></div>
+      <div class="person"><img src="../../assets/bruce-bateman.jpg" alt="Bruce Bateman" /><div><div class="nm">Bruce Bateman</div><div class="rl">Research analyst</div></div></div>
+    </div>
+  </div>
+
+  <p class="sect">Our answers to your questions</p>
+  <p class="sect-sub">From the green Yushan column of the WS 1 deliverables workbook, December 9. The headline answers, question by question:</p>
+  <div class="answers">
+    <div class="ans">
+      <span class="who">Yushan leads</span>
+      <p class="q"><b>Does uCMOS have a cost advantage over LTPS - today and on the supplier cost roadmap?</b></p>
+      <div class="a"><span class="chip">Yushan answer</span>
+        Today: yes, where displays are very small - microdisplays and projection. On the roadmap: no. uCMOS needs RGB dies plus the driver chip transferred separately onto the backplane, one more transfer step than LTPS, which lowers yield and adds chip cost. LTPS backplanes also reach mass production sooner. The alternative is MiP: dies packaged and tested before transfer, so repair is avoided - but about 40 PPI against up to 180 PPI for LTPS.
+        <span class="so">Pick the application first, then the technology.</span>
+      </div>
+    </div>
+    <div class="ans">
+      <span class="who">Yushan leads</span>
+      <p class="q"><b>Which ecosystem creates the strongest business case - LTPS or uCMOS?</b></p>
+      <div class="a"><span class="chip">Yushan answer</span>
+        For the current entry point, the uCMOS ecosystem gives the stronger business case. LTPS serves larger displays, and there microLED displays are still too expensive to compete with OLED or MiniLED.
+      </div>
+    </div>
+    <div class="ans">
+      <span class="who">Yushan supports</span>
+      <p class="q"><b>When does each application become commercially attractive - enter now, later, or monitor only?</b></p>
+      <div class="a"><span class="chip">Yushan answer</span>
+        Transparent display first, then exterior light functions (projection, ADB). Projection in about 2 to 3 years, transparent display in about 3 to 4 years, possibly 5. Projection competes with DLP and LBS and needs further study. Transparent display is held back by cost, and microLED is probably the only technology that can do it. We see no third application at the moment.
+      </div>
+    </div>
+    <div class="ans">
+      <span class="who">Yushan leads</span>
+      <p class="q"><b>Which suppliers are critical to achieving target economics?</b></p>
+      <div class="a"><span class="chip">Yushan answer</span>
+        If economics means lower cost of microLED products, the critical suppliers are in China, and they are the large suppliers.
+      </div>
+    </div>
+    <div class="ans">
+      <span class="who">Yushan supports</span>
+      <p class="q"><b>What is the TAM/SAM/SOM for each shortlisted application, projected to 2035?</b></p>
+      <div class="a"><span class="chip">Yushan answer</span>
+        The shortlisted applications are new product ideas that general microLED market data does not categorize, so no market projection exists for these specific products. AUMOVIO should lead this investigation. Yushan can take the product candidates to suppliers and check the total bill of materials to estimate a selling price.
+      </div>
+    </div>
+    <div class="ans">
+      <span class="who">Yushan leads</span>
+      <p class="q"><b>Where do the cost curves, yield and roadmap assumptions come from?</b></p>
+      <div class="a"><span class="chip">Yushan answer</span>
+        Yushan will ask suppliers in its network for their internal yield, cost and roadmap projections - when yield, repair cost and chip cost reach given levels, and how confident they are - and pass on whatever they provide. Purchasing data from research firms is outside the current scope and would be a pass-through cost. AUMOVIO's own cost and roadmap assumptions for its products have to come from AUMOVIO.
+      </div>
+    </div>
+  </div>
+  <div class="openq">
+    <b>Where we need your input</b>
+    <ul>
+      <li>Module supplier definition: which part of the module AUMOVIO would supply - our answer depends on it.</li>
+      <li>Solution Realization Model: what it covers, so we can comment on the strongest implementation approach.</li>
+      <li>One deliverable row (market entry timing, financial thresholds) is under review by Yushan - current timing views are in the transparent-display answer above.</li>
+    </ul>
+  </div>
+
+  <p class="sect">What happens next</p>
+  <p class="sect-sub">Once AUMOVIO enters its data, the business case builds on the co-pace platform - visible to the whole team.</p>
+  <div class="flow">
+    <div class="step"><div class="n">1</div><h3>AUMOVIO enters its data</h3><p>Product candidates and the BU's own assumptions - revenue, cost, margin - go into the platform. Each BU contact brings the assumptions for their products.</p></div>
+    <div class="step"><div class="n">2</div><h3>Yushan takes them to suppliers</h3><p>We check the bill of materials with suppliers in our network and collect their yield, cost and roadmap projections for the chosen candidates.</p></div>
+    <div class="step"><div class="n">3</div><h3>The business case comes together</h3><p>Assumptions, supplier data and the route recommendation land in one place, tracked live - from candidate to a quantified business case.</p></div>
+  </div>
+  <main class="grid" style="margin-top:16px">
+    <a class="card" href="https://copace-desk.onrender.com" target="_blank" rel="noopener">
+      <span class="tag">Live Platform</span>
+      <h2>co-pace Scouting Platform</h2>
+      <p>The live co-pace desk: startup scouting, demo-day triage, target shortlists and ratings. External link - opens the platform's own sign-in.</p>
+      <div class="meta"><span>External - sign-in required</span><span class="open">Open</span></div>
+    </a>
+  </main>
+
+  <p class="sect">Files on AUMOVIO SharePoint</p>
+  <main class="grid">
+    <a class="card" href="https://aumovio.sharepoint.com/:x:/r/teams/team_ext_30006889/Shared%20Documents/General/04_Business%20Case/WS%201%20deliverables%20v0.2.xlsx?d=wdf08972ea332430e8b649db5015f0de5&csf=1&web=1&e=A672PZ" target="_blank" rel="noopener">
+      <div class="sp-head"><img src="../../assets/microsoft-logo.svg" alt="Microsoft" /><span>WS1 workbook · Excel</span></div>
+      <h2>WS 1 Deliverables v0.2 - with Yushan's answers</h2>
+      <p>The source workbook behind the answers above: viability questions, leads and support per topic, with Yushan's replies in the green column. 04_Business Case folder.</p>
+      <div class="meta"><span>External - AUMOVIO SharePoint</span><span class="open">Open</span></div>
+    </a>
+    <a class="card" href="https://aumovio.sharepoint.com/:p:/r/teams/cs_30006552/Shared%20Documents/WS4_New%20Applications/Evaluation_Files%20for%20Distribution/19102026_%C2%B5LED_Ideation_Roadmap.pptx?d=w92484a9971764a898e26062ad3a80985&csf=1&web=1&e=kFFcI6" target="_blank" rel="noopener">
+      <div class="sp-head"><img src="../../assets/microsoft-logo.svg" alt="Microsoft" /><span>WS4 reference · PowerPoint</span></div>
+      <h2>µLED Ideation Roadmap</h2>
+      <p>AUMOVIO's own roadmap estimation from the WS4 evaluation files - the reference for the uCMOS economics timing question. Shared for distribution inside the project.</p>
+      <div class="meta"><span>External - AUMOVIO SharePoint</span><span class="open">Open</span></div>
+    </a>
+    <a class="card" href="https://aumovio.sharepoint.com/:x:/r/teams/team_ext_30006889/Shared%20Documents/General/03_Manufacturing%20and%20Value%20Chain/261209%20AUMOVIO_CES2027_MicroLED_Directory-v6.xlsx?d=w033304f731744fc990bdf47fa55c2822&csf=1&web=1&e=v57VDu" target="_blank" rel="noopener">
+      <div class="sp-head" style="justify-content:space-between;width:100%"><span style="display:flex;align-items:center;gap:8px"><img src="../../assets/microsoft-logo.svg" alt="Microsoft" /><span>CES 2027 · Excel</span></span><img src="../../assets/ces-logo.svg" alt="CES" style="height:22px;width:auto" /></div>
+      <h2>CES 2027 MicroLED Directory &amp; Calendar</h2>
+      <p>Verified microLED exhibitors, contacts and meetings for Las Vegas, with the meeting-availability sheet at the end. 03_Manufacturing and Value Chain folder.</p>
+      <div class="mini-cal" aria-hidden="true">
+        <div class="cal-head"><span>January 2027</span><span>CES Jan 5-8</span></div>
+        <table>
+          <tr><th>S</th><th>M</th><th>T</th><th>W</th><th>T</th><th>F</th><th>S</th></tr>
+          <tr><td></td><td></td><td></td><td></td><td></td><td>1</td><td>2</td></tr>
+          <tr><td>3</td><td>4</td><td class="ces">5</td><td class="ces">6</td><td class="ces">7</td><td class="ces">8</td><td>9</td></tr>
+          <tr><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td></tr>
+          <tr><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td></tr>
+          <tr><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td></tr>
+          <tr><td>31</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </table>
+      </div>
+      <div class="meta" style="margin-top:14px"><span>External - AUMOVIO SharePoint</span><span class="open">Open</span></div>
+    </a>
+  </main>
+
+  <p class="foot">Private share. This page is unlisted and marked noindex.<br />AUMOVIO × co-pace × Yushan Ventures - internal working material.</p>
+</div>
+</body>
+</html>

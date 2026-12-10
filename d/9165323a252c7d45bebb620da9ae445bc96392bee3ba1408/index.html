@@ -75,6 +75,15 @@
   .open::after { content: "→"; transition: transform .18s ease; }
   .card:hover .open::after { transform: translateX(4px); }
   .foot { margin-top: 36px; text-align: center; color: #94A3B8; font-size: 12px; line-height: 1.6; }
+
+  .sect { margin: 30px 0 4px; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #94A3B8; }
+  .mini-cal { margin-top: 14px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px 12px; background: linear-gradient(180deg, #FFFFFF, #FBFAF7); }
+  .mini-cal .cal-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 11px; font-weight: 800; color: var(--teal-deep); margin-bottom: 6px; }
+  .mini-cal .cal-head span:last-child { color: var(--muted); font-weight: 600; }
+  .mini-cal table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .mini-cal th { font-size: 9px; color: #94A3B8; font-weight: 700; padding: 1px 0; text-align: center; }
+  .mini-cal td { font-size: 10px; text-align: center; padding: 2.5px 0; border-radius: 6px; color: var(--ink); }
+  .mini-cal td.ces { background: #0F766E; color: #fff; font-weight: 800; box-shadow: 0 2px 6px -2px rgba(15,118,110,.6); }
   @media (max-width: 480px) {
     .wrap { padding: 24px 14px 56px; }
     .hero { padding: 26px 20px 24px; border-radius: 18px; }
@@ -105,6 +114,7 @@
     <p class="sub">Three interactive working documents on the MicroLED adjacency: the commercialization playbook, the 2026–2035 market study, and the BOM cost teardown. Confidential — shared directly, not listed anywhere public.</p>
   </header>
 
+  <p class="sect">Documents</p>
   <main class="grid">
     <a class="card" href="../0787914f43652555abf3d0e37ffab0d7ed03d4da133bc8aa/">
       <span class="tag">Playbook</span>
@@ -124,11 +134,33 @@
       <p>Source-attributed benchmark audit across wearables, HUDs and direct-view cockpits, with subsystem split, parity simulator and 2035 cost matrix.</p>
       <div class="meta"><span>Interactive · Dec 2026</span><span class="open">Open</span></div>
     </a>
+  </main>
+
+  <p class="sect">Platform &amp; Files</p>
+  <main class="grid">
     <a class="card" href="https://copace-desk.onrender.com" target="_blank" rel="noopener">
       <span class="tag">Live Platform</span>
       <h2>co-pace Scouting Platform</h2>
       <p>The live co-pace desk: startup scouting, demo-day triage, target shortlists and ratings. External link - opens the platform's own sign-in.</p>
       <div class="meta"><span>External - sign-in required</span><span class="open">Open</span></div>
+    </a>
+    <a class="card" href="https://aumovio.sharepoint.com/:x:/r/teams/team_ext_30006889/Shared%20Documents/General/03_Manufacturing%20and%20Value%20Chain/261209%20AUMOVIO_CES2027_MicroLED_Directory-v6.xlsx?d=w033304f731744fc990bdf47fa55c2822&csf=1&web=1&e=v57VDu" target="_blank" rel="noopener">
+      <span class="tag">CES 2027 · SharePoint Excel</span>
+      <h2>CES 2027 MicroLED Directory &amp; Calendar</h2>
+      <p>The shared workbook: verified microLED exhibitors, contacts and meetings for Las Vegas, with the meeting-availability sheet at the end. Opens in AUMOVIO SharePoint - access rights needed.</p>
+      <div class="mini-cal" aria-hidden="true">
+        <div class="cal-head"><span>January 2027</span><span>CES Jan 5-8</span></div>
+        <table>
+          <tr><th>S</th><th>M</th><th>T</th><th>W</th><th>T</th><th>F</th><th>S</th></tr>
+          <tr><td></td><td></td><td></td><td></td><td></td><td>1</td><td>2</td></tr>
+          <tr><td>3</td><td>4</td><td class="ces">5</td><td class="ces">6</td><td class="ces">7</td><td class="ces">8</td><td>9</td></tr>
+          <tr><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td></tr>
+          <tr><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td></tr>
+          <tr><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td></tr>
+          <tr><td>31</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </table>
+      </div>
+      <div class="meta" style="margin-top:14px"><span>External - AUMOVIO SharePoint</span><span class="open">Open</span></div>
     </a>
   </main>
 

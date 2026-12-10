@@ -1334,5 +1334,80 @@
 
     window.addEventListener('DOMContentLoaded', updateAllCurrencyDisplays);
   </script>
+
+  <!-- declutter pass: presentation layer only, no content changes -->
+  <style>
+    section { padding-top: 2.25rem !important; padding-bottom: 2.25rem !important; }
+    @media (min-width: 640px) { section { padding-top: 2.75rem !important; padding-bottom: 2.75rem !important; } }
+    section h2 { letter-spacing: -0.02em; }
+    p { line-height: 1.55; }
+    .dc-lead {
+      font-size: 1.03rem !important; font-weight: 500 !important; color: #1E293B !important;
+      border-left: 3px solid #0F766E; padding-left: 12px !important;
+    }
+    .dc-clamp { position: relative; }
+    .dc-clamped {
+      max-height: 4.7em; overflow: hidden;
+      -webkit-mask-image: linear-gradient(#000 55%, transparent 96%);
+      mask-image: linear-gradient(#000 55%, transparent 96%);
+    }
+    .dc-toggle {
+      margin: 4px 0 12px; font-size: 12px; font-weight: 700; color: #0F766E;
+      background: #F0FDFA; border: 1px solid #99F6E4; padding: 3px 11px;
+      border-radius: 999px; cursor: pointer; font-family: inherit;
+    }
+    .dc-toggle:hover { background: #CCFBF1; }
+    .dc-toggle:focus-visible { outline: 2px solid #0F766E; outline-offset: 2px; }
+    @media print {
+      .dc-clamped { max-height: none !important; -webkit-mask-image: none !important; mask-image: none !important; }
+      .dc-toggle { display: none !important; }
+    }
+  </style>
+  <script>
+  (function () {
+    function process(root) {
+      var scope = root && root.querySelectorAll ? root : document;
+      var secs = scope.matches && scope.matches('section') ? [scope] : Array.prototype.slice.call(scope.querySelectorAll('section'));
+      if (!secs.length && scope === document) secs = Array.prototype.slice.call(document.querySelectorAll('main, body'));
+      secs.forEach(function (sec) {
+        var leadDone = !!sec.querySelector('.dc-lead');
+        Array.prototype.slice.call(sec.querySelectorAll('p')).forEach(function (p) {
+          if (p.dataset.dcDone) return;
+          p.dataset.dcDone = '1';
+          if (p.closest('nav, footer, noscript, .dc-no-clamp')) return;
+          var t = p.textContent.trim();
+          if (t.length < 80) return;
+          if (!leadDone && !p.closest('ul, ol, table')) {
+            p.classList.add('dc-lead'); leadDone = true; return;
+          }
+          if (t.length > 320) {
+            p.classList.add('dc-clamp', 'dc-clamped');
+            var btn = document.createElement('button');
+            btn.type = 'button'; btn.className = 'dc-toggle no-print';
+            btn.textContent = 'Read more';
+            btn.setAttribute('aria-expanded', 'false');
+            btn.addEventListener('click', function () {
+              var closed = p.classList.toggle('dc-clamped');
+              btn.textContent = closed ? 'Read more' : 'Show less';
+              btn.setAttribute('aria-expanded', String(!closed));
+            });
+            p.insertAdjacentElement('afterend', btn);
+          }
+        });
+      });
+    }
+    function boot() {
+      process(document);
+      var timer = null;
+      new MutationObserver(function (muts) {
+        var hit = muts.some(function (m) { return m.addedNodes.length; });
+        if (!hit) return;
+        clearTimeout(timer);
+        timer = setTimeout(function () { process(document); }, 250);
+      }).observe(document.body, { childList: true, subtree: true });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  })();
+  </script>
 </body>
 </html>

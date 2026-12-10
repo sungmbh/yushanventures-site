@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="description" content="Private document portal." />
+<meta name="theme-color" content="#0F766E" />
+<title>AUMOVIO × co-pace × Yushan — Document Portal</title>
+<style>
+  :root {
+    --bg: #FAF8F5; --ink: #1E293B; --muted: #64748B;
+    --teal: #0F766E; --teal-deep: #0F4C5C; --amber: #B45309;
+    --line: #E7E1D8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background:
+      radial-gradient(1200px 500px at 85% -10%, rgba(15,118,110,.10), transparent 60%),
+      radial-gradient(900px 420px at -10% 8%, rgba(180,83,9,.07), transparent 55%),
+      var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 40px 20px 72px; }
+  .hero {
+    position: relative; overflow: hidden;
+    background: linear-gradient(135deg, rgba(255,255,255,.85), rgba(255,255,255,.55));
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,.7);
+    border-radius: 24px;
+    box-shadow: 0 1px 2px rgba(30,41,59,.06), 0 12px 32px -12px rgba(30,41,59,.18), 0 32px 64px -32px rgba(15,76,92,.25);
+    padding: 36px 32px 30px;
+  }
+  .logos { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-bottom: 22px; }
+  .logos img { height: 34px; border-radius: 6px; width: auto; object-fit: contain; }
+  .logos .x { color: var(--muted); font-weight: 300; font-size: 20px; }
+  .copace-mark {
+    font-weight: 800; font-size: 22px; letter-spacing: -0.02em; color: var(--teal-deep);
+    padding: 2px 0;
+  }
+  .copace-mark span { color: var(--amber); }
+  .eyebrow {
+    display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--teal); margin-bottom: 10px;
+  }
+  h1 { font-size: clamp(26px, 4.5vw, 40px); line-height: 1.12; letter-spacing: -0.02em; font-weight: 800; }
+  h1 em { font-style: normal; color: var(--teal); }
+  .sub { margin-top: 12px; color: var(--muted); font-size: 15px; line-height: 1.55; max-width: 640px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; margin-top: 32px; }
+  .card {
+    display: flex; flex-direction: column; text-decoration: none; color: inherit;
+    background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 24px;
+    box-shadow: 0 1px 2px rgba(30,41,59,.05), 0 8px 24px -10px rgba(30,41,59,.14), 0 24px 48px -28px rgba(15,76,92,.22);
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    position: relative; overflow: hidden;
+  }
+  .card::before {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 4px;
+    background: linear-gradient(90deg, var(--teal), var(--amber)); opacity: .85;
+  }
+  .card:hover, .card:focus-visible {
+    transform: translateY(-4px); border-color: #D8D0C2;
+    box-shadow: 0 2px 4px rgba(30,41,59,.06), 0 16px 36px -12px rgba(30,41,59,.2), 0 40px 80px -36px rgba(15,76,92,.3);
+  }
+  .card:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+  .tag { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--amber); margin-bottom: 10px; }
+  .card h2 { font-size: 19px; line-height: 1.25; font-weight: 750; letter-spacing: -0.01em; }
+  .card p { margin-top: 10px; font-size: 13.5px; line-height: 1.55; color: var(--muted); flex: 1; }
+  .meta { margin-top: 18px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--muted); }
+  .open { font-weight: 700; color: var(--teal); display: inline-flex; align-items: center; gap: 6px; }
+  .open::after { content: "→"; transition: transform .18s ease; }
+  .card:hover .open::after { transform: translateX(4px); }
+  .foot { margin-top: 36px; text-align: center; color: #94A3B8; font-size: 12px; line-height: 1.6; }
+  @media (max-width: 480px) {
+    .wrap { padding: 24px 14px 56px; }
+    .hero { padding: 26px 20px 24px; border-radius: 18px; }
+    .logos img { height: 28px; }
+    .copace-mark { font-size: 19px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+  @media print {
+    .card { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="logos">
+      <img src="../../assets/aumovio-logo.png" alt="AUMOVIO" />
+      <span class="x">×</span>
+      <span class="copace-mark">co<span>-</span>pace</span>
+      <span class="x">×</span>
+      <img src="../../assets/yushan-logo.png" alt="Yushan Ventures" />
+    </div>
+    <span class="eyebrow">MicroLED Diversification · Workstream 1</span>
+    <h1>Strategy Document <em>Portal</em></h1>
+    <p class="sub">Three interactive working documents on the MicroLED adjacency: the commercialization playbook, the 2026–2035 market study, and the BOM cost teardown. Confidential — shared directly, not listed anywhere public.</p>
+  </header>
+
+  <main class="grid">
+    <a class="card" href="../0787914f43652555abf3d0e37ffab0d7ed03d4da133bc8aa/">
+      <span class="tag">Playbook</span>
+      <h2>AUMOVIO White-Label &amp; Diversification Playbook</h2>
+      <p>Peer benchmark across 20 Tier-1 suppliers, sprint plan, thesis filters and the captive-channel commercialization model for co-pace ahead of the June 2027 CMD.</p>
+      <div class="meta"><span>Interactive · Dec 2026</span><span class="open">Open</span></div>
+    </a>
+    <a class="card" href="../4f811c5f47bfbb1427aafd9d33a73209eddc2e8318305d41/">
+      <span class="tag">Market Study</span>
+      <h2>Automotive MicroLED Market Study 2026–2035</h2>
+      <p>Decision explorer: 2026 bifurcation timeline, reconciled multi-firm forecasts, 23-application commercial matrix and route economics simulator.</p>
+      <div class="meta"><span>Interactive · Dec 2026</span><span class="open">Open</span></div>
+    </a>
+    <a class="card" href="../49dfb944e293c900fd8f667f6aef153752e4abbb97a7b40b/">
+      <span class="tag">Cost Teardown</span>
+      <h2>MicroLED BOM Cost Teardown 2025–2035</h2>
+      <p>Source-attributed benchmark audit across wearables, HUDs and direct-view cockpits, with subsystem split, parity simulator and 2035 cost matrix.</p>
+      <div class="meta"><span>Interactive · Dec 2026</span><span class="open">Open</span></div>
+    </a>
+  </main>
+
+  <p class="foot">Private share. This page is unlisted and marked noindex.<br />AUMOVIO × co-pace × Yushan Ventures — internal working material.</p>
+</div>
+</body>
+</html>

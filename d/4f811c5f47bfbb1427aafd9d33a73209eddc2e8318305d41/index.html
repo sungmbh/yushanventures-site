@@ -1,0 +1,2380 @@
+<!DOCTYPE html>
+<!-- Chosen Palette: Warm Executive Stone & Petrol Slate (Alabaster #FAF8F5 background, Ivory #FFFFFF cards, Deep Petrol Teal #0F766E primary accent, Warm Terracotta Amber #B45309 secondary accent, Deep Slate #1E293B ink) -->
+<!-- Application Structure Plan: Designed as a 5-view executive decision-support workspace tailored for AUMOVIO SE Workstream 1 (Market Entry Strategy & Business Case) rather than mirroring the report's linear text chapters. The views are: (1) Strategic Synthesis & 2026 Bifurcation (interactive 2026 industry shock/catalyst timeline, value-chain margin gradient vs. panel-maker FIDM+ forward integration chart, and extra-vehicular volume drivers), (2) Forecast Reconciliation & Parent Anchors (multi-tier market sizing chart switching between narrow MicroLED forecasts and parent automotive display/lighting anchors, AR/ADB penetration charts, and filterable cross-firm reconciliation table), (3) 23-Application Commercial Matrix (interactive architecture-route schematic, multi-facet filters by Cluster, Wave, Route, and search query, plus a live Detail Inspector panel), (4) Route Economics & Physics Simulator (5-architecture comparison, interactive 4K defect-repair yield & tool-throughput calculator, AUMOVIO empirical white-point/thermal droop chart, and competing OLED/LCD BOM benchmarks), and (5) Supplier Benchmarks & Audit Guardrails (searchable 13-entity supplier matrix, ams OSRAM commercialization spotlight, and filterable 9-point Data Gaps & Disqualified Syndicate Log). This structure enables rapid strategic triage between immediate Wave 1 low-die/LEDoS opportunities and capital-intensive Wave 3 mass-transfer traps. -->
+<!-- Visualization & Content Choices: 1) Value-Chain Margin & FIDM+ Integration Chart -> Goal: Compare profit pools across L1/L2 opto, L3 panel makers, and L4 Tier-1s -> Chart.js grouped/horizontal bar on Canvas -> Toggle between Margin Gradient and FIDM+ Forward Integration % -> Justifies asset-light Level 4 integration. 2) Forecast Reconciliation & Parent Anchor Chart -> Goal: Reconcile two orders of magnitude in published market sizes -> Chart.js bar chart on Canvas -> Switch between Narrow MicroLED (L1-L3) and Parent Auto Anchors (L2-L4) -> Clarifies true TAM boundaries. 3) AR Imager Mix & Regional ADB Penetration Chart -> Goal: Show extra-vehicular LEDoS volume driver and 2030 regional ADB adoption -> Chart.js grouped bar on Canvas -> Interactive dataset toggle -> Links consumer AR scale to automotive lighting/HUD. 4) AUMOVIO White-Point & Thermal Droop Chart -> Goal: Illustrate empirical 2.5x brightness penalty and thermal uniformity loss -> Chart.js multi-metric bar chart on Canvas -> Toggle between White-Point Penalty and Thermal Load (850 vs 300k nits) -> Grounds technical risk in measured data. 5) Competing Display Panel BOM Comparison Chart -> Goal: Compare G8.7 Tandem OLED, MiniLED LCD, and MicroLED cost curves -> Chart.js bar chart on Canvas -> Visualizes cost-parity gap. 6) Interactive 4K Yield/Throughput Simulator & 23-App Matrix -> Pure HTML/CSS/Tailwind + Vanilla JS -> Zero SVG, zero Mermaid JS used. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="AUMOVIO microLED market study 2026-2035 - interactive decision explorer (private share)." />
+  <meta name="theme-color" content="#0F766E" />
+  <title>AUMOVIO SE | Automotive MicroLED Market Study & 2026–2035 Decision Explorer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1E293B;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      overflow-x: hidden;
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 300px;
+      max-height: 380px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 340px;
+      }
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .nav-tab-active {
+      background-color: #0F766E;
+      color: #FFFFFF;
+      border-color: #0F766E;
+    }
+    .nav-tab-inactive {
+      background-color: #FFFFFF;
+      color: #334155;
+      border-color: #E2DDD2;
+    }
+    .nav-tab-inactive:hover {
+      background-color: #F3EFE6;
+      border-color: #CBD5E1;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #F3EFE6;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 3px;
+    }
+  </style>
+
+  <style>
+    /* accessibility & print improvements (code-only) */
+    [id] { scroll-margin-top: 84px; }
+    a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, [tabindex]:focus-visible {
+      outline: 2px solid #0F766E; outline-offset: 2px; border-radius: 4px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    }
+    @media print {
+      nav, .nav-btn, button, select, input, .no-print { display: none !important; }
+      * { box-shadow: none !important; text-shadow: none !important; }
+      body { background: #fff !important; }
+      .chart-container, canvas { max-width: 100% !important; page-break-inside: avoid; }
+      section, article, [id] { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-teal-100 selection:text-teal-900">
+<noscript><div style="padding:12px 16px;background:#FEF3C7;color:#78350F;font-family:sans-serif;font-size:14px;text-align:center">This interactive document needs JavaScript for charts and filters; the summary text remains readable without it.</div></noscript>
+
+  <header class="bg-white border-b border-[#E5E0D5] sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 text-xs font-semibold tracking-wider uppercase text-teal-800 mb-1">
+            <span class="px-2 py-0.5 bg-teal-50 border border-teal-200 rounded">AUMOVIO SE • Workstream 1</span>
+            <span class="px-2 py-0.5 bg-amber-50 text-amber-800 border border-amber-200 rounded">Audit-Grade Fact Base • Dec 2026</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+            Automotive MicroLED Market Study &amp; 2026–2035 Commercial Forecast
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+            Interactive Market Entry Strategy, Value-Chain Economics (L1–L4), and 23-Application Commercialization Triage
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-left">
+          <div class="bg-[#FAF8F5] border border-[#E5E0D5] rounded-lg px-3 py-2">
+            <div class="text-[11px] font-medium text-slate-500 uppercase">2026 L3 Display Panel</div>
+            <div class="text-sm sm:text-base font-bold text-slate-900 tabular-nums">$105.4M <span class="text-xs font-normal text-amber-700">(Pre-Rev.)</span></div>
+          </div>
+          <div class="bg-[#FAF8F5] border border-[#E5E0D5] rounded-lg px-3 py-2">
+            <div class="text-[11px] font-medium text-slate-500 uppercase">2030 Global ADB</div>
+            <div class="text-sm sm:text-base font-bold text-teal-800 tabular-nums">22.8M Veh <span class="text-xs font-normal text-slate-600">(23.8%)</span></div>
+          </div>
+          <div class="bg-[#FAF8F5] border border-[#E5E0D5] rounded-lg px-3 py-2">
+            <div class="text-[11px] font-medium text-slate-500 uppercase">OLED White Penalty</div>
+            <div class="text-sm sm:text-base font-bold text-amber-800 tabular-nums">2.5x Drop <span class="text-xs font-normal text-slate-600">(-60% Lum.)</span></div>
+          </div>
+          <div class="bg-[#FAF8F5] border border-[#E5E0D5] rounded-lg px-3 py-2">
+            <div class="text-[11px] font-medium text-slate-500 uppercase">AUMOVIO UX 9M26</div>
+            <div class="text-sm sm:text-base font-bold text-slate-900 tabular-nums">€2.1B <span class="text-xs font-normal text-slate-600">(€14M EBIT)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="mt-4 flex flex-wrap gap-2" aria-label="Primary Workspace Views">
+        <button type="button" data-view="overview" class="nav-btn nav-tab-active px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors cursor-pointer">
+          ◈ 1. 2026 Bifurcation &amp; Strategy
+        </button>
+        <button type="button" data-view="forecasts" class="nav-btn nav-tab-inactive px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors cursor-pointer">
+          ⊞ 2. Forecast Reconciliation
+        </button>
+        <button type="button" data-view="applications" class="nav-btn nav-tab-inactive px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors cursor-pointer">
+          ⬡ 3. 23-Application Matrix
+        </button>
+        <button type="button" data-view="economics" class="nav-btn nav-tab-inactive px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors cursor-pointer">
+          ⚡ 4. Route Economics &amp; Physics
+        </button>
+        <button type="button" data-view="suppliers" class="nav-btn nav-tab-inactive px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors cursor-pointer">
+          ⚖ 5. Suppliers &amp; Audit Guardrails
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+
+    <section id="view-overview" class="view-section space-y-6">
+      <div class="bg-white border border-[#E5E0D5] rounded-xl p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 border-b border-[#EFECE4] pb-4 mb-5">
+          <div class="max-w-3xl">
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-800">Executive Synthesis • Strategic Positioning</span>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">
+              The 2026 MicroLED Bifurcation: Silicon-Bonded Scaling vs. Mass-Transfer Retrenchment
+            </h2>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              This section synthesizes the decisive structural split documented across 2026 audited filings and analyst releases (Omdia, Yole Group, TrendForce, Counterpoint). Use the interactive timeline and value-chain margin charts below to explore why AUMOVIO SE should avoid capital-intensive Level 1–3 panel manufacturing and capture near-term margin as an asset-light Level 4 optical, HMI, and SDV system integrator.
+            </p>
+          </div>
+          <div class="bg-teal-50/80 border border-teal-200 rounded-lg p-3.5 lg:w-80 shrink-0">
+            <div class="text-xs font-bold text-teal-900 uppercase tracking-wide mb-1">Core WS1 Strategic Thesis</div>
+            <ul class="text-xs text-teal-950 space-y-1.5 leading-snug">
+              <li>▸ <strong>Avoid L1–L3 Panel CapEx:</strong> Mass-transfer TFT displays face 2.5x–5x+ OLED cost, 2.5x white-point loss, and panel-maker FIDM+ encroachment.</li>
+              <li>▸ <strong>Capture Wave 1 (2026–28):</strong> Hybrid MicroLED analog pointers (<em>Analog meets Digital</em>), pixelated ADB headlamps, and DGP puddle lamps.</li>
+              <li>▸ <strong>Position Wave 2 (2028–30):</strong> 100k+ nit PHUDs and compact mirrors/knobs; keep 12–23"+ cockpit screens in MY2031–35+.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-[#F6FAF9] border border-teal-200 rounded-xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-teal-800 bg-teal-100 px-2.5 py-0.5 rounded">Commercial Breakthrough • Crossing Scale</span>
+              <span class="text-xs font-semibold text-teal-900">LEDoS / uCMOS Route</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900">Monolithic MicroLED-on-Silicon Enters Series Production</h3>
+            <p class="text-xs sm:text-sm text-slate-700 mt-1.5 leading-relaxed">
+              Eliminating discrete chip mass transfer via wafer-to-wafer CMOS bonding unlocked commercial series production in <strong>16,000–25,600-pixel ADB headlamps</strong> (VW, Porsche, Audi, Mercedes-Benz, Opel, NIO, Zeekr), drove <strong>AR smart glasses</strong> up 111%–118% YoY to <strong>1.31M units in 2026</strong> (40% LEDoS share), and catalyzed an <strong>$800M–$848M AI data-center optical interconnect</strong> engine by 2030–2031.
+            </p>
+          </div>
+
+          <div class="bg-[#FDF8F3] border border-amber-200 rounded-xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded">Acute Retrenchment • 2026 Reset</span>
+              <span class="text-xs font-semibold text-amber-900">Mass-Transfer TFT Route</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900">Direct-View TFT MicroLED Suffers Major Cancellations</h3>
+            <p class="text-xs sm:text-sm text-slate-700 mt-1.5 leading-relaxed">
+              Multi-million-die mass transfer stalled in 2026: Sony Honda Mobility cancelled <strong>AFEELA 1</strong> (Mar 25, 2026), eliminating the sole 2026 auto direct-view launch; Garmin dropped MicroLED on <strong>Fenix 9 Pro</strong> (Sept 2026); Samsung shifted flagship TVs to <strong>Micro RGB LCDs</strong>; Omdia cut its display forecast (Oct 21, 2026); and pure-play <strong>PlayNitride</strong> saw Q3 2026 revenue fall <strong>47% YoY</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 bg-white border border-[#E5E0D5] rounded-xl p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Profit Pool &amp; Ecosystem Audit</span>
+                <h3 class="text-base sm:text-lg font-bold text-slate-900" id="overview-chart-title">Value-Chain Operating / EBITDA Margin Gradient</h3>
+              </div>
+              <div class="inline-flex rounded-lg border border-[#E5E0D5] p-0.5 bg-[#FAF8F5]">
+                <button type="button" id="btn-chart-margins" class="px-2.5 py-1 text-xs font-semibold rounded-md bg-teal-700 text-white cursor-pointer">
+                  Margin Gradient (%)
+                </button>
+                <button type="button" id="btn-chart-fidm" class="px-2.5 py-1 text-xs font-semibold rounded-md text-slate-700 hover:bg-white cursor-pointer">
+                  FIDM+ Integration (%)
+                </button>
+              </div>
+            </div>
+            <p class="text-xs text-slate-600 mb-4" id="overview-chart-desc">
+              Audited 2025–2026 corporate filings demonstrate severe margin compression in Level 3 panel manufacturing (AUO -3.5% op. margin in Q3 2026) versus Level 1/2 optoelectronics (ams OSRAM OS 19.2% adj. EBITDA) and proprietary optical systems (Gentex 21.8% auto op. margin).
+            </p>
+          </div>
+          <div class="chart-container">
+            <canvas role="img" aria-label="Value-chain margin gradient versus panel-maker forward-integration chart" id="overviewEcosystemChart"></canvas>
+          </div>
+          <div class="mt-3 pt-3 border-t border-[#EFECE4] text-[11px] text-slate-500 flex justify-between">
+            <span>Sources: Audited FY2025 &amp; Q3 2026 Filings; Omdia (Stacy Wu)</span>
+            <span>Hover bars for period &amp; segment details</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-white border border-[#E5E0D5] rounded-xl p-5 shadow-sm flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">2024–2026 Verified Industry Events</span>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">Market Shocks &amp; Commercial Catalysts</h3>
+            </div>
+            <div class="inline-flex rounded-lg border border-[#E5E0D5] p-0.5 bg-[#FAF8F5]">
+              <button type="button" data-shock-filter="all" class="shock-filter-btn px-2.5 py-1 text-xs font-semibold rounded-md bg-slate-800 text-white cursor-pointer">All (10)</button>
+              <button type="button" data-shock-filter="retrenchment" class="shock-filter-btn px-2.5 py-1 text-xs font-semibold rounded-md text-slate-700 hover:bg-white cursor-pointer">Shocks (6)</button>
+              <button type="button" data-shock-filter="catalyst" class="shock-filter-btn px-2.5 py-1 text-xs font-semibold rounded-md text-slate-700 hover:bg-white cursor-pointer">Catalysts (4)</button>
+            </div>
+          </div>
+          <p class="text-xs text-slate-600 mb-3">
+            Filter verified cancellations, impairment write-offs, and strategic alliances that reset direct-view cost curves while accelerating silicon-bonded optoelectronics.
+          </p>
+          <div id="timeline-feed" class="space-y-2.5 overflow-y-auto max-h-[370px] pr-1 custom-scrollbar"></div>
+        </div>
+      </div>
+
+      <div class="bg-white border border-[#E5E0D5] rounded-xl p-5 shadow-sm">
+        <div class="mb-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-800">Scale Amortization Context</span>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">Four Extra-Vehicular Volume Drivers Governing Automotive Cost Curves</h3>
+          <p class="text-xs text-slate-600 mt-1">
+            Automotive volumes alone cannot amortize multi-billion-dollar compound semiconductor fabs. Click any driver below to inspect how adjacent markets subsidize (or fail to subsidize) automotive MicroLED architectures.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5" id="drivers-grid"></div>
+      </div>
+    </section>
+
+    <section id="view-forecasts" class="view-section hidden space-y-6">
+      <div class="bg-white border border-[#E5E0D5] rounded-xl p-5 sm:p-6 shadow-sm">
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-800">Quantitative Audit &amp; Scope Normalization</span>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">
+          Global MicroLED &amp; Parent Automotive Forecast Reconciliation (2025–2035)
+        </h2>
+        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+          Published 2025–2026 MicroLED valuations span more than two orders of magnitude—from <strong>USD 28M</strong> (TrendForce Level 1 bare display chips, 2024) and <strong>USD 105.4M</strong> (Omdia Level 3 bare panels, 2026) up to <strong>USD 8.49B</strong> in broad syndicate reports. This section isolates value-chain tiers (<strong>L1</strong> bare die, <strong>L2</strong> optical engine/emitter, <strong>L3</strong> bare panel, <strong>L4</strong> complete system), separates display from non-display lighting/AI interconnects, and anchors automotive opportunities against verified parent markets.
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-5">
+          <div class="lg:col-span-7 bg-[#FAF8F5] border border-[#E5E0D5] rounded-xl p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h3 class="text-sm sm:text-base font-bold text-slate-900" id="forecast-chart1-title">Verified Narrow MicroLED Market Trajectory (USD Millions)</h3>
+                <div class="inline-flex rounded-lg border border-[#E5E0D5] p-0.5 bg-white">
+                  <button type="button" id="btn-fc-narrow" class="px-2.5 py-1 text-xs font-semibold rounded-md bg-teal-700 text-white cursor-pointer">
+                    Narrow MicroLED ($M)
+                  </button>
+                  <button type="button" id="btn-fc-parent" class="px-2.5 py-1 text-xs font-semibold rounded-md text-slate-700 hover:bg-slate-100 cursor-pointer">
+                    Parent Auto Anchors ($B)
+                  </button>
+                </div>
+              </div>
+              <p class="text-xs text-slate-600 mb-3" id="forecast-chart1-desc">
+                Compares audited L1–L3 display benchmarks (TrendForce L1, Omdia L3, GMI L3) against Yole Group's 2031 segment breakdown ($2.5B AR LEDoS, $800M AI Optical I/O, $244M TFT TV/Watch) and TrendForce's 2030 MicroLED CPO forecast ($848M).
+              </p>
+            </div>
+            <div class="chart-container">
+              <canvas role="img" aria-label="MicroLED market forecast chart" id="forecastMainChart"></canvas>
+            </div>
+            <div class="mt-2 text-[11px] text-slate-500">
+              Note: Omdia's Feb 2026 ($105.4M in 2026 / $6.8B in 2032) was revised down Oct 21, 2026 (revised tables paywalled).
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-[#FAF8F5] border border-[#E5E0D5] rounded-xl p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h3 class="text-sm sm:text-base font-bold text-slate-900" id="forecast-chart2-title">AR Glasses Imager Mix Shift (2026 vs. 2030)</h3>
+                <div class="inline-flex rounded-lg border border-[#E5E0D5] p-0.5 bg-white">
+                  <button type="button" id="btn-fc-ar" class="px-2.5 py-1 text-xs font-semibold rounded-md bg-teal-700 text-white cursor-pointer">
+                    AR Imager %
+                  </button>
+                  <button type="button" id="btn-fc-adb" class="px-2.5 py-1 text-xs font-semibold rounded-md text-slate-700 hover:bg-slate-100 cursor-pointer">
+                    2030 ADB %
+                  </button>
+                </div>
+              </div>
+              <p class="text-xs text-slate-600 mb-3" id="forecast-chart2-desc">
+                TrendForce (Nov 2026) forecasts AR glasses rising from 1.31M units (2026) to 32.11M units (2030), lifting LEDoS penetration from 40% to 65% (20.9M units) and subsidizing 8"/12" GaN-on-Si wafers.
+              </p>
+            </div>
+            <div class="chart-container">
+              <canvas role="img" aria-label="Secondary forecast chart for AR and ADB penetration" id="forecastSecondaryChart"></canvas>
+            </div>
+            <div class="mt-2 text-[11px] text-slate-500" id="forecast-chart2-note">
+              Source: TrendForce 2026 Near-Eye Display Analysis (Nov 27–30, 2026).
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white border border-[#E5E0D5] rounded-xl p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Audit-Traced Ledger</span>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">Cross-Firm Forecast Reconciliation Table</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <select aria-label="Forecast scope filter" id="forecast-scope-filter" class="text-xs font-medium bg-[#FAF8F5] border border-[#E5E0D5] rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:border-teal-700">
+              <option value="all">All Forecast Rows (13)</option>
+              <option value="display">MicroLED Display Forecasts</option>
+              <option value="nondisplay">Non-Display (AI Optical I/O &amp; Lighting)</option>
+              <option value="parent">Parent Automotive Anchors</option>
+              <option value="revised">Revised / Superseded / Unquantified</option>
+            </select>
+          </div>
+        </div>
+        <div class="overflow-x-auto custom-scrollbar border border-[#E5E0D5] rounded-lg">
+          <table class="min-w-full divide-y divide-[#E5E0D5] text-xs">
+            <thead class="bg-[#FAF8F5] text-slate-700 font-bold uppercase tracking-wider">
+              <tr>
+                <th class="px-3.5 py-3 text-left">Research Firm &amp; Scope</th>
+                <th class="px-3.5 py-3 text-left">Value-Chain Tier</th>
+                <th class="px-3.5 py-3 text-left">2025 / 2026 Base</th>
+                <th class="px-3.5 py-3 text-left">2028–2035 Trajectory</th>
+                <th class="px-3.5 py-3 text-left">2025–2026 Audit Status &amp; Revisions</th>
+              </tr>
+            </thead>
+            <tbody id="forecast-table-body" class="divide-y divide-[#EFECE4] bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-applications" class="view-section hidden space-y-6">
+      <div class="bg-white border border-[#E5E0D5] rounded-xl p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-5">
+          <div class="max-w-3xl">
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-800">Workstream 1 Portfolio Triage</span>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">
+              23-Application Automotive Commercialization Matrix
+            </h2>
+            <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+              Explore all 23 exterior lighting, low-die interior "Shy Tech," HUD/projection, and direct-view cockpit applications. Filter by cluster, architecture route, or commercialization wave, and click any row to inspect confirmed OEMs/vendors, earliest realistic SOP, parent-market anchors, and AUMOVIO strategic fit.
+            </p>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center shrink-0">
+            <div class="bg-teal-50 border border-teal-200 rounded-lg px-3 py-2">
+              <div class="text-[10px] font-bold uppercase text-teal-800">Wave 1 (2026–28)</div>
+              <div class="text-sm font-bold text-teal-950">ADB, DGP, Pointers</div>
+            </div>
+            <div class="bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+              <div class="text-[10px] font-bold uppercase text-amber-800">Wave 2 (2028–30)</div>
+              <div class="text-sm font-bold text-amber-950">PHUD, HUD, Mirrors</div>
+            </div>
+            <div class="bg-slate-100 border border-slate-300 rounded-lg px-3 py-2">
+              <div class="text-[10px] font-bold uppercase text-slate-700">Wave 3 (2031–35+)</div>
+              <div class="text-sm font-bold text-slate-900">Glazing, CIDs, Roof</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-5 bg-[#FAF8F5] border border-[#E5E0D5] rounded-xl p-3.5">
+          <div class="border-l-4 border-teal-700 pl-3">
+            <div class="text-xs font-bold text-teal-900 uppercase">Route 1: Silicon-Bonded (LEDoS / uCMOS)</div>
+            <p class="text-xs text-slate-600 mt-0.5">
+              Monolithic GaN-on-Si / W2W CMOS (&lt;1" micro-arrays, 4k–11.4k PPI). Eliminates discrete mass transfer; commercializing 2026–2029 in <strong>ADB headlamps (#1), DGP (#2), and Waveguide AR-HUDs (#13)</strong> with strong Tier-1 optical integration moats.
+            </p>
+          </div>
+          <div class="border-l-4 border-amber-600 pl-3">
+            <div class="text-xs font-bold text-amber-900 uppercase">Route 2: Mass-Transfer &amp; Low-Die Hybrid</div>
+            <p class="text-xs text-slate-600 mt-0.5">
+              LTPS/TGV/PI transfer panels vs. low-die-count assemblies. Panel makers directly target OEMs via FIDM+, leaving <strong>Hybrid Analog Pointers (#8)</strong> as the clearest near-term Tier-1 cabin wedge while large CIDs (#23) remain MY2031–35+.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
+          <div>
+            <label for="app-search" class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Search App / OEM / Vendor</label>
+            <input type="text" aria-label="Search applications" id="app-search" placeholder="e.g., Audi, PHUD, Pointer, JBD..." class="w-full text-xs bg-[#FAF8F5] border border-[#E5E0D5] rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:border-teal-700">
+          </div>
+          <div>
+            <label for="app-cluster-filter" class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Application Cluster</label>
+            <select aria-label="Filter applications by cluster" id="app-cluster-filter" class="w-full text-xs bg-[#FAF8F5] border border-[#E5E0D5] rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:border-teal-700">
+              <option value="all">All Clusters (23 Apps)</option>
+              <option value="A">Cluster A: Exterior Lighting &amp; Signaling (#1–7)</option>
+              <option value="B">Cluster B: Low-Die Interior &amp; Shy Tech (#8–12)</option>
+              <option value="C">Cluster C: HUD &amp; Cockpit Projection (#13–16)</option>
+              <option value="D">Cluster D: Glazing &amp; Direct-View Displays (#17–23)</option>
+            </select>
+          </div>
+          <div>
+            <label for="app-wave-filter" class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Commercialization Wave</label>
+            <select aria-label="Filter applications by wave" id="app-wave-filter" class="w-full text-xs bg-[#FAF8F5] border border-[#E5E0D5] rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:border-teal-700">
+              <option value="all">All Waves</option>
+              <option value="Wave 1">Wave 1: Immediate / 2026–2028</option>
+              <option value="Wave 2">Wave 2: Mid-Term / 2028–2030</option>
+              <option value="Wave 3">Wave 3: Long Horizon / MY2031–2035+</option>
+            </select>
+          </div>
+          <div>
+            <label for="app-route-filter" class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Architecture Route</label>
+            <select aria-label="Filter applications by architecture route" id="app-route-filter" class="w-full text-xs bg-[#FAF8F5] border border-[#E5E0D5] rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:border-teal-700">
+              <option value="all">All Architecture Routes</option>
+              <option value="Silicon">Silicon-Bonded (LEDoS / uCMOS)</option>
+              <option value="Low-Die">Low-Die / Hybrid / Foil</option>
+              <option value="Mass-Transfer">Mass-Transfer TFT / Glass / PI</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-7 border border-[#E5E0D5] rounded-xl overflow-hidden flex flex-col">
+            <div class="bg-[#FAF8F5] px-4 py-2.5 border-b border-[#E5E0D5] flex items-center justify-between text-xs font-semibold text-slate-700">
+              <span id="app-count-label">Showing 23 of 23 Applications</span>
+              <span class="text-slate-500">Click any row to inspect full audit details</span>
+            </div>
+            <div id="app-list-container" class="divide-y divide-[#EFECE4] max-h-[540px] overflow-y-auto custom-scrollbar bg-white"></div>
+          </div>
+
+          <div class="lg:col-span-5 bg-[#FAF8F5] border border-[#E5E0D5] rounded-xl p-5 flex flex-col justify-between" id="app-detail-panel">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-economics" class="view-section hidden space-y-6">
+      <div class="bg-white border border-[#E5E0D5] rounded-xl p-5 sm:p-6 shadow-sm">
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-800">Manufacturing &amp; Optical Physics Audit</span>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">
+          Route Economics, Defect-Repair Math &amp; Red-Emitter Thermal Physics
+        </h2>
+        <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+          MicroLED cost curves split across five distinct manufacturing routes. Interact with the 4K panel defect-repair simulator and examine AUMOVIO's empirical optical measurements (2.5x white-point brightness penalty and &lt;30% white uniformity) alongside Gen-8.7 Tandem OLED cost benchmarks.
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-5">
+          <div class="lg:col-span-5 bg-[#FAF8F5] border border-[#E5E0D5] rounded-xl p-4">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Interactive Physics &amp; Yield Tool</span>
+            <h3 class="text-base font-bold text-slate-900 mt-0.5">4K Panel Defect-Repair &amp; Transfer Time Simulator</h3>
+            <p class="text-xs text-slate-600 mt-1 mb-4">
+              A 4K RGB display requires transferring <strong>24,883,200 subpixels</strong>. Select a transfer yield and tool throughput to compute pre-repair dead pixels and transfer cycle time vs. the <strong>&gt;100M chips/hr</strong> commercial viability threshold.
+            </p>
+
+            <div class="space-y-3">
+              <div>
+                <label for="sim-yield" class="block text-xs font-bold text-slate-700 mb-1">Mass-Transfer Yield Tier</label>
+                <select aria-label="Simulator yield assumption" id="sim-yield" class="w-full text-xs bg-white border border-[#E5E0D5] rounded-lg px-3 py-2 text-slate-800">
+                  <option value="0.999">99.9% (3N) — Early Pilot</option>
+                  <option value="0.9999">99.99% (4N) — Standard Tooling</option>
+                  <option value="0.99999" selected>99.999% (5N) — Konka Laser LIFT Benchmark</option>
+                  <option value="0.999999">99.9999% (6N) — Automotive Target</option>
+                  <option value="0.9999999">99.99999% (7N) — Zero-Repair Ideal</option>
+                </select>
+              </div>
+              <div>
+                <label for="sim-tool" class="block text-xs font-bold text-slate-700 mb-1">Transfer Mechanism &amp; Speed</label>
+                <select aria-label="Simulator transfer tool" id="sim-tool" class="w-full text-xs bg-white border border-[#E5E0D5] rounded-lg px-3 py-2 text-slate-800">
+                  <option value="0.1">Conventional SMT Pick-and-Place (100k chips/hr)</option>
+                  <option value="4">Fluidic Self-Assembly (&lt;5M chips/hr — ~4M avg)</option>
+                  <option value="20">Electrostatic Transfer (10–30M chips/hr — ~20M avg)</option>
+                  <option value="36" selected>Laser LIFT — Konka Benchmark (36M chips/hr)</option>
+                  <option value="65">Elastomer Stamp (50–80M chips/hr — fails &lt;5 µm)</option>
+                  <option value="200">248 nm Excimer LIFT Theoretical (90–450M chips/hr)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="mt-4 grid grid-cols-2 gap-2.5">
+              <div class="bg-white border border-[#E5E0D5] rounded-lg p-3">
+                <div class="text-[11px] font-medium text-slate-500">Dead Subpixels / 4K Panel</div>
+                <div class="text-lg font-bold text-amber-800 tabular-nums mt-0.5" id="sim-dead-pixels">249</div>
+                <div class="text-[10px] text-slate-500" id="sim-repair-note">Requires individual laser repair</div>
+              </div>
+              <div class="bg-white border border-[#E5E0D5] rounded-lg p-3">
+                <div class="text-[11px] font-medium text-slate-500">Transfer Time / 4K Panel</div>
+                <div class="text-lg font-bold text-teal-800 tabular-nums mt-0.5" id="sim-cycle-time">41.5 min</div>
+                <div class="text-[10px] text-slate-500" id="sim-viability-note">Below 100M/hr viability target</div>
+              </div>
+            </div>
+
+            <div class="mt-3 bg-amber-50 border border-amber-200 rounded-lg p-3 text-xs text-amber-950 leading-snug">
+              <strong>6N Repair Trap:</strong> Even at 99.9999% (6N) yield, ~25 dead subpixels per 4K panel require individual laser ablation and replacement—risking collateral TFT electrode damage and adding CapEx ($25M–$80M per 30k m² fab module).
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-[#FAF8F5] border border-[#E5E0D5] rounded-xl p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h3 class="text-sm sm:text-base font-bold text-slate-900" id="econ-chart-title">AUMOVIO Empirical White-Point &amp; Uniformity Measurements</h3>
+                <div class="inline-flex rounded-lg border border-[#E5E0D5] p-0.5 bg-white">
+                  <button type="button" id="btn-econ-aumovio" class="px-2.5 py-1 text-xs font-semibold rounded-md bg-teal-700 text-white cursor-pointer">
+                    AUMOVIO Optical Physics
+                  </button>
+                  <button type="button" id="btn-econ-bom" class="px-2.5 py-1 text-xs font-semibold rounded-md text-slate-700 hover:bg-slate-100 cursor-pointer">
+                    Competing Panel BOM ($)
+                  </button>
+                </div>
+              </div>
+              <p class="text-xs text-slate-600 mb-3" id="econ-chart-desc">
+                AUMOVIO measurements (Kai Hohmann) show native automotive MicroLED white skews cyan; calibrating to an OLED white point incurs a <strong>2.5x brightness penalty (-60% luminance)</strong>, while white uniformity measures <strong>&lt;30% vs. 80% target</strong>. Driving 850 → 300k nits raises temp 38°C → 71°C and drops uniformity 67% → 33%.
+              </p>
+            </div>
+            <div class="chart-container">
+              <canvas role="img" aria-label="Architecture route economics comparison chart" id="economicsMainChart"></canvas>
+            </div>
+            <div class="mt-2 text-[11px] text-slate-500" id="econ-chart-note">
+              Source: AUMOVIO (Kai Hohmann), MicroLED Connect; Ennostar Touch Taiwan Apr 2026 (&gt;8% EQE InGaN Red mitigation).
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white border border-[#E5E0D5] rounded-xl p-5 shadow-sm">
+        <div class="mb-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Five Architecture Comparison</span>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">MicroLED Manufacturing Routes &amp; Cost-Curve Ledger</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="routes-cards-grid"></div>
+      </div>
+    </section>
+
+    <section id="view-suppliers" class="view-section hidden space-y-6">
+      <div class="bg-white border border-[#E5E0D5] rounded-xl p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-[#EFECE4] pb-4 mb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-800">Western Supply-Chain Anchor</span>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">
+              ams OSRAM Commercialization Guidance &amp; Samsung Display Strategic Alliance
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-3xl">
+              Holding #1 global share in automotive emitters (<strong>32%</strong>), headlight LEDs (<strong>&gt;50%</strong>), and light sensors (<strong>31%</strong>), ams OSRAM anchors AUMOVIO's Western supply-chain baseline following its Kulim-2 restructuring (EUR 576M FY24 impairment; net debt down to EUR 883M ex-SLB in Q3 2026).
+            </p>
+          </div>
+          <div class="bg-teal-50 border border-teal-200 rounded-lg px-3.5 py-2.5 shrink-0">
+            <div class="text-[11px] font-bold uppercase text-teal-800">Nov 25–26, 2026 Deal</div>
+            <div class="text-sm font-bold text-teal-950">Samsung Display: ~€210M (9.1% Stake)</div>
+            <div class="text-xs text-teal-900">8" ultra-small MicroLEDs • Triple-digit-M€ vector</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="bg-[#FAF8F5] border border-[#E5E0D5] rounded-lg p-3.5">
+            <div class="text-xs font-bold text-teal-800 uppercase">Automotive ADB Lighting</div>
+            <div class="text-base font-bold text-slate-900 mt-1">EVIYOS HD25 (25.6k px)</div>
+            <p class="text-xs text-slate-600 mt-1">Live at Audi, VW, Opel, Mercedes, NIO, Zeekr. Added <strong>&gt;€50M</strong> Q3 2026 wins; multi-hundred-M€ annual vector for 2030+.</p>
+          </div>
+          <div class="bg-[#FAF8F5] border border-[#E5E0D5] rounded-lg p-3.5">
+            <div class="text-xs font-bold text-teal-800 uppercase">AR Smart Glasses</div>
+            <div class="text-base font-bold text-slate-900 mt-1">€50–€100 / Pair Content</div>
+            <p class="text-xs text-slate-600 mt-1">3x power efficiency &amp; 2x angular resolution vs. LCoS; CEO Aldo Kamper guides initial revenue soon after Q1 2027.</p>
+          </div>
+          <div class="bg-[#FAF8F5] border border-[#E5E0D5] rounded-lg p-3.5">
+            <div class="text-xs font-bold text-amber-800 uppercase">AI Optical Interconnects</div>
+            <div class="text-base font-bold text-slate-900 mt-1">2029–2030 MicroLED CPO</div>
+            <p class="text-xs text-slate-600 mt-1">850 nm microVCSEL (32 Gb/s @ 0.25 pJ/bit) ships first; &lt;1 m MicroLED CPO guided around 2029–2030.</p>
+          </div>
+          <div class="bg-[#FAF8F5] border border-[#E5E0D5] rounded-lg p-3.5">
+            <div class="text-xs font-bold text-slate-700 uppercase">Interior &amp; Foil Photonics</div>
+            <div class="text-base font-bold text-slate-900 mt-1">OSIRE E3731i &amp; ALIYOS</div>
+            <p class="text-xs text-slate-600 mt-1">OSIRE OSP live in Zeekr, NIO, Lynk &amp; Co; ALIYOS LED-on-foil demoed with VIA optronics (Sept 2026) for Shy Tech.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white border border-[#E5E0D5] rounded-xl p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Audited Financial &amp; Technical Matrix</span>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">Optoelectronics, Display &amp; Tier-1 Supplier Benchmarks (2025–2026)</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <input type="text" aria-label="Search suppliers" id="supplier-search" placeholder="Filter company..." class="text-xs bg-[#FAF8F5] border border-[#E5E0D5] rounded-lg px-3 py-1.5 text-slate-800 focus:outline-none focus:border-teal-700">
+            <select aria-label="Filter suppliers by role" id="supplier-role-filter" class="text-xs bg-[#FAF8F5] border border-[#E5E0D5] rounded-lg px-3 py-1.5 text-slate-800 focus:outline-none focus:border-teal-700">
+              <option value="all">All Value-Chain Roles (13)</option>
+              <option value="L1/L2">L1/L2 Epi, Chip &amp; Opto Leaders</option>
+              <option value="L2">L2 LEDoS &amp; Driver Specialists</option>
+              <option value="L3/L4">L3/L4 Panel &amp; FIDM+ Makers</option>
+              <option value="Tier-1">L4 Automotive Tier-1 Peers</option>
+            </select>
+          </div>
+        </div>
+        <div class="overflow-x-auto custom-scrollbar border border-[#E5E0D5] rounded-lg">
+          <table class="min-w-full divide-y divide-[#E5E0D5] text-xs">
+            <thead class="bg-[#FAF8F5] text-slate-700 font-bold uppercase tracking-wider">
+              <tr>
+                <th class="px-3.5 py-3 text-left">Company &amp; Role</th>
+                <th class="px-3.5 py-3 text-left">FY2025 Actuals</th>
+                <th class="px-3.5 py-3 text-left">2026 YTD / Guidance</th>
+                <th class="px-3.5 py-3 text-left">Share, Capacity &amp; MicroLED Status</th>
+              </tr>
+            </thead>
+            <tbody id="supplier-table-body" class="divide-y divide-[#EFECE4] bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="bg-white border border-[#E5E0D5] rounded-xl p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Model Governance &amp; Risk Controls</span>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">Data Gaps, Paywalled Metrics &amp; Disqualified Syndicate Claims (9-Point Log)</h3>
+            <p class="text-xs text-slate-600 mt-0.5">
+              Mandatory audit guardrails for AUMOVIO Workstream 1 valuation models—identifying missing primary inputs and broad syndicate numbers disqualified from base-case assumptions.
+            </p>
+          </div>
+          <select aria-label="Filter by gap type" id="gap-type-filter" class="text-xs bg-[#FAF8F5] border border-[#E5E0D5] rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:border-teal-700">
+            <option value="all">All Audit Log Items (9)</option>
+            <option value="disqualified">Disqualified Broad Syndicate Claims</option>
+            <option value="paywalled">Paywalled Analyst Series</option>
+            <option value="rfi">Missing BOM / ASP Requiring Tier-2 RFI</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5" id="audit-gaps-grid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-[#E5E0D5] mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div>
+        <strong>AUMOVIO SE • Workstream 1: Market Entry Strategy &amp; Business Case</strong> — Audit-Grade Fact Base (Compiled December 2026)
+      </div>
+      <div>
+        Strict Value-Chain Separation (L1–L4) • Zero Synthetic Extrapolation • Primary Provenance Verified
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const state = {
+      activeView: 'overview',
+      overviewChartMode: 'margins',
+      shockFilter: 'all',
+      forecastChart1Mode: 'narrow',
+      forecastChart2Mode: 'ar',
+      forecastScopeFilter: 'all',
+      appSearch: '',
+      appCluster: 'all',
+      appWave: 'all',
+      appRoute: 'all',
+      selectedAppId: 1,
+      simYield: 0.99999,
+      simToolSpeed: 36,
+      econChartMode: 'aumovio',
+      supplierSearch: '',
+      supplierRole: 'all',
+      gapFilter: 'all',
+      charts: {}
+    };
+
+    const timelineEvents = [
+      {
+        date: 'Feb 2024',
+        type: 'retrenchment',
+        title: 'Apple Terminates Watch Program; ams OSRAM Books €576M Charge',
+        detail: 'ams OSRAM recorded €364M PPE impairment, €125M capitalized R&D write-down, and €85–86M transformation costs, carrying €462M Kulim-2 SLB liability into Q3 2026.'
+      },
+      {
+        date: 'FY 2024',
+        type: 'retrenchment',
+        title: 'Kulicke & Soffa Cancels Laser Mass-Transfer "Project W" ($110M)',
+        detail: 'K&S booked $110M in FY2024 cancellation charges after terminating its flagship laser-assisted MicroLED mass-transfer equipment program.'
+      },
+      {
+        date: 'Mar 25, 2026',
+        type: 'retrenchment',
+        title: 'Sony Honda Mobility Cancels AFEELA 1 EV & Exterior MicroLED Bar',
+        detail: 'Following Honda\'s Mar 12 EV strategy overhaul, SHM cancelled AFEELA 1 ($89.9k–$102.9k), eliminating the sole confirmed 2026 automotive direct-view MicroLED launch (AUO).'
+      },
+      {
+        date: 'Jun 30, 2026',
+        type: 'retrenchment',
+        title: 'San\'an Optoelectronics Delays $1.78B Hubei Fab to June 2028',
+        detail: 'San\'an pushed its RMB 12B Mini/MicroLED wafer/chip fab from 2026 to June 2028, citing slower-than-expected progress in critical MicroLED processes.'
+      },
+      {
+        date: 'Aug–Sep 2026',
+        type: 'retrenchment',
+        title: 'Garmin Reverts to AMOLED on Fenix 9 Pro After Single MicroLED Cycle',
+        detail: 'Fenix 8 Pro MicroLED ($1,999.99, cut twice to $1,599) suffered ~2x power draw (10 vs. 27 days battery) and 17.5 mm thickness; Fenix 9 Pro reverted to 3,000-nit AMOLED ($1,299).'
+      },
+      {
+        date: 'Sep–Oct 2026',
+        type: 'retrenchment',
+        title: 'Samsung Shifts Flagship TVs to Micro RGB LCD; Omdia Cuts Forecast',
+        detail: 'TrendForce (Sept 29) flagged Samsung\'s consumer MicroLED TV pivot and "drastic contraction" in MicroLED video walls; Omdia Practice Leader Jerry Kang cut display forecasts on Oct 21, 2026.'
+      },
+      {
+        date: '2026 Live',
+        type: 'catalyst',
+        title: '16k–25.6k Pixel MicroLED ADB Headlamps Scale Across 7+ OEMs',
+        detail: 'ams OSRAM EVIYOS HD25 and Nichia+Infineon µPLS in series production at VW, Porsche, Audi, Mercedes-Benz, Opel, NIO, and Zeekr 8X (FORVIA HELLA SSL|HD).'
+      },
+      {
+        date: 'Nov 2026',
+        type: 'catalyst',
+        title: 'Global AR Smart Glasses Double YoY to 1.31M Units (40% LEDoS)',
+        detail: 'TrendForce reports AR glasses jumping +111% to 1.31M units in 2026 and 32.11M by 2030 (LEDoS reaching 65% share / 20.9M units), led by JBD panels.'
+      },
+      {
+        date: 'Nov 25, 2026',
+        type: 'catalyst',
+        title: 'Samsung Display Invests ~€210M (9.1% Stake) in ams OSRAM',
+        detail: 'Multi-year partnership combining ams OSRAM 8-inch epitaxy/miniaturization with Samsung Display transfer tech for ultra-small MicroLEDs (triple-digit-M€ annual potential).'
+      },
+      {
+        date: 'Dec 2–3, 2026',
+        type: 'catalyst',
+        title: 'Avicena-Ennostar AI CPO Deal & AUMOVIO "Analog meets Digital"',
+        detail: 'Avicena ($100M Series C) signed GaN MicroLED foundry alliance with Ennostar (Dec 2); AUMOVIO unveiled hybrid MicroLED analog cluster pointers for CES 2027 (Dec 3).'
+      }
+    ];
+
+    const extraVehicularDrivers = [
+      {
+        name: 'AR Smart Glasses (LEDoS)',
+        tag: 'Primary Silicon Engine',
+        tagStyle: 'bg-teal-100 text-teal-800',
+        metric: '1.31M units (2026) → 32.11M (2030)',
+        detail: 'LEDoS holds ~40% share in 2026 (JBD) and reaches 65% (20.9M units) by 2030. ams OSRAM guides €50–100/pair content; Aledia targets $75 RGB LEDoS by 2027. Directly subsidizes 8"/12" GaN-on-Si wafers for ADB headlamps, DGP, and AR-HUDs.'
+      },
+      {
+        name: 'AI Data-Center Optical I/O',
+        tag: 'Emerging Epiwafer Catalyst',
+        tagStyle: 'bg-teal-100 text-teal-800',
+        metric: '$800M–$848M by 2030–2031',
+        detail: 'Wide-and-slow parallel MicroLED links (1–2 pJ/bit, up to 20 Tbps/mm²). Avicena ($100M Series C) + Ennostar foundry deal (Dec 2026), Credo/Hyperlume, Palomino. Drives 200 mm GaN-on-Si utilization post-2028, though offers no red-chip or mass-transfer subsidy.'
+      },
+      {
+        name: 'Smartwatches & Wearables',
+        tag: 'Stalled Transfer Catalyst',
+        tagStyle: 'bg-amber-100 text-amber-800',
+        metric: '<10,000 units in 2026 (Yole)',
+        detail: 'Post-Fenix 9 Pro AMOLED reversion, MicroLED watch volume stalled below 10k units in 2026 (~1M by 2031 only if AUO\'s H2 2027 4.5-Gen line hits -50% cost every 2 yrs). Panel cost sits at 2.5–3x OLED (+~$100 BOM), providing minimal near-term scale.'
+      },
+      {
+        name: 'Large Signage (MiP vs. COB)',
+        tag: 'MiniLED COB Delays MiP',
+        tagStyle: 'bg-slate-200 text-slate-800',
+        metric: 'MiniLED COB $1.01B (2026) +23%',
+        detail: 'In Q4 2026, AI fiberglass shortages lifted 4-layer PCB prices +10–15% QoQ (+2% P1.25 COB BOM), while MiP package prices fell ~9% QoQ (-4% P1.25 MiP BOM). However, MiP BOM still exceeds COB/SMD at year-end 2026.'
+      }
+    ];
+
+    const forecastRows = [
+      {
+        firm: 'Omdia — Global MicroLED Display Revenue',
+        category: 'display',
+        tier: 'Level 3 (Bare Panel)',
+        base: '2025: $52.4M | 2026: $105.4M',
+        future: '2032: ~$6.8B (~4.4% of FPD)',
+        status: 'REVISED DOWN OCT 21, 2026 (Jerry Kang; revised tables paywalled). Supersedes 2023 outlook ($7.6B by 2029).'
+      },
+      {
+        firm: 'Yole Group (2026 Ed.) — Total MicroLED Market',
+        category: 'display',
+        tier: 'Level 2 & 3 Blended',
+        base: '2026: <10k watches; few hundred TVs',
+        future: '2031 Total: $3.5B (AR ~$2.5B, AI I/O $800M, TV/Watch $244M)',
+        status: 'MAJOR REVISION VS. DEC 2025 ED. (~$5B panels by 2032). Auto series starts 2028; 115% CAGR 2025–31.'
+      },
+      {
+        firm: 'TrendForce — Global MicroLED Display Chips',
+        category: 'display',
+        tier: 'Level 1 (Bare Chip)',
+        base: '2024: $28M (off-grid)',
+        future: '2029: $461M (Sept 11, 2025)',
+        status: 'REVISED DOWN TWICE (from $580M by 2027 and $489.5M by 2028). Sept 2026 flags drastic video-wall contraction.'
+      },
+      {
+        firm: 'TrendForce — MicroLED CPO Optical Transceivers',
+        category: 'nondisplay',
+        tier: 'Level 2/4 (Transceiver)',
+        base: 'H2 2028 shipment ramp begins',
+        future: '2030: $848M (May 11, 2026)',
+        status: 'NEW 2026 NON-DISPLAY ENGINE: Short-reach AI scale-up links (1–2 pJ/bit, up to 20 Tbps/mm²).'
+      },
+      {
+        firm: 'Counterpoint (DSCC) — MicroLED Display Revenue',
+        category: 'revised',
+        tier: 'Level 2/3 (Microdisplay/Panel)',
+        base: '2025: +150% YoY (AR = 58% share)',
+        future: '2026: Auto = 2% share (pre-AFEELA cancel)',
+        status: 'PARTIALLY INVALIDATED MAR 2026: 2% auto share assumed AFEELA 1 SOP (cancelled Mar 25, 2026).'
+      },
+      {
+        firm: 'Global Market Insights (GMI) — Narrow Scope',
+        category: 'display',
+        tier: 'Level 3 (Display/Device)',
+        base: '2025: $103M | 2026: $135M',
+        future: '2035: $10.75B (62.6% CAGR)',
+        status: 'ALIGNED 2025–26 BASE: Tracks Omdia\'s $52.4M/$105.4M magnitude (broad $284B GMI note excluded).'
+      },
+      {
+        firm: 'UBI Research — Self-Emissive MicroLED TVs',
+        category: 'revised',
+        tier: 'Level 4 (TV Set/Panel)',
+        base: '2026: 101" TV BOM = $52,000',
+        future: '2027 Mass Prod. | 2030: $1.3B',
+        status: 'CONTRADICTED BY 2026 EXITS: Diverges from Yole (tens of thousands TVs in 2031) & Samsung Micro RGB pivot.'
+      },
+      {
+        firm: 'MarketsandMarkets — Broad MicroLED Market',
+        category: 'revised',
+        tier: 'Blended L2–L4',
+        base: '2025: $0.9B–$1.3B',
+        future: '2036: $18.5B–$22.7B',
+        status: 'SCOPE CAVEAT: 2025 base is ~18–25x Omdia\'s $52.4M pure display figure due to broader device aggregation.'
+      },
+      {
+        firm: 'TrendForce — Automotive Lighting & ADB Anchor',
+        category: 'parent',
+        tier: 'Level 4 (Lighting) & Level 2 (LED)',
+        base: '2025: L4 Lighting $35.697B; L2 Headlight LED $1.085B',
+        future: '2030: L4 $47.07B; L2 Auto LED $4.512B; ADB 22.8M veh (23.8%)',
+        status: 'PRIMARY LIGHTING ANCHOR: 2030 ADB pen. Europe 30.9%, China 29.1%; 2024 ed. saw Micro/Mini ADB >$900M (2028).'
+      },
+      {
+        firm: 'Omdia — Automotive Display Panels Anchor',
+        category: 'parent',
+        tier: 'Level 3 (Display Panel)',
+        base: '2025: $13.6B (LTPS 45%, a-Si 44%, OLED 9%)',
+        future: '2028: OLED >20% (~6M) | 2030: $18.3B (a-Si 21%)',
+        status: 'PRIMARY DISPLAY ANCHOR: Omdia places initial automotive MicroLED panel entry post-2028.'
+      },
+      {
+        firm: 'QYResearch — Intelligent MicroLED Headlamps',
+        category: 'nondisplay',
+        tier: 'Level 4 (Headlamp System)',
+        base: '2025: $75.40M',
+        future: '2032: $3.195B (68.5% CAGR)',
+        status: 'SYNDICATE LIGHTING BENCHMARK: Measures complete L4 headlamp assemblies; Jan 2025 vintage.'
+      },
+      {
+        firm: 'MIA — Automotive HUD Parent Anchor',
+        category: 'parent',
+        tier: 'Level 4 (HUD System)',
+        base: '2024: ~$1.5B (LCD 60%, DLP 20%, LCoS 15%)',
+        future: '10%–15% CAGR (Mordor: $1.79B in 2026 → $3.71B in 2031)',
+        status: 'PRIMARY HUD ANCHOR: MicroLED HUD white paper (May 2026) notes DLP PGU costs 3x–4x TFT-LCD.'
+      },
+      {
+        firm: 'Frost & Sullivan / TechInsights',
+        category: 'revised',
+        tier: 'N/A (No Public Series)',
+        base: 'Not published by source',
+        future: 'Not published by source',
+        status: 'NO STANDALONE PUBLIC NUMERIC SERIES: Qualitative Mega Trends only; MIA places TVs ≥5 yrs out (2031+).'
+      }
+    ];
+
+    const applicationsData = [
+      {
+        id: 1,
+        cluster: 'A',
+        clusterName: 'Cluster A: Exterior Lighting & Signaling',
+        name: '1. Pixelated Adaptive Driving Beam (ADB) Headlamps',
+        route: 'Silicon',
+        routeLabel: 'Monolithic uCMOS / W2W GaN + Phosphor',
+        wave: 'Wave 1',
+        sop: 'Live (16k–25.6k px); 70k–100k px SOP 2028–2030',
+        status: 'IN SERIES PRODUCTION',
+        statusBadge: 'bg-teal-100 text-teal-900 border-teal-300',
+        fitScore: 'High Tier-1 Optical Fit',
+        oems: 'Volkswagen (Touareg, Tayron L), Porsche (Cayenne: Nichia+Infineon µPLS 16,384 px ×2 via Bosch), Audi (Q3, Q7: ams OSRAM EVIYOS HD25 25,600 px via Marelli h-Digi), Opel (Grandland), Mercedes-Benz (2026 S-Class/GLC via ZKW), NIO (ET9/ES8/ES9), Zeekr 8X (Mar 2026 FORVIA HELLA China SSL|HD ~25k px). Marelli 40K RFQ Apr 2026.',
+        forecast: 'TrendForce (June 2026): Global ADB reaches 22.8M vehicles (23.8% pen.) in 2030 (Europe 30.9%, China 29.1%). 2024 Ed.: Micro/Mini ADB modules >$900M in 2028 (L2/L3). QYResearch: L4 Intelligent MicroLED Headlamps $75.40M (2025) → $3.195B (2032, 68.5% CAGR).',
+        bom: 'Exact ASP: [Not Publicly Disclosed]. Marelli AL: cuts power 30 W, volume 30%, weight 1 kg vs. DLP (L4). FORVIA HELLA SSL|HD: cuts space up to 75% (L4); beats DLP cost-performance at ≥10k px. ams OSRAM added >€50M EVIYOS wins in Q3 2026 (L2).',
+        competing: 'Matrix LED (32–108 px), TI DLP (1.3M px, ±7° FoV vs. MicroLED 30°×6°), Laser headlamps (15.57% CAGR).',
+        source: '[Analyst] TrendForce June 29, 2026; [Company-Stated] FORVIA HELLA Mar/May 2026; Marelli Apr 2026; [Analyst] QYResearch Jan 2025.'
+      },
+      {
+        id: 2,
+        cluster: 'A',
+        clusterName: 'Cluster A: Exterior Lighting & Signaling',
+        name: '2. Exterior Welcome & Dynamic Ground Projection (DGP)',
+        route: 'Silicon',
+        routeLabel: 'Monochrome or RGB LEDoS / uCMOS (0.13"–0.45")',
+        wave: 'Wave 1',
+        sop: 'Sampling 2026; Earliest SOP 2028–2029',
+        status: 'Sampling / Tier-1 Co-Dev',
+        statusBadge: 'bg-teal-50 text-teal-800 border-teal-200',
+        fitScore: 'High Tier-1 Optical Fit',
+        oems: 'JBD launched auto-grade Griffin I (Mar 3, 2026: 0.25" mono, 500 lm, mirror/door mount, samples mid-2026). Ennostar debuted full-color MicroLED DGP (Touch Taiwan Apr 2026). Marelli showed 60 g Near-Field Ground Projection (≥50 lm / 200k px door; 100 lm / 400k px headlamp). Sitan & Hongshi sampling.',
+        forecast: 'NO STANDALONE PUBLISHED FORECAST FOUND. Parent Anchors: TrendForce Global Auto Lighting $35.697B (2025) → $47.07B (2030) (L4); Mordor Adaptive Lighting $27.67B (2026) → $36.56B (2031) (5.73% CAGR, L4).',
+        bom: 'Auto DGP BOM: [Not Publicly Disclosed]. Non-Auto Small-Batch Proxy (100 pcs, Q2 2024, L2): 0.13" mono-green MicroLED module $220–$340 vs. DLP 0.23" $18–$32 and LCoS 0.38" $44–$79.',
+        competing: 'Static MLA/gobo LED puddle lamps, TI DLP micro-projectors, LCoS, Valeo + Appotronics laser video projection.',
+        source: '[Company-Stated] JBD Mar 3, 2026; Ennostar Mar/Apr 2026; Marelli Apr 2025; [Trade Press] Display Daily Mar 9, 2026.'
+      },
+      {
+        id: 3,
+        cluster: 'A',
+        clusterName: 'Cluster A: Exterior Lighting & Signaling',
+        name: '3. Illuminated Exterior Brand Logos & Body-Panel Badges',
+        route: 'Low-Die',
+        routeLabel: 'SMD LED + Light Guide today; i-Mini COB / Foil',
+        wave: 'Wave 2',
+        sop: 'Standard/MiniLED Live; Animated MicroLED 2028–2030',
+        status: 'Standard LED Live; No OEM MicroLED',
+        statusBadge: 'bg-slate-100 text-slate-800 border-slate-300',
+        fitScore: 'Low-to-Moderate Fit',
+        oems: 'VW (ID.4/ID.7/Atlas), Mercedes-Benz, and BMW ship standard LED emblems. Marelli Thin Corner-to-Corner Headlamp with touch illuminated logo is mass-production ready (Apr 2026). Ennostar targets animated brand logos via i-Mini (<1 mm COB) MiniLED.',
+        forecast: 'NO STANDALONE PUBLISHED FORECAST FOUND. Parent Anchors: ResearchAndMarkets Automotive Emblem Market $1.5B (2026) → $2.07B (2034) (4.1% CAGR, L4); TrendForce Decorative LED $317M (2030) (L2).',
+        bom: 'MicroLED Emblem BOM: [Not Publicly Disclosed]. OEM/Aftermarket Retail Proxies (L4): VW ID.4/Atlas OEM LED emblem $80–$188; aftermarket animated VW LED emblem $179–$279; Mercedes OEM LED star NT$9,999–12,000.',
+        competing: 'Standard SMD LED + light guide, MiniLED COB (Ennostar i-Mini), OLEDWorks white Audi logo demo, ams OSRAM ALIYOS foil.',
+        source: '[Analyst] ResearchAndMarkets; TrendForce June 2026; [Company-Stated] Marelli Apr 3, 2026; [Supplier-Stated] Ennostar.'
+      },
+      {
+        id: 4,
+        cluster: 'A',
+        clusterName: 'Cluster A: Exterior Lighting & Signaling',
+        name: '4. Intelligent Signal Displays (ISD) & Exterior Matrix Panels',
+        route: 'Low-Die',
+        routeLabel: 'MiniLED COB/POB (P0.8–P4.0) & ALIYOS Foil dominant',
+        wave: 'Wave 3',
+        sop: 'MiniLED ISD Live; MicroLED ISD 2030+',
+        status: 'MiniLED ISD Live; OEMs Wait-and-See on MicroLED',
+        statusBadge: 'bg-amber-50 text-amber-900 border-amber-200',
+        fitScore: 'Defended by MiniLED COB',
+        oems: 'Live MiniLED/LED ISD: IM Motors (L6/LS6/LS9), GWM Mecha Dragon, Changan NEVO E07/Avatr, Lynk & Co 900, BMW iX3, Zeekr 7X/9X, Li Auto MEGA, AITO M9, Stelato S80 (2026). Valeo + Ennostar launched HD MiniLED ISD (IAA Sept 2025). China MIIT GB 7258-2026 restricts active driving text.',
+        forecast: 'NO STANDALONE PUBLISHED FORECAST FOUND for MicroLED ISD. Parent Anchors: TrendForce Auto Lighting $35.697B (2025) → $47.07B (2030) (L4); Data Bridge Auto Mini-LED $424.47M (2025) → $1.108B (2029) → $2.894B (2033) (27.12% CAGR, L2/L3).',
+        bom: 'Exact ISD BOM: [Not Publicly Disclosed]. Ennostar confirms MiniLED POB/COB achieves scalable cost-efficiency while MicroLED remains stalled by high production cost (L2/L3).',
+        competing: 'MiniLED COB (P0.8–P2.5 mm — TrendForce stated industry trajectory), MiniLED POB (2–4 mm), ams OSRAM ALIYOS foil.',
+        source: '[Analyst] TrendForce June 2026; [Supplier-Stated] Ennostar TechTalk-ISD 2026; [Company-Stated] Valeo Sept 2025.'
+      },
+      {
+        id: 5,
+        cluster: 'A',
+        clusterName: 'Cluster A: Exterior Lighting & Signaling',
+        name: '5. Front-Fascia Exterior Media / Grille Bars',
+        route: 'Mass-Transfer',
+        routeLabel: 'Direct-View MicroLED vs. Discrete High-Power LED Curtains',
+        wave: 'Wave 3',
+        sop: 'Discrete LED Live; MicroLED Media Bar 2029–2031+',
+        status: 'MAJOR 2026 SETBACK: AFEELA 1 CANCELLED',
+        statusBadge: 'bg-red-50 text-red-900 border-red-200',
+        fitScore: 'Avoid Direct-View Panel',
+        oems: 'AUO\'s world-first exterior MicroLED Media Bar on Sony Honda AFEELA 1 was terminated Mar 25, 2026. Chinese NEVs scale discrete LED curtains instead: Zeekr 007 (Apr 2026) ships standard Stargate 2.34 m curtain (1,711 high-power LEDs, 10k nits, 30 fps, Valeo).',
+        forecast: 'NO STANDALONE PUBLISHED FORECAST FOUND (Counterpoint\'s Feb 2026 2% auto share estimate relied on AFEELA 1 and is invalidated). Parent Anchor: TrendForce Decorative LED Lighting (includes grille bars) = $317M in 2030 (L2).',
+        bom: 'MicroLED Media Bar / Stargate BOM: [Not Publicly Disclosed].',
+        competing: 'High-power discrete LED curtains (Zeekr Stargate), MiniLED COB/POB, white MiniLED grille bars, backlit polycarbonate.',
+        source: '[Trade Press] WardsAuto Mar 25, 2026; [Verified Filing] AUO 2024 AR; [Analyst] TrendForce June 2026.'
+      },
+      {
+        id: 6,
+        cluster: 'A',
+        clusterName: 'Cluster A: Exterior Lighting & Signaling',
+        name: '6. Dynamic Pixelated Tail Lamps',
+        route: 'Low-Die',
+        routeLabel: 'OLED-TFT & Digital OLED 2.0 vs. MicroSolid Printing',
+        wave: 'Wave 3',
+        sop: 'Digital OLED Live; MicroLED Tail Lamps 2029–2031+',
+        status: 'Digital OLED 2.0 Live; MicroLED in Tier-1 Pilot',
+        statusBadge: 'bg-amber-50 text-amber-900 border-amber-200',
+        fitScore: 'Defended by OLED-TFT',
+        oems: 'Audi Q6 e-tron / Q3 / Q7 ship OLEDWorks Atala + Marelli Digital OLED 2.0 (360 segments). Marelli premiered OLED-TFT Pixel Rear Lamp (Auto Shanghai 2025) and Flat Lit Surface (Apr 2026). MicroLED Pilot: VueReal + Flex-N-Gate MicroSolid Printing brake-light V2V modules (CES 2026).',
+        forecast: 'NO STANDALONE PUBLISHED FORECAST FOUND for pure MicroLED tail lamps. Parent Anchor: Future Market Insights Rear Lamps = ~24% share of $32.1B (2026) Automotive Lighting (L4).',
+        bom: 'Exact BOM: [Not Publicly Disclosed]. Relative Benchmark: Marelli explicitly states its OLED-TFT Pixel Rear Lamp achieves a "significant reduction in cost" vs. MiniLED and MicroLED rear-lamp displays (L4).',
+        competing: 'Digital OLED 2.0 (OLEDWorks Atala), OLED-TFT (Marelli cost leader), MiniLED COB / 1515 SMD, ams OSRAM ALIYOS foil.',
+        source: '[Company-Stated] Marelli Apr 2025 & Apr 3, 2026; [Trade Press] Display Daily Mar 9, 2026; [Analyst] FMI 2026.'
+      },
+      {
+        id: 7,
+        cluster: 'A',
+        clusterName: 'Cluster A: Exterior Lighting & Signaling',
+        name: '7. Charging-Port State-of-Charge (SOC) Ring / Status',
+        route: 'Low-Die',
+        routeLabel: 'Commodity RGB LED Ring vs. DGP/ISD Readout',
+        wave: 'Wave 3',
+        sop: 'Standalone MicroLED Unlikely Before 2030+',
+        status: 'Commodity RGB LEDs Live; No OEM MicroLED',
+        statusBadge: 'bg-slate-100 text-slate-800 border-slate-300',
+        fitScore: 'Low Standalone ROI',
+        oems: 'Commodity RGB LED rings in mass EV production; no OEM MicroLED charging-port ring found. Dynamic SOC visualization is migrating to exterior ISD panels or DGP ground projection (JBD Griffin I / Marelli Near-Field).',
+        forecast: 'NO STANDALONE PUBLISHED FORECAST FOUND. Parent Anchors: TrendForce Decorative LED $317M (2030) (L2); IEA global EV sales >17M (2024) projected >40% share by 2030.',
+        bom: 'MicroLED SOC Ring BOM: [Not Publicly Disclosed]. Commodity RGB LED + light guide meets basic SOC needs at minimal BOM, blocking standalone MicroLED payback.',
+        competing: 'Discrete RGB LEDs (OSIRE/ISELED) + light guide ring, exterior MiniLED ISD panels, DGP ground projection.',
+        source: '[Analyst] TrendForce June 2026; [Company-Stated] JBD Mar 2026; Marelli Apr 2025.'
+      },
+      {
+        id: 8,
+        cluster: 'B',
+        clusterName: 'Cluster B: Low-Die Interior & "Shy Tech"',
+        name: '8. Hybrid MicroLED Illuminated Analog Instrument Pointers',
+        route: 'Low-Die',
+        routeLabel: 'Low-Die MicroLED on FPC Inside Metal-Coated Pointer',
+        wave: 'Wave 1',
+        sop: 'Luxury OEM 2028–2029 (CES 2027 Debut)',
+        status: 'ACTIVE TIER-1 CONCEPT (AUMOVIO FLAGSHIP)',
+        statusBadge: 'bg-teal-100 text-teal-900 border-teal-300',
+        fitScore: 'Top AUMOVIO Wedge',
+        oems: 'AUMOVIO SE (Pavel Prouza, Head of UX) unveiled "Analog meets Digital" on Dec 3, 2026 (live debut CES 2027, German Design Award 2027 winner): metal-coated analog pointer integrating latest-generation MicroLEDs over a digital round cluster for gear-shift, drive-mode, and warning cues.',
+        forecast: 'NO STANDALONE PUBLISHED FORECAST FOUND. Parent Anchors: Mordor Global Automotive Instrument Cluster Market $11.04B (2026) → $16.13B (2031) (7.89% CAGR, L4; analog clusters retained 49.14% share in 2025).',
+        bom: 'Hybrid MicroLED Pointer BOM: [Not Publicly Disclosed]. Structural Economics: Low die count (tens/hundreds vs. millions) bypasses mass-transfer yield/repair bottlenecks, unlocking near-term Tier-1 luxury margin capture (L4).',
+        competing: 'Conventional LED light-pipe analog needles, full-digital TFT-LCD / OLED clusters (8.34%–11.3% CAGR), luxury mechanical chronographs.',
+        source: '[Company-Stated] AUMOVIO SE (Pavel Prouza), Analog meets Digital, Dec 3, 2026; [Analyst] Mordor Intelligence 2026.'
+      },
+      {
+        id: 9,
+        cluster: 'B',
+        clusterName: 'Cluster B: Low-Die Interior & "Shy Tech"',
+        name: '9. Hidden-Til-Lit "Shy Tech" Decorative Trim Displays',
+        route: 'Mass-Transfer',
+        routeLabel: 'High-Brightness MicroLED Behind Wood/Leather Veneer',
+        wave: 'Wave 3',
+        sop: 'OLED/LCD Shy Tech 2026–27; MicroLED 2029–2031',
+        status: 'Heavy 2025–2026 Prototyping; OLED Leading',
+        statusBadge: 'bg-amber-50 text-amber-900 border-amber-200',
+        fitScore: 'Use In2visible OLED First',
+        oems: 'BOE (CES 2026 touch transparent MicroLED on wood), Innolux (2,000 nits, 229 PPI on wood), AUO (marble/carbon/wood), Tianma (InvisiVue™ in Smart Cockpit 7.0), PlayNitride (SID 2026), ams OSRAM + VIA optronics (ALIYOS foil, Sept 2026). AUMOVIO showcased In2visible OLED (CES 2026).',
+        forecast: 'NO STANDALONE PUBLISHED FORECAST FOUND. Parent Anchors: MRFR Automotive Interior Market $187.52B (2026) → $265.07B (2035) (L4); Mordor Auto Display Panel Market $23.57B (2026) → $32.06B (2031) (L3/L4).',
+        bom: 'MicroLED Shy Tech Trim BOM: [Not Publicly Disclosed]. Competing Baseline (L3): 6.7"–12.3" automotive AMOLED panels $90–$240 (Panox 2026); MicroLED panels remain multiples of OLED cost.',
+        competing: 'In2visible OLED (AUMOVIO), MiniLED-backlit LCD behind veneer (Tianma InvisiVue), ams OSRAM ALIYOS foil, TactoTek IMSE.',
+        source: '[Trade Press] Display Daily Mar 9, 2026; [Company-Stated] Tianma May 2026; AUMOVIO CES 2026; AUO; [Analyst] MRFR.'
+      },
+      {
+        id: 10,
+        cluster: 'B',
+        clusterName: 'Cluster B: Low-Die Interior & "Shy Tech"',
+        name: '10. Steering-Wheel Rim & Hub Illumination',
+        route: 'Low-Die',
+        routeLabel: 'Flexible PCB (FPC) LED/MicroLED Bars Beneath Leather',
+        wave: 'Wave 2',
+        sop: 'Smart RGB LED Live; Niche MicroLED FPC 2028–2030',
+        status: 'Smart RGB LEDs Live; No OEM MicroLED Rim',
+        statusBadge: 'bg-slate-100 text-slate-800 border-slate-300',
+        fitScore: 'Moderate HMI Integration',
+        oems: 'OEMs use discrete/smart RGB LED bars on rim for ADAS feedback (airbag-cover LEDs restricted by deployment safety). ams OSRAM showed thin flexible circuits integrating optical warnings into 3D curved interiors (Nov 2026). Aftermarket LED carbon wheels use 16–32 LED beads.',
+        forecast: 'NO STANDALONE PUBLISHED FORECAST FOUND. Parent Anchors: GMI Interior Ambient Lighting LED (86% share in 2025) reaching $5.53B by 2035 (L4); TrendForce Decorative LED $317M (2030) (L2).',
+        bom: 'OEM MicroLED Rim Bar BOM: [Not Publicly Disclosed]. Reference Proxies (L4): Full-vehicle OEM HMI smart ambient lighting hardware $150–$400/vehicle; aftermarket LED steering wheel kit $268.',
+        competing: 'Smart RGB LEDs (ISELED, ams OSRAM OSIRE E3731i/OSP), side-view SMD LEDs + light guides, flexible OLED strips.',
+        source: '[Analyst] GMI 2026; [Trade Press] LEDinside/ams OSRAM Nov 11, 2026; Persistence MR Nov 4, 2026.'
+      },
+      {
+        id: 11,
+        cluster: 'B',
+        clusterName: 'Cluster B: Low-Die Interior & "Shy Tech"',
+        name: '11. Hidden Illuminated Controls, Sliders & Morphing Buttons',
+        route: 'Low-Die',
+        routeLabel: 'Flexible MicroLED + Morphing Actuator vs. Haptic OLED/IMSE',
+        wave: 'Wave 3',
+        sop: 'IMSE/Haptic OLED 2026–27; Morphing MicroLED 2030+',
+        status: 'Concept / Early Pilot; Euro NCAP 2026 Boost',
+        statusBadge: 'bg-amber-50 text-amber-900 border-amber-200',
+        fitScore: 'Haptic OLED / IMSE Superior',
+        oems: 'AUO + BHTC (AMSC) debuted Morphing Center Control (CES 2025: flexible MicroLED rising into 3D buttons). AUMOVIO deployed a pragmatic non-MicroLED route in "Analog meets Digital" (Dec 2026: 12.8" etched OLED, micro-glass beads slider, haptic rotary knobs). ams OSRAM launched AS7100 Optical Force Sensor (Nov 2026).',
+        forecast: 'NO STANDALONE PUBLISHED FORECAST FOUND. Parent Anchors: MRFR Up-to-5-Inch Automotive Display Panels (HVAC touch bars & mirrors) = $4.33B in 2025 (L3/L4); Euro NCAP 2026 physical-control rules boost tactile HMI.',
+        bom: 'MicroLED Morphing Button BOM: [Not Publicly Disclosed].',
+        competing: 'TactoTek IMSE (printed electronics + SMD LEDs, scaling at NBHX), haptic etched OLED/LCD touchscreens (AUMOVIO), backlit mechanical switches.',
+        source: '[Company-Stated] AUO/BHTC Jan 2025; AUMOVIO Dec 3, 2026; [Trade Press] LEDinside Nov 11, 2026; [Analyst] MRFR.'
+      },
+      {
+        id: 12,
+        cluster: 'B',
+        clusterName: 'Cluster B: Low-Die Interior & "Shy Tech"',
+        name: '12. Smart Dynamic Ambient & Functional Textile Lighting',
+        route: 'Low-Die',
+        routeLabel: 'Smart RGB LEDs (ISELED / OSIRE E3731i) vs. MicroLED Foil',
+        wave: 'Wave 3',
+        sop: 'Smart RGB LED Live; MicroLED Textile 2030+',
+        status: 'ISELED & OSIRE E3731i Dominate Series Prod.',
+        statusBadge: 'bg-slate-100 text-slate-800 border-slate-300',
+        fitScore: 'Defended by Smart RGB LEDs',
+        oems: 'ISELED adopted by BMW, HKMC, Zeekr, NIO (up to 4,096 LEDs/bus). ams OSRAM OSIRE E3731i (OSP) live in Lynk & Co 08, Zeekr 007/009 Grand/MIX, NIO ES9. FORVIA Hella holds >18% interior ambient share (Top 5 = 63%). Circadian lighting concepts by Continental/AUMOVIO & Mercedes-Benz.',
+        forecast: 'NO STANDALONE PUBLISHED FORECAST FOUND for MicroLED ambient/textile. Parent Anchors: TrendForce Decorative LED $317M (2030) (L2); GMI Interior Ambient Lighting (L4) LED 86% share → $5.53B (2035); Fiber Optic $258M (2025); OLED 16.3% CAGR.',
+        bom: 'MicroLED Textile BOM: [Not Publicly Disclosed]. Incumbent Benchmarks: Full-vehicle OEM HMI smart ambient hardware $150–$400/vehicle (L4); ams OSRAM base interior LED content ~€1–5/vehicle with ALIYOS upside (L2).',
+        competing: 'Smart RGB LEDs (OSIRE E3731i/OSP & ISELED — 86% share), SCHOTT fiber-optic light guides, OLED surface strips, ams OSRAM ALIYOS foil.',
+        source: '[Analyst] TrendForce June 2026; GMI 2026; [Verified Filing] ams OSRAM Q4 2024 & Q4 2025 IR.'
+      },
+      {
+        id: 13,
+        cluster: 'C',
+        clusterName: 'Cluster C: HUD & Cockpit Projection',
+        name: '13. Windshield HUD / AR-HUD Picture Generation Units (PGU)',
+        route: 'Silicon',
+        routeLabel: 'LTPS MicroLED PGU (30k–300k nits) or RGB LEDoS + Waveguide',
+        wave: 'Wave 2',
+        sop: 'LTPS MicroLED PGU 2028–29; Monolithic LEDoS 2029–2031+',
+        status: 'Intense 2025–2026 Prototyping; No OEM SOP Yet',
+        statusBadge: 'bg-amber-50 text-amber-900 border-amber-200',
+        fitScore: 'Core AUMOVIO HUD Synergy',
+        oems: 'BOE: 6.2" RGB (30k nits) & mono 300k-nit HUD. Tianma: 8.07" & 12" full-color MicroLED IRIS HUD (>120k nits, ~2 mm thick, SID May 2026). Innolux: 50k-nit direct / 10k-nit virtual HUD. Continental/AUMOVIO: Waveguide AR-HUD (15°×5° FoV, 10 L) & Mirrorless AR-HUD (CES 2026). Yunzhan 200k/yr waveguide line (July 2026).',
+        forecast: 'NO STANDALONE PUBLISHED FORECAST FOUND for MicroLED HUD PGUs. Parent Anchors (L4 HUD): MIA (May 2026) ~$1.5B (2024), 10%–15% CAGR (PGU shares: LCD ~60%, DLP ~20%, LCoS ~15%, LBS 5%, OLED 0%); Mordor $1.79B (2026) → $3.71B (2031); GMI ~4.29M units (2025) → ~26.79M (2035) (Continental #1 >10% share).',
+        bom: 'MicroLED HUD PGU ASP: [Not Publicly Disclosed]. Competing PGU Cost Multiples (L2/L3): TFT-LCD PGU = 1/3 to 1/2 of competing PGUs; TI DLP = 3x–4x TFT-LCD (MIA May 2026); LCoS sits between TFT and DLP.',
+        competing: 'TFT-LCD (60% share), TI DLP (20% share), LCoS (15% share; Huawei AITO M9), MEMS LBS (5%), Hyundai Mobis + ZEISS HOE windshield (2027).',
+        source: '[Analyst] MIA May 2026; GMI; Mordor; [Company-Stated] Tianma May 2026; Continental/AUMOVIO CES 2026.'
+      },
+      {
+        id: 14,
+        cluster: 'C',
+        clusterName: 'Cluster C: HUD & Cockpit Projection',
+        name: '14. Panoramic Head-Up Displays (PHUD)',
+        route: 'Mass-Transfer',
+        routeLabel: 'Ultra-High-Luminance LTPS MicroLED Bar (50k–130k+ nits)',
+        wave: 'Wave 2',
+        sop: 'MiniLED PHUD Live 2025–26; MicroLED PHUD 2028–2030',
+        status: '#1 Panel-Maker Battleground; MiniLED PHUD Live',
+        statusBadge: 'bg-teal-50 text-teal-800 border-teal-200',
+        fitScore: 'High Tier-1 Integration Opportunity',
+        oems: 'MiniLED Baseline: BMW Panoramic Vision (Neue Klasse / iX3, SOP late-2025: 3×12" 1500×256 MiniLED LCD by BOE/Innolux; integrated by Bosch/Marelli/CarUX); Xiaomi YU7 S-light PHUD. MicroLED Prototypes: TCL CSOT 14.3" LTPS MicroLED PHUD (upgraded to 100k–130k nits peak at SID May 2026, >5:1 ambient contrast); BOE HERO 2.0 50k-nit & 300k-nit AI PHUD; Tianma 12" >120k-nit IRIS HUD.',
+        forecast: 'NO STANDALONE PUBLISHED FORECAST FOUND for MicroLED PHUD. Parent Anchor: Mordor Automotive HUD $1.79B (2026) → $3.71B (2031) (L4); TrendForce confirms multiple Chinese & Korean OEMs following BMW/Xiaomi into PHUD.',
+        bom: 'MicroLED vs. MiniLED PHUD BOM: [Not Publicly Disclosed]. Value Proposition: 100k–130k nits removes the lower black printed windshield band required by MiniLED LCD PHUDs and improves solar-load thermal resilience.',
+        competing: 'MiniLED-backlit LTPS LCD (BMW Panoramic Vision / Xiaomi YU7 / Tianma 43.7" IRIS), HARMAN Ready Vision QVUE, HOE holographic windshields.',
+        source: '[Analyst] Omdia Display Dynamics June 2026; TrendForce June 2026; [Peer-Reviewed] Blankenbach Sept 2026; [Company-Stated] Tianma May 2026.'
+      },
+      {
+        id: 15,
+        cluster: 'C',
+        clusterName: 'Cluster C: HUD & Cockpit Projection',
+        name: '15. Interior Cockpit Surface Projections (RGB)',
+        route: 'Silicon',
+        routeLabel: 'Headliner RGB LED/MicroLED Projectors Replacing MEMS LBS',
+        wave: 'Wave 2',
+        sop: 'LED/DLP/LCoS Surface Proj. 2027–28; RGB MicroLED 2029–31',
+        status: 'LED Projection Ready (AUMOVIO); MicroLED Sampling',
+        statusBadge: 'bg-teal-50 text-teal-800 border-teal-200',
+        fitScore: 'Active AUMOVIO Product Line',
+        oems: 'AUMOVIO SE (Pavel Prouza) unveiled Surface Projection (Jan 5, 2026 / CES 2026): up to 3 miniature LED projectors hidden in overhead control panel stitching a pillar-to-pillar dashboard image (explicitly uses LED projection—not MicroLED or laser, scalable for mass production). Sitan offers 0.45" full-color MicroLED (>100k nits).',
+        forecast: 'NO STANDALONE PUBLISHED FORECAST FOUND. Parent Anchors: GMI Interior Ambient Lighting (Laser subset $129M in 2025 → $364M in 2035; LED $5.53B by 2035, L4); Research Nester Auto Smart Display $15.59B (2026) → $27.65B (2035) (L4).',
+        bom: 'Automotive RGB Projector BOM: [Not Publicly Disclosed]. Non-Auto Small-Batch Proxy (100 pcs, Q2 2024, L2): LBS (MEMS+3-color laser) $110–$195, LCoS $44–$79, DLP $18–$32.',
+        competing: 'LED + DLP / LCoS micro-projectors (AUMOVIO current route), MEMS LBS (Pioneer, Panasonic — speckle & IEC 60825-1 Class-1 eye-safety burden).',
+        source: '[Company-Stated] AUMOVIO SE Jan 5, 2026; [Supplier-Stated] Sitan; [Analyst] GMI; Research Nester Aug 31, 2026.'
+      },
+      {
+        id: 16,
+        cluster: 'C',
+        clusterName: 'Cluster C: HUD & Cockpit Projection',
+        name: '16. Interior Side-Window / Door-Glass Warning & UX Projections',
+        route: 'Silicon',
+        routeLabel: 'Roof-Lining Micro-Projector onto PDLC/SPD Smart Glass',
+        wave: 'Wave 2',
+        sop: 'DLP/LCoS 2027–29; MicroLED LEDoS 2029–2031+',
+        status: 'Tier-1 Concept / Demo Stage (Non-MicroLED Today)',
+        statusBadge: 'bg-slate-100 text-slate-800 border-slate-300',
+        fitScore: 'Active AUMOVIO Concept',
+        oems: 'Continental / AUMOVIO debuted Window Projection (CES 2025) and Connected Window Projection (CES 2026) casting personalized eTravel.companion UX onto electrically darkened rear side windows via a compact roof-lining projector. TI DLP promotes DLP3030-Q1 RGB projectors for SPD/holographic films.',
+        forecast: 'NO STANDALONE PUBLISHED FORECAST FOUND. Parent Anchors: ResearchInChina China Dimmable Panoramic Fixed Sunroofs 132k units (1.6% pen.) in 2025 → 2.6M units (10% pen.) in 2030; SNS Insider Auto Display $17.14B (2026) → $40.00B (2035) (L4).',
+        bom: 'Window Projector + Smart Film System BOM: [Not Publicly Disclosed]. Carries dual-subsystem BOM burden (projector + laminated SPD/PDLC or holographic film).',
+        competing: 'TI DLP3030-Q1 + SPD/microlens/holographic film, LCoS micro-projectors, direct-view transparent MicroLED glazing (App #17).',
+        source: '[Company-Stated] Continental Jan 6, 2025; AUMOVIO CES 2026; [Supplier-Stated] TI; [Analyst] ResearchInChina 2025.'
+      },
+      {
+        id: 17,
+        cluster: 'D',
+        clusterName: 'Cluster D: Glazing & Direct-View Displays',
+        name: '17. Transparent Side-Window / Passenger Door Glazing Displays',
+        route: 'Mass-Transfer',
+        routeLabel: 'Active-Matrix LTPS/Glass Transparent MicroLED (>60–70% T)',
+        wave: 'Wave 3',
+        sop: 'Luxury / Autonomous Shuttle 2029–2032',
+        status: 'Flagship Panel Prototypes; Limited Custom Only',
+        statusBadge: 'bg-amber-50 text-amber-900 border-amber-200',
+        fitScore: 'Long-Horizon Luxury Only',
+        oems: 'AUO: XR Interactive Window (20×40 µm RGB, CES 2025), 17.3" transparent, 54" wide transparent (CES 2026). Tianma: 19" Transparent Splicing MicroLED (>60% T, >5,000 nits, SID May 2026). PlayNitride: 65%–70% T (3,000 nits). Innolux, Ennostar, VueReal (limited custom volume). Mercedes-Benz laminated in-window R&D (Nov 2026).',
+        forecast: 'NO STANDALONE PUBLISHED FORECAST FOUND for auto transparent MicroLED glazing. Parent Anchor: TechSci Research Global Transparent Display Market (all verticals/techs) = $3.45B in 2025 (L3/L4).',
+        bom: 'Transparent Auto MicroLED BOM: [Not Publicly Disclosed]. Cost Drivers: Crash-safety glass lamination, IR-coating signal interference, thermal dissipation, and AUMOVIO-measured 2.5x white-point brightness penalty + <30% uniformity.',
+        competing: 'Transparent OLED (lower transmittance & daylight brightness/burn-in vs. 70% T / 5,000 nit MicroLED), roof projector + SPD/HOE film (App #16).',
+        source: '[Company-Stated] Tianma May 2026; AUO Jan 2025; Mercedes-Benz Nov 2026; AUMOVIO (Kai Hohmann); [Analyst] TechSci.'
+      },
+      {
+        id: 18,
+        cluster: 'D',
+        clusterName: 'Cluster D: Glazing & Direct-View Displays',
+        name: '18. Transparent Rear-Windshield Signaling & Warning Matrices',
+        route: 'Mass-Transfer',
+        routeLabel: 'Laminated Transparent MiniLED (Large) or MicroLED (Fine)',
+        wave: 'Wave 3',
+        sop: 'MiniLED 2029–2031; MicroLED 2030–2033+',
+        status: 'OEM Pre-Development R&D (Mercedes-Benz Nov 2026)',
+        statusBadge: 'bg-slate-100 text-slate-800 border-slate-300',
+        fitScore: 'Long-Horizon R&D',
+        oems: 'Mercedes-Benz formally disclosed R&D integrating LEDs directly into laminated rear windows (virtually invisible when off) to show brake lights, hazard warnings, and traffic alerts—designating MiniLEDs for larger rear areas and MicroLEDs for smaller fine animations. Samsung won CES 2025 award for Transparent MicroLED Windshield.',
+        forecast: 'NO STANDALONE PUBLISHED FORECAST FOUND. Parent Anchors: TechSci Global Transparent Display $3.45B (2025); Future Market Insights Automotive Rear Lamps ~24% of $32.1B (2026) lighting market (L4).',
+        bom: 'Transparent Rear-Window MicroLED BOM: [Not Publicly Disclosed]. Requires automotive laminated-glass yield plus UNECE/FMVSS 108 rear visibility and CHMSL regulatory certification.',
+        competing: 'Laminated transparent MiniLED (Mercedes-Benz preferred route for large rear glass), external rear ISD body panels, TI DLP rear-window projection.',
+        source: '[Company-Stated] Mercedes-Benz Group Nov 2026; [Trade Press] MicroLED-Info Nov 4, 2026; CES 2025.'
+      },
+      {
+        id: 19,
+        cluster: 'D',
+        clusterName: 'Cluster D: Glazing & Direct-View Displays',
+        name: '19. Virtual Sky / Transparent Smart Sunroof Arrays',
+        route: 'Mass-Transfer',
+        routeLabel: 'Seamless-Tiled Large Transparent LTPS/Glass + PDLC/SPD',
+        wave: 'Wave 3',
+        sop: 'Ultra-Luxury / L4 Autonomous 2032–2035+',
+        status: 'Flagship Concept Demonstrator Only',
+        statusBadge: 'bg-red-50 text-red-900 border-red-200',
+        fitScore: 'Prohibitive BOM Through 2030',
+        oems: 'AUO debuted world\'s first large-size seamless tiled transparent MicroLED sunroof (Virtual Sky Canopy) at CES 2025 & Touch Taiwan 2025. Macroblock (Dec 11, 2025 IR deck) explicitly classifies uLED for Roof / Side Window (~100 PPI) as "Early-stage tech, limited supply." No confirmed OEM program.',
+        forecast: 'NO STANDALONE PUBLISHED FORECAST FOUND. Parent Anchor: ResearchInChina China Dimmable Panoramic Fixed Sunroofs = 132,000 units (1.6% pen.) in 2025, forecast to hit 2.6M vehicles (10% pen.) in 2030.',
+        bom: 'MicroLED Sunroof BOM: [Not Publicly Disclosed]. Large-Area Scale Proxy: Given UBI Research\'s $52,000 BOM for a 101" TV (86.2% pixels/substrate), multi-tile panoramic roof panels remain cost-prohibitive in 2026.',
+        competing: 'Electrochromic / PDLC / SPD dimmable smart glass, fiber-optic/LED starlight headliners, rollable ceiling RSE screens.',
+        source: '[Company-Stated] AUO Jan 3, 2025; [Supplier-Stated] Macroblock Q4 2025 IR Deck; [Analyst] ResearchInChina 2025.'
+      },
+      {
+        id: 20,
+        cluster: 'D',
+        clusterName: 'Cluster D: Glazing & Direct-View Displays',
+        name: '20. Small-Format Cabin Displays (2–5") & E-Mirrors (CMS / FDM)',
+        route: 'Mass-Transfer',
+        routeLabel: 'Compact LTPS MicroLED (2"–5") or >80% Reflectivity Mirror',
+        wave: 'Wave 2',
+        sop: 'Luxury / EV 2028–2030',
+        status: 'Most Practical Direct-View Cabin Entry Wedge',
+        statusBadge: 'bg-teal-50 text-teal-800 border-teal-200',
+        fitScore: 'Best Direct-View Cabin Entry',
+        oems: 'VueReal launched TrueVue MicroLED smart mirror platform (CES 2026) targeting automotive FDM (ultra-thin, no thermal management, simultaneous high reflectivity & brightness). Innolux showed 86%-reflectivity MicroLED mirror (SID 2025). AUO demoed 1" true-circle rotary-knob MicroLED. Incumbent Gentex shipped 3.19M LCD FDMs in 2025 (+200k–400k guided for 2026).',
+        forecast: 'NO STANDALONE PUBLISHED FORECAST FOUND for MicroLED mirrors/knobs. Parent Anchors: MRFR Up-to-5-Inch Auto Display Panels = $4.33B (2025) (L3/L4); Congruence Global CMS Market $2.64B (2024) → $4.91B (2032) (L4); Gentex FDM 3.19M units (2025).',
+        bom: 'MicroLED Mirror/Knob BOM: [Not Publicly Disclosed]. Small-Format Proxies (L3): AUO\'s 1.4" Garmin MicroLED panel added ~$100 BOM over AMOLED (2.5–3x OLED per TrendForce); 1"–2" AMOLED panels cost $8–$25 (Panox 2026).',
+        competing: 'MiniLED-backlit LCD CMS (Chimei Motor), standard LTPS LCD (Gentex FDM), small circular AMOLED (MINI center/knobs).',
+        source: '[Trade Press] Display Daily Mar 9, 2026; MicroLED-Info Jan 6, 2026; [Verified Filing] Gentex 2025 AR & Q3 2026 Call; [Analyst] MRFR.'
+      },
+      {
+        id: 21,
+        cluster: 'D',
+        clusterName: 'Cluster D: Glazing & Direct-View Displays',
+        name: '21. Flexible, Rollable, Foldable & Curved Specialty Displays',
+        route: 'Mass-Transfer',
+        routeLabel: 'MicroLED on Polyimide (PI) / OTFT vs. Flexible / IJP-OLED',
+        wave: 'Wave 3',
+        sop: 'Flexible/IJP-OLED 2026–28; Rollable MicroLED 2030–33+',
+        status: 'High-Profile Demos Facing Gen-8.6 IJP-OLED Wall',
+        statusBadge: 'bg-amber-50 text-amber-900 border-amber-200',
+        fitScore: 'Use Flexible / IJP-OLED',
+        oems: 'AUO: 17.3" Rollable MicroLED RSE (Apr 2026), 14.6" Foldable MicroLED (4 mm radius, 202 PPI, CES 2025), 16.1" Dual-sided Transparent, plus Smartkem OTFT partnership. Tianma: Dual-sided Transparent MicroLED (102 PPI, 50% T). Disruptive Competitor: TCL CSOT mass-producing IJP-OLED on G5.5 (Q3 2026) and ramping Gen-8.6 T8 IJP-OLED fab (2027–2028).',
+        forecast: 'NO STANDALONE PUBLISHED FORECAST FOUND. Parent Anchors: IIM Automotive Panoramic Curved Displays = 48M panels in 2025 (+18.5% YoY; flexible OLED >65% high-end share); Omdia projects deformable MicroLEDs entering post-2028.',
+        bom: 'Flexible/Rollable MicroLED BOM: [Not Publicly Disclosed]. Competing Baseline (L3): 6.7" foldable consumer AMOLED module $150–$240 (Panox 2026); automotive flexible MicroLED carries steep multiples over foldable OLED.',
+        competing: 'Tandem Flexible/Foldable AMOLED (LG Display P-OLED, SDC, BOE), TCL CSOT IJP-OLED (FMM-free, lowers irregular-cut cost, G8.6 fab 2027–28).',
+        source: '[Trade Press] MicroLED-Info Apr 11, 2026; [Company-Stated] AUO; [Analyst] Omdia July 2025; UBI Research Sept 18, 2026.'
+      },
+      {
+        id: 22,
+        cluster: 'D',
+        clusterName: 'Cluster D: Glazing & Direct-View Displays',
+        name: '22. Direct-View Digital Instrument Clusters (7–12.3 inch)',
+        route: 'Mass-Transfer',
+        routeLabel: 'Active-Matrix LTPS TFT MicroLED Panel (~160–220 PPI)',
+        wave: 'Wave 3',
+        sop: 'Luxury Flagship 2028–29; Broader Luxury 2031–2035',
+        status: 'Small-Batch Sampling; OEMs Hedging OLED + MicroLED',
+        statusBadge: 'bg-amber-50 text-amber-900 border-amber-200',
+        fitScore: 'Source Panel-Agnostic (L4)',
+        oems: 'Tianma started small-batch production on its RMB 1.1B G3.5 automated transfer line (Aug 2025) with a 7" standard automotive MicroLED panel (Mix BIN + De-mura >90% uniformity). Samsung Display sampling 12" MicroLED clusters for 2028 and invested €210M (9.1%) in ams OSRAM (Nov 2026). PlayNitride targets 2028 auto ramp (-75% cost by 2030).',
+        forecast: 'NO STANDALONE PUBLISHED FORECAST FOUND for MicroLED clusters. Parent Anchors: Fortune BI Auto Digital Cluster $9.21B (2025) → $10.00B (2026) → $17.90B (2034) (7.6% CAGR, L4); Omdia Auto Display Panels $13.6B (2025) → $18.3B (2030) (OLED >20% by 2028, L3).',
+        bom: '2026–36 Auto MicroLED Cost Multiple: [Not Publicly Disclosed]. Benchmarks (L3): 12.3" FHD auto AMOLED = $160–$240 (Panox 2026); Counterpoint 12.9"–13.4" IT proxy (2026→2027): LTPS LCD $128→$122, MiniLED LCD $173→$162, G8.7 Tandem OLED $181→$151. MicroLED is 2.5–3x (wearables) to 4–5x+ OLED in 2026.',
+        competing: 'MiniLED-backlit LTPS/Oxide LCD (NIO, GM, Li Auto, BYD, Ford, Xiaomi; Mercedes/BMW 2026–27), Gen-8.6/8.7 Tandem AMOLED (BOE B16 June 2026, SDC A6 July 2026).',
+        source: '[Trade Press] MicroLED-Info May 5, 2026; LEDinside Nov 21, 2025; [Analyst] Mordor; MRFR; Counterpoint May 2025; [Company-Stated] PlayNitride.'
+      },
+      {
+        id: 23,
+        cluster: 'D',
+        clusterName: 'Cluster D: Glazing & Direct-View Displays',
+        name: '23. Large-Format Center Information Displays (CID) & Pillar-to-Pillar',
+        route: 'Mass-Transfer',
+        routeLabel: 'Seamless-Tiled or Monolithic LTPS/TGV Glass MicroLED (12–23"+)',
+        wave: 'Wave 3',
+        sop: 'Luxury OEM MY2031–2035+',
+        status: 'Firmly MY2031–2035+; Panel Makers Dominate FIDM+',
+        statusBadge: 'bg-red-50 text-red-900 border-red-200',
+        fitScore: 'Defend L4 SDV / Optical Bonding',
+        oems: 'Incumbents: LG Display 40" pillar-to-pillar (Feb 2025); BOE 44.8" 9K MiniLED; Tianma 49.6" 8K ACRUS; Samsung Display flexible OLED for 2028 Maybach; Visteon 25" Audi Q3 + German OEM pillar-to-pillar award. MicroLED Demos: AUO 31"/42" single-piece glass (Gen 4.5 line H2 2027), CarUX Pixiu 3. Direct-to-OEM FIDM+: CarUX (93%), AUO/AMSC (33%), Tianma (26%).',
+        forecast: 'NO STANDALONE PUBLISHED FORECAST FOUND. Parent Anchors: MRFR Center Stack / Infotainment $4.3B (2025) (43.9% of Display Panel Market, L3/L4); Above-12-Inch Auto Panels fastest band at 10.6% CAGR (2026–2035). Yole (Oct 2026) confirms large-display MicroLED remains low-volume luxury for the next 5 years.',
+        bom: 'Large Auto MicroLED CID BOM: [Not Publicly Disclosed]. Baselines (L3): 15.6" auto AMOLED CID = $200–$300, 17.3" RSE = $180–$260 (Panox 2026); 16.3" G8.7 Tandem OLED laptop proxy falls to $235 in 2027 vs. 16.2" MiniLED LCD $145. Multi-million-die transfer + 6N repair trap blocks 15"+ parity through 2030.',
+        competing: 'MiniLED-backlit LTPS/Oxide LCD, Gen-8.6/8.7 Tandem P-OLED / Flexible AMOLED, TCL CSOT IJP-OLED, Panoramic HUD (PHUD) replacing wide center/cluster glass.',
+        source: '[Analyst] Omdia (Stacy Wu) 2025; Yole Oct 2026; MRFR; Counterpoint; [Company-Stated] AUO/Macroblock.'
+      }
+    ];
+
+    const routesData = [
+      {
+        title: 'Upstream Wafer / COC & Die Shrink',
+        badge: 'L1/L2 Foundation',
+        metrics: 'PlayNitride 6" yield >99%, util. >80%; COC quotes fell >50% (2023–25); AUO targets -50% cost/2 yrs; PlayNitride -75% by 2030.',
+        bottleneck: 'Shrinking dies <10 µm lowers epi cost per chip but collapses AlGaInP red EQE (<1%–2% below 5 µm) via sidewall recombination, creating a cost-vs.-efficiency trap.'
+      },
+      {
+        title: '(a) LTPS TFT + Mass Transfer',
+        badge: 'Direct-View Panels',
+        metrics: 'Elastomer stamp 50–80M/hr (fails <5 µm); Laser LIFT 20–50M/hr (Konka 36M/hr @ 99.999%); Tool CapEx $25M–$80M/module; Panel cost 2.5–5x+ OLED.',
+        bottleneck: 'High tool depreciation, laser repair cycle time at 6N (~25 dead subpixels/4K), and IR voltage drop causing <30% white uniformity in automotive prototypes.'
+      },
+      {
+        title: '(b) LEDoS / W2W Bonded uCMOS',
+        badge: 'Wave 1 Winner (<1")',
+        metrics: 'W2W/D2W hybrid bonding (JBD 2.5 µm / 10,160 PPI, 18 mW; Sitan 11,400 PPI; 1M–4M+ nits). ams OSRAM AR guide €50–100/pair; Aledia $75 RGB by 2027.',
+        bottleneck: 'Silicon CMOS wafer area cost restricts diagonal to <1 inch; monolithic stacked RGB yield and red EQE <5 µm remain primary pre-2028 barriers.'
+      },
+      {
+        title: '(c) Passive PCB/Glass + Micro-IC',
+        badge: 'Smart Pixels (<150 PPI)',
+        metrics: 'Transfers discrete CMOS micro-IC chiplets onto passive PCB/glass (X Display, ITRI). Enables contactless EL pre-testing and selective KGD transfer.',
+        bottleneck: 'Secondary pick-and-place transfer yield loss and discrete silicon area overhead above ~200 PPI; automotive $/m² crossover vs. LTPS undisclosed.'
+      },
+      {
+        title: '(d) MiP (MicroLED-in-Package)',
+        badge: 'Signage / Coarse ISD',
+        metrics: 'Q4 2026 BOM update: MiP package prices fell ~9% QoQ (-4% P1.25 MiP BOM), while AI fiberglass shortages lifted 4-layer PCB +10–15% QoQ (+2% COB BOM).',
+        bottleneck: 'MiP package cost still exceeds standard SMD & MiniLED chips at year-end 2026; coarse pitch (P0.4–P1.25) limits auto use to exterior ISD.'
+      },
+      {
+        title: '(e) Through-Glass Via (TGV / COG)',
+        badge: 'Seamless Tiling',
+        metrics: 'Copper-plated TGV glass backplanes (Corning, BOE, WG Tech) offer low CTE flatness, seamless borderless tiling, and immunity to PCB fiberglass inflation.',
+        bottleneck: 'TGV laser drilling, high-aspect-ratio copper plating yields, and automotive crash-safety glass qualification remain immature in 2026.'
+      }
+    ];
+
+    const suppliersData = [
+      {
+        company: 'ams OSRAM (SIX: AMS)',
+        roleGroup: 'L1/L2',
+        role: 'L1/L2 Western Opto Benchmark',
+        fy25: 'Group Rev €3,323M; Adj. EBITDA €608M (18.3%); OS €1,375M; CapEx <8% sales.',
+        ytd26: '9M26 Rev €2,430M (Q3 OS €399M, +9% YoY, 19.2% Adj. EBITDA); Net debt €883M ex-SLB; Q4 guide €750–850M.',
+        microled: '#1 Auto Emitters (32%), #1 Headlight LED (>50%). EVIYOS HD25 live (>€50M Q3 wins); AR €50–100/pair post-Q1 27; Samsung Display €210M (9.1%) deal; MicroLED CPO 2029–30.'
+      },
+      {
+        company: 'Nichia Corporation (Private)',
+        roleGroup: 'L1/L2',
+        role: 'L1/L2 LED Leader (Japan)',
+        fy25: 'FY25 undisclosed (FY24 >JPY 507.1B; 10-yr R&D JPY 374.9B, CapEx JPY 680.8B).',
+        ytd26: 'Broad patent cross-license signed with ams OSRAM (Oct 2025).',
+        microled: '#2 Global Packaged LED (12%), #2 Auto Emitters (23%). µPLS (16,384 px with Infineon) in series production on Porsche Cayenne via Bosch.'
+      },
+      {
+        company: 'Ennostar Inc. (TWSE: 3714)',
+        roleGroup: 'L1/L2',
+        role: 'L1/L2 Epi / Chip / Package',
+        fy25: 'TTM Rev ~NT$22–23B; FY25 Net Loss -NT$2.71B (EPS -NT$3.69).',
+        ytd26: 'Q3 2026 Rev NT$6.687B (+19.3% YoY), GM 12.3%, Op Margin -4.5%, Net Profit NT$1.267B (non-op gains).',
+        microled: '>50% global auto amber/red LED share. ALLOS 200 mm GaN-on-Si alliance (Jan 26); InGaN Red >8% EQE (Apr 26); MicroLED DGP; Avicena AI CPO foundry deal (Dec 2, 2026).'
+      },
+      {
+        company: 'PlayNitride Inc. (TWSE: 6854)',
+        roleGroup: 'L1/L2',
+        role: 'L1/L2 Pure-Play MicroLED',
+        fy25: 'FY25 Rev NT$1.35B (-24% YoY), Net Loss -NT$117.1M (swung from FY24 profit).',
+        ytd26: 'Q1–Q3 2026 Rev NT$478.4M (Q3 NT$191.5M, -47% YoY), 9M Net Loss -NT$745.7M.',
+        microled: '6" COC >99% yield, >80% util. Supplies Garmin Fenix 8 Pro & Samsung TVs. Targets 2027 AI glasses, 2028 auto ramp, Tantium (-75% cost by 2030), & sub-1 pJ/bit CPO with Brillink.'
+      },
+      {
+        company: 'San\'an Optoelectronics (SSE: 600703)',
+        roleGroup: 'L1/L2',
+        role: 'L1/L2 China Epi Leader',
+        fy25: 'FY25 Rev RMB 17.949B (first annual net loss since 2008 listing).',
+        ytd26: 'H1 2026 Rev RMB 6.468B (-28.04% YoY), Net Loss -RMB 97.90M.',
+        microled: 'Acquired 74.5% of Lumileds ($239M, Aug 2025). Delayed $1.78B Hubei Mini/MicroLED fab from 2026 to June 2028; controller Lin Xiucheng arrested Oct 2026.'
+      },
+      {
+        company: 'BOE HC SemiTek (SZSE: 300323)',
+        roleGroup: 'L1/L2',
+        role: 'L1/L2 BOE MLED Chip Unit',
+        fy25: 'FY25 Rev RMB 5.408B (+31.07% YoY), Net Loss -RMB 438.08M.',
+        ytd26: 'H1 2026 Rev RMB 4.182B (+65.15% YoY), Net Profit RMB 205.3M (swung to profit).',
+        microled: 'RMB 5B (~$700M) Zhuhai 6" MicroLED wafer/packaging fab delivering since Mar 2025 (24k sets/yr Phase 1); partnered with Shanghai New Vision on MicroLED optical interconnects.'
+      },
+      {
+        company: 'Jade Bird Display / JBD (Private)',
+        roleGroup: 'L2',
+        role: 'L2 Global LEDoS Leader',
+        fy25: 'Raised $140M (RMB 1B) Series B2 (Oct 2025); 2025 output surged >160% YoY.',
+        ytd26: 'Hefei Phase 2 fab construction started July 2026 (Phase 1 = 120M 0.13" panels).',
+        microled: 'Powers >30 AR glasses models. Launched auto-grade Griffin I (Mar 3, 2026: 0.25", 500 lm DGP ground projector, mid-2026 samples); Roadrunner 2.5 µm (10,160 PPI).'
+      },
+      {
+        company: 'Goertek Inc. (SZSE: 002241)',
+        roleGroup: 'L2',
+        role: 'L2/L4 AR Optics & ODM',
+        fy25: 'FY25 Rev RMB 96.6B (-4.36% YoY), Net Profit RMB 3.94B (+47.85% YoY).',
+        ytd26: '9M 2026 Rev RMB 68.22B (H1 +6.65% YoY, Net Profit RMB 1.47B).',
+        microled: 'Assembles Meta Ray-Ban Display optical module; Goertek-OmniLight waveguide JV with Sunny Optical; backed Haylo Labs\' Plessey acquisition ($100M loan); RMB 4.4B Shanghai fab.'
+      },
+      {
+        company: 'Sapien Semiconductors (KOSDAQ: 452430)',
+        roleGroup: 'L2',
+        role: 'L2 uCMOS Backplane/Driver',
+        fy25: 'FY25 Rev KRW 17.31B (+116.61% YoY; 95.1% CMOS backplane), Net Loss -KRW 4.79B.',
+        ytd26: '9M 2026 Rev KRW 21.6B (exceeded FY25); TTM Rev KRW 30.65B ($21M, +104.5% YoY), profitable.',
+        microled: 'Won $10M Export Tower (Dec 4, 2026); 2.5 µm CMOS backplane & MiP driver IP; expanding volume orders across AI smart glasses and AI CPO.'
+      },
+      {
+        company: 'Macroblock Inc. (TPEX: 3527)',
+        roleGroup: 'L2',
+        role: 'L2 LED Driver IC',
+        fy25: 'FY25 Rev NT$1.4B (-19.2% YoY), Net Loss -NT$81.8M.',
+        ytd26: 'TTM net margin -2.5% to -5.6%; low debt, positive free cash flow.',
+        microled: 'Driver ICs in 29+ auto models (Li Auto, IM, Zeekr, AITO, Stelato). Candidly rates cabin uLED mirrors/roofs as immature/high-cost in 2026.'
+      },
+      {
+        company: 'AUO Corporation (TWSE: 2409)',
+        roleGroup: 'L3/L4',
+        role: 'L3/L4 Panel + AMSC Tier-1',
+        fy25: 'FY25 Rev NT$281.4B (+0.4% YoY), Net Income NT$6.84B (2.4% margin).',
+        ytd26: '9M 2026 Rev NT$206.8B; Q3 Rev NT$66.88B (-4.3% YoY), GM 10.1%, Op Margin -3.5% (Display -8.5%).',
+        microled: 'FIDM+ share 22% → 33%; launched AMSC Jan 2026 (BHTC €600M). Lost AFEELA 1 exterior bar; 4.5-Gen MicroLED line completes H2 2027 (42" single-piece, -50% cost/2 yrs).'
+      },
+      {
+        company: 'Tianma Microelectronics (SZSE: 000050)',
+        roleGroup: 'L3/L4',
+        role: 'L3/L4 Auto Panel / Tier-1',
+        fy25: 'FY25 Rev RMB 36.23B (1H25 Net Profit RMB 206M).',
+        ytd26: 'Q3 2026 Rev RMB 8.66B (-3.38% QoQ), Net Loss -RMB 537.07M.',
+        microled: 'FIDM+ share 17% → 26%; RMB 2.5B Wuhu module fab. RMB 1.1B Xiamen G3.5 line in small-batch production (7" standard panel); 12" >120k-nit IRIS HUD & 19" 60%-T transparent.'
+      },
+      {
+        company: 'Tier-1 & Panel Context Peers (AUMOVIO, Visteon, HELLA, Gentex, BOE)',
+        roleGroup: 'Tier-1',
+        role: 'L4 Tier-1 & #1 Panel Context',
+        fy25: 'AUMOVIO €18.5B; Visteon $3,768M (13.1% Adj. EBITDA); HELLA €7,855M (6.0% Op); Gentex Auto $2,255.9M (21.8% Op); BOE RMB 204.59B.',
+        ytd26: 'AUMOVIO 9M26 €12.6B (2.3% Adj. EBIT; Q3 3.5%; UX €2.1B / €14M EBIT); FY26 guide €17.0–17.5B (3–4% EBIT). HELLA 9M26 5.0% Op. Gentex FY26 GM guide 34.0–34.5%.',
+        microled: 'BOE #1 auto panels (18% share). AUMOVIO executing asset-light UX strategy (MicroLED Analog Pointers, LED Surface Projection, Window Projection, In2visible OLED, Mirrorless AR-HUD).'
+      }
+    ];
+
+    const auditGapsData = [
+      {
+        id: 1,
+        type: 'paywalled',
+        badge: 'Paywalled Series',
+        title: 'Post-Oct 2026 Omdia Revised MicroLED Series',
+        issue: 'Jerry Kang\'s Oct 21, 2026 Display Dynamics confirms a major downward revision vs. Feb 2026 ($105.4M in 2026 / $6.8B in 2032), but revised tables are paywalled.',
+        action: 'Do not use unadjusted $6.8B (2032) figures; pull AUMOVIO enterprise seat access to Omdia 3Q26/4Q26 Micro LED Tracker.'
+      },
+      {
+        id: 2,
+        type: 'paywalled',
+        badge: 'Paywalled Series',
+        title: 'Yole Group 2028–2031 Automotive MicroLED Standalone Tables',
+        issue: 'Yole\'s Oct 6, 2026 TOC includes 2028–2031 automotive volume, revenue, and wafer-start tables, but open releases only show total ($3.5B) and top segments ($3.3B + $244M).',
+        action: 'Procure Yole MicroLED 2026 (YINTR26601) full report to extract exact 2028–2031 automotive display unit and kwpy wafer tables.'
+      },
+      {
+        id: 3,
+        type: 'rfi',
+        badge: 'Missing Tier-2 RFI',
+        title: 'Absolute 6" COC Wafer Price ($/Wafer) & Defect Repair Cost',
+        issue: 'LEDinside confirms >50% COC price decline (2023–25) and Yole masks per-panel repair cost as $XXX in open samples.',
+        action: 'Issue direct Tier-2 RFIs to PlayNitride, Ennostar, BOE HC SemiTek, and ams OSRAM for 2026 vs. 2029 6"/8" COC quotes and repair guarantees.'
+      },
+      {
+        id: 4,
+        type: 'rfi',
+        badge: 'Missing Tier-2 RFI',
+        title: 'Automotive Unit ASPs & L2 vs. L4 BOM Splits (ADB, DGP, PHUD)',
+        issue: 'Open sources disclose relative cost multiples (DLP = 3–4x TFT-LCD in HUD; MicroLED panels 2.5–5x+ OLED), while TrendForce Ch. 1–2 cost tables are paywalled.',
+        action: 'Run component RFIs with ams OSRAM, JBD, Tianma, TCL CSOT, and AUO/AMSC paired with internal AUMOVIO should-cost teardowns.'
+      },
+      {
+        id: 5,
+        type: 'rfi',
+        badge: 'Bottom-Up Modeling',
+        title: 'Standalone Forecasts Missing for 22 of 23 Auto Applications',
+        issue: 'NO STANDALONE PUBLISHED FORECAST FOUND for Applications #2–#23; only Application #1 (ADB headlamps) has dedicated MicroLED analyst series.',
+        action: 'Build AUMOVIO OEM platform bottom-up SOM models anchored to verified parent volumes (3.19M Gentex FDM, 22.8M 2030 ADB vehicles).'
+      },
+      {
+        id: 6,
+        type: 'paywalled',
+        badge: 'Paywalled Series',
+        title: 'North America Standalone 2030 ADB Headlamp Penetration (%)',
+        issue: 'TrendForce June 2026 publishes Global (23.8%), Europe (30.9%), and China (29.1%), but omits North America\'s standalone percentage in open abstracts.',
+        action: 'Pull regional ADB penetration tables from TrendForce 2026 Global Automotive LED Market Ch. 1 or S&P Global Mobility.'
+      },
+      {
+        id: 7,
+        type: 'rfi',
+        badge: 'Missing Tier-2 RFI',
+        title: 'Cost-Crossover Curves for Micro-IC Chiplets & TGV Backplanes',
+        issue: 'Open literature confirms KGD testing benefits of Micro-ICs and low-CTE tiling of TGV, but publishes no validated automotive $/m² crossover curves.',
+        action: 'Request joint NDA engineering cost studies from BOE, WG Tech, Corning (TGV), and X Display / Sapien Semiconductors.'
+      },
+      {
+        id: 8,
+        type: 'disqualified',
+        badge: 'AUDIT DISQUALIFIED',
+        title: 'Flagged Inflated Broad Syndicate Claims (Exclude from Base Case)',
+        issue: 'Dataintelo claims $1.8B in 2025 "Micro-LED auto lighting" (exceeding TrendForce\'s $1.085B total global headlight LED market across ALL LEDs), and R&M claims $8.49B in 2026.',
+        action: 'Strictly exclude broad syndicate totals from WS1 valuation; anchor exclusively to Omdia, Yole, TrendForce, Counterpoint, and audited filings.'
+      },
+      {
+        id: 9,
+        type: 'disqualified',
+        badge: 'No Public Data',
+        title: 'Frost & Sullivan, TechInsights, LightCounting & Cirrus Gaps',
+        issue: 'No verifiable standalone 2025–2035 automotive MicroLED display or MicroLED CPO numeric tables exist in open releases from these four firms.',
+        action: 'Anchor AI optical I/O epiwafer capacity to TrendForce ($848M by 2030) and Yole ($800M by 2031), cross-checked with ams OSRAM 2029–30 guidance.'
+      }
+    ];
+
+    function wrapLabel(str, maxLen = 16) {
+      if (typeof str !== 'string') return str;
+      if (str.length <= maxLen) return str;
+      const words = str.split(' ');
+      const lines = [];
+      let current = '';
+      words.forEach(word => {
+        if (!current) {
+          current = word;
+        } else if ((current + ' ' + word).length <= maxLen) {
+          current += ' ' + word;
+        } else {
+          lines.push(current);
+          current = word;
+        }
+      });
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    const commonTooltip = {
+      backgroundColor: '#1E293B',
+      titleColor: '#FAF8F5',
+      bodyColor: '#F1F5F9',
+      borderColor: '#334155',
+      borderWidth: 1,
+      padding: 10,
+      cornerRadius: 8
+    };
+
+    function renderOverviewCharts() {
+      const ctx = document.getElementById('overviewEcosystemChart').getContext('2d');
+      if (state.charts.overview) state.charts.overview.destroy();
+
+      if (state.overviewChartMode === 'margins') {
+        document.getElementById('overview-chart-title').textContent = 'Value-Chain Operating / EBITDA Margin Gradient (%)';
+        document.getElementById('overview-chart-desc').textContent = 'Audited 2025–2026 filings show severe margin compression in Level 3 panel manufacturing (AUO -3.5% op. margin in Q3 2026) versus Level 1/2 optoelectronics (ams OSRAM OS 19.2% adj. EBITDA) and proprietary optical systems (Gentex 21.8% auto op. margin).';
+        state.charts.overview = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: [
+              wrapLabel('Gentex Auto Op. Margin (FY25 L4 Optics)'),
+              wrapLabel('ams OSRAM OS Adj. EBITDA (Q326 L1/L2)'),
+              wrapLabel('Visteon Adj. EBITDA (FY25 L4 Cockpit)'),
+              wrapLabel('FORVIA HELLA Op. Margin (9M26 L4)'),
+              wrapLabel('AUMOVIO Q326 Adj. EBIT (Group L4)'),
+              wrapLabel('AUMOVIO UX 9M26 Simple EBIT Ratio'),
+              wrapLabel('AUO Group Op. Margin (Q326 L3 Panel)')
+            ],
+            datasets: [{
+              label: 'Margin (%)',
+              data: [21.8, 19.2, 13.1, 5.0, 3.5, 0.7, -3.5],
+              backgroundColor: [
+                '#0F766E',
+                '#14B8A6',
+                '#0D9488',
+                '#64748B',
+                '#475569',
+                '#D97706',
+                '#DC2626'
+              ],
+              borderRadius: 6
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                ...commonTooltip,
+                callbacks: {
+                  label: ctx => `Margin: ${ctx.parsed.x > 0 ? '+' : ''}${ctx.parsed.x}%`
+                }
+              }
+            },
+            scales: {
+              x: {
+                grid: { color: '#EFECE4' },
+                ticks: { callback: v => v + '%', font: { size: 11 } }
+              },
+              y: {
+                grid: { display: false },
+                ticks: { font: { size: 11 } }
+              }
+            }
+          }
+        });
+      } else {
+        document.getElementById('overview-chart-title').textContent = 'Panel-Maker Forward Integration into Direct-to-OEM FIDM+ (%)';
+        document.getElementById('overview-chart-desc').textContent = 'Omdia (Stacy Wu) tracks Asian display panel makers vertically integrating cover glass, touch, PCBA, and cockpit software into Fully Integrated Display Modules (FIDM+) sold directly to OEMs between 2024 and 2025.';
+        state.charts.overview = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: [
+              wrapLabel('Innolux / CarUX (+Pioneer $1.1B)'),
+              wrapLabel('AUO / AMSC (+BHTC €600M)'),
+              wrapLabel('Tianma (RMB 2.5B Wuhu Fab)')
+            ],
+            datasets: [
+              {
+                label: '2024 FIDM+ Share (%)',
+                data: [90, 22, 17],
+                backgroundColor: '#94A3B8',
+                borderRadius: 6
+              },
+              {
+                label: '2025 FIDM+ Share (%)',
+                data: [93, 33, 26],
+                backgroundColor: '#0F766E',
+                borderRadius: 6
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: 'top', labels: { font: { size: 11 } } },
+              tooltip: {
+                ...commonTooltip,
+                callbacks: {
+                  label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y}% of automotive display revenue`
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                max: 100,
+                grid: { color: '#EFECE4' },
+                ticks: { callback: v => v + '%', font: { size: 11 } }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { font: { size: 11 } }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    function renderTimelineFeed() {
+      const container = document.getElementById('timeline-feed');
+      const filtered = timelineEvents.filter(ev => state.shockFilter === 'all' || ev.type === state.shockFilter);
+      container.innerHTML = filtered.map(ev => {
+        const isShock = ev.type === 'retrenchment';
+        const badgeClass = isShock ? 'bg-amber-100 text-amber-900 border-amber-200' : 'bg-teal-100 text-teal-900 border-teal-200';
+        const icon = isShock ? '⚠ Shock' : '⚡ Catalyst';
+        return `
+          <div class="p-3 rounded-lg border border-[#EFECE4] bg-[#FAF8F5] hover:bg-white transition-colors">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wide">${ev.date}</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded border ${badgeClass}">${icon}</span>
+            </div>
+            <div class="text-xs sm:text-sm font-bold text-slate-900">${ev.title}</div>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">${ev.detail}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderDriversGrid() {
+      const container = document.getElementById('drivers-grid');
+      container.innerHTML = extraVehicularDrivers.map(d => `
+        <div class="bg-[#FAF8F5] border border-[#E5E0D5] rounded-xl p-4 flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-[10px] font-bold uppercase px-2 py-0.5 rounded ${d.tagStyle} mb-2">${d.tag}</span>
+            <h4 class="text-sm font-bold text-slate-900">${d.name}</h4>
+            <div class="text-xs font-bold text-teal-800 mt-1 tabular-nums">${d.metric}</div>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">${d.detail}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderForecastCharts() {
+      const ctx1 = document.getElementById('forecastMainChart').getContext('2d');
+      if (state.charts.forecast1) state.charts.forecast1.destroy();
+
+      if (state.forecastChart1Mode === 'narrow') {
+        document.getElementById('forecast-chart1-title').textContent = 'Verified Narrow MicroLED Market Benchmarks (USD Millions)';
+        document.getElementById('forecast-chart1-desc').textContent = 'Compares audited L1–L3 display benchmarks (TrendForce L1, Omdia L3, GMI L3) against Yole Group\'s 2031 segment breakdown ($2.5B AR LEDoS, $800M AI Optical I/O, $244M TFT TV/Watch) and TrendForce\'s 2030 MicroLED CPO forecast ($848M).';
+        state.charts.forecast1 = new Chart(ctx1, {
+          type: 'bar',
+          data: {
+            labels: [
+              wrapLabel('TrendForce L1 Chips (2024)'),
+              wrapLabel('Omdia L3 Panels (2025)'),
+              wrapLabel('Omdia L3 Panels (2026 Pre-Rev.)'),
+              wrapLabel('GMI L3 Narrow (2026)'),
+              wrapLabel('Yole 2031 TFT TV & Watch'),
+              wrapLabel('TrendForce L1 Chips (2029)'),
+              wrapLabel('Yole 2031 AI Optical I/O'),
+              wrapLabel('TrendForce 2030 CPO Transceivers'),
+              wrapLabel('Yole 2031 AR LEDoS Engines')
+            ],
+            datasets: [{
+              label: 'USD Millions ($M)',
+              data: [28, 52.4, 105.4, 135, 244, 461, 800, 848, 2500],
+              backgroundColor: [
+                '#94A3B8',
+                '#64748B',
+                '#D97706',
+                '#B45309',
+                '#F59E0B',
+                '#0D9488',
+                '#0F766E',
+                '#115E59',
+                '#047857'
+              ],
+              borderRadius: 5
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                ...commonTooltip,
+                callbacks: {
+                  label: ctx => `$${ctx.parsed.y.toLocaleString()}M`
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                grid: { color: '#E5E0D5' },
+                ticks: { callback: v => '$' + v + 'M', font: { size: 11 } }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { font: { size: 10 } }
+              }
+            }
+          }
+        });
+      } else {
+        document.getElementById('forecast-chart1-title').textContent = 'Parent Automotive Display & Lighting Anchors (USD Billions)';
+        document.getElementById('forecast-chart1-desc').textContent = 'Audited parent-market anchors framing AUMOVIO\'s addressable landscape: TrendForce Global Automotive Lighting ($35.70B → $47.07B) and Omdia Automotive Display Panels ($13.6B → $18.3B).';
+        state.charts.forecast1 = new Chart(ctx1, {
+          type: 'bar',
+          data: {
+            labels: [
+              wrapLabel('Auto Lighting System (L4)'),
+              wrapLabel('Auto Display Panels (Omdia L3)'),
+              wrapLabel('Auto LED Emitters (L2)'),
+              wrapLabel('Auto HUD System (Mordor L4)'),
+              wrapLabel('Intelligent MicroLED Headlamps (L4)')
+            ],
+            datasets: [
+              {
+                label: '2025 / 2026 Base ($B)',
+                data: [35.697, 13.6, 1.085, 1.79, 0.075],
+                backgroundColor: '#94A3B8',
+                borderRadius: 5
+              },
+              {
+                label: '2030 / 2032 Horizon ($B)',
+                data: [47.07, 18.3, 4.512, 3.71, 3.195],
+                backgroundColor: '#0F766E',
+                borderRadius: 5
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: 'top', labels: { font: { size: 11 } } },
+              tooltip: {
+                ...commonTooltip,
+                callbacks: {
+                  label: ctx => `${ctx.dataset.label}: $${ctx.parsed.y}B`
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                grid: { color: '#E5E0D5' },
+                ticks: { callback: v => '$' + v + 'B', font: { size: 11 } }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { font: { size: 10 } }
+              }
+            }
+          }
+        });
+      }
+
+      const ctx2 = document.getElementById('forecastSecondaryChart').getContext('2d');
+      if (state.charts.forecast2) state.charts.forecast2.destroy();
+
+      if (state.forecastChart2Mode === 'ar') {
+        document.getElementById('forecast-chart2-title').textContent = 'AR Smart Glasses Imager Mix Shift (2026 vs. 2030)';
+        document.getElementById('forecast-chart2-desc').textContent = 'TrendForce (Nov 2026) forecasts AR glasses rising from 1.31M units (2026) to 32.11M units (2030), lifting LEDoS penetration from 40% to 65% (20.9M units) and subsidizing 8"/12" GaN-on-Si wafers.';
+        document.getElementById('forecast-chart2-note').textContent = 'Source: TrendForce 2026 Near-Eye Display Analysis (Nov 27–30, 2026).';
+        state.charts.forecast2 = new Chart(ctx2, {
+          type: 'bar',
+          data: {
+            labels: [
+              wrapLabel('LEDoS (MicroLED-on-Si)'),
+              wrapLabel('OLEDoS (OLED-on-Si)'),
+              wrapLabel('LCoS (Liquid Crystal)')
+            ],
+            datasets: [
+              {
+                label: '2026 Share (1.31M total)',
+                data: [40, 40, 20],
+                backgroundColor: '#94A3B8',
+                borderRadius: 5
+              },
+              {
+                label: '2030 Share (32.11M total)',
+                data: [65, 24, 11],
+                backgroundColor: '#0F766E',
+                borderRadius: 5
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: 'top', labels: { font: { size: 11 } } },
+              tooltip: {
+                ...commonTooltip,
+                callbacks: {
+                  label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y}%`
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                max: 80,
+                grid: { color: '#E5E0D5' },
+                ticks: { callback: v => v + '%', font: { size: 11 } }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { font: { size: 11 } }
+              }
+            }
+          }
+        });
+      } else {
+        document.getElementById('forecast-chart2-title').textContent = '2030 Adaptive Driving Beam (ADB) Regional Penetration (%)';
+        document.getElementById('forecast-chart2-desc').textContent = 'TrendForce (June 2026) forecasts global ADB headlamps reaching 22.8M vehicles (23.8% global penetration) by 2030, led by Europe at 30.9% and China at 29.1%.';
+        document.getElementById('forecast-chart2-note').textContent = 'Source: TrendForce 2026 Global Automotive LED Market (June 29–30, 2026). NA standalone % paywalled.';
+        state.charts.forecast2 = new Chart(ctx2, {
+          type: 'bar',
+          data: {
+            labels: [
+              wrapLabel('Europe 2030 ADB Pen.'),
+              wrapLabel('China 2030 ADB Pen.'),
+              wrapLabel('Global 2030 ADB Pen. (22.8M)')
+            ],
+            datasets: [{
+              label: '2030 Vehicle Penetration (%)',
+              data: [30.9, 29.1, 23.8],
+              backgroundColor: ['#0F766E', '#14B8A6', '#475569'],
+              borderRadius: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                ...commonTooltip,
+                callbacks: {
+                  label: ctx => `2030 ADB Penetration: ${ctx.parsed.y}%`
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                max: 40,
+                grid: { color: '#E5E0D5' },
+                ticks: { callback: v => v + '%', font: { size: 11 } }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { font: { size: 11 } }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    function renderForecastTable() {
+      const tbody = document.getElementById('forecast-table-body');
+      const filtered = forecastRows.filter(r => state.forecastScopeFilter === 'all' || r.category === state.forecastScopeFilter);
+      tbody.innerHTML = filtered.map(r => `
+        <tr class="hover:bg-[#FAF8F5] transition-colors">
+          <td class="px-3.5 py-3 font-semibold text-slate-900">${r.firm}</td>
+          <td class="px-3.5 py-3 text-slate-700">${r.tier}</td>
+          <td class="px-3.5 py-3 text-slate-800 tabular-nums">${r.base}</td>
+          <td class="px-3.5 py-3 font-medium text-teal-900 tabular-nums">${r.future}</td>
+          <td class="px-3.5 py-3 text-slate-600 leading-snug">${r.status}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderApplicationsView() {
+      const listContainer = document.getElementById('app-list-container');
+      const q = state.appSearch.trim().toLowerCase();
+      const filtered = applicationsData.filter(app => {
+        const matchCluster = state.appCluster === 'all' || app.cluster === state.appCluster;
+        const matchWave = state.appWave === 'all' || app.wave === state.appWave;
+        const matchRoute = state.appRoute === 'all' || app.route === state.appRoute;
+        const matchQuery = !q ||
+          app.name.toLowerCase().includes(q) ||
+          app.oems.toLowerCase().includes(q) ||
+          app.competing.toLowerCase().includes(q) ||
+          app.routeLabel.toLowerCase().includes(q);
+        return matchCluster && matchWave && matchRoute && matchQuery;
+      });
+
+      document.getElementById('app-count-label').textContent = `Showing ${filtered.length} of ${applicationsData.length} Applications`;
+
+      if (filtered.length === 0) {
+        listContainer.innerHTML = `<div class="p-6 text-center text-xs text-slate-500">No applications match your active filters. Try clearing the search box or switching filters.</div>`;
+        return;
+      }
+
+      if (!filtered.some(a => a.id === state.selectedAppId)) {
+        state.selectedAppId = filtered[0].id;
+      }
+
+      listContainer.innerHTML = filtered.map(app => {
+        const isSelected = app.id === state.selectedAppId;
+        const rowBg = isSelected ? 'bg-teal-50/90 border-l-4 border-l-teal-700' : 'hover:bg-[#FAF8F5] border-l-4 border-l-transparent';
+        const waveColor = app.wave === 'Wave 1' ? 'text-teal-800 bg-teal-100' : (app.wave === 'Wave 2' ? 'text-amber-800 bg-amber-100' : 'text-slate-700 bg-slate-200');
+        return `
+          <button type="button" data-app-id="${app.id}" class="app-select-btn w-full text-left px-4 py-3 transition-colors cursor-pointer ${rowBg}">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">${app.clusterName}</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded ${waveColor}">${app.wave}</span>
+            </div>
+            <div class="text-xs sm:text-sm font-bold text-slate-900">${app.name}</div>
+            <div class="flex flex-wrap items-center gap-2 mt-1.5">
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded border ${app.statusBadge}">${app.status}</span>
+              <span class="text-[11px] text-slate-600">SOP: <strong>${app.sop}</strong></span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      renderSelectedAppDetail();
+    }
+
+    function renderSelectedAppDetail() {
+      const panel = document.getElementById('app-detail-panel');
+      const app = applicationsData.find(a => a.id === state.selectedAppId) || applicationsData[0];
+      const hasStandalone = !app.forecast.startsWith('NO STANDALONE');
+
+      panel.innerHTML = `
+        <div class="space-y-3.5">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-teal-800">${app.clusterName}</span>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded bg-slate-800 text-white">${app.fitScore}</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">${app.name}</h3>
+            <div class="mt-2 flex flex-wrap gap-2 text-xs">
+              <span class="px-2 py-0.5 rounded bg-white border border-[#E5E0D5] text-slate-700"><strong>Route:</strong> ${app.routeLabel}</span>
+              <span class="px-2 py-0.5 rounded bg-white border border-[#E5E0D5] text-slate-700"><strong>Earliest SOP:</strong> ${app.sop}</span>
+            </div>
+          </div>
+
+          <div class="bg-white border border-[#E5E0D5] rounded-lg p-3">
+            <div class="text-[11px] font-bold uppercase text-slate-500 mb-1">2026 Commercial Status &amp; Confirmed OEMs / Vendors</div>
+            <p class="text-xs text-slate-700 leading-relaxed">${app.oems}</p>
+          </div>
+
+          <div class="bg-white border border-[#E5E0D5] rounded-lg p-3">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[11px] font-bold uppercase text-slate-500">Published Forecast / Parent Anchor</span>
+              ${hasStandalone ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-teal-100 text-teal-800">Standalone Series</span>' : '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900">Parent Anchor Only</span>'}
+            </div>
+            <p class="text-xs text-slate-700 leading-relaxed">${app.forecast}</p>
+          </div>
+
+          <div class="bg-white border border-[#E5E0D5] rounded-lg p-3">
+            <div class="text-[11px] font-bold uppercase text-slate-500 mb-1">Published ASP / BOM Benchmark &amp; Value-Chain Tier</div>
+            <p class="text-xs text-slate-700 leading-relaxed">${app.bom}</p>
+          </div>
+
+          <div class="bg-white border border-[#E5E0D5] rounded-lg p-3">
+            <div class="text-[11px] font-bold uppercase text-slate-500 mb-1">Key Competing Technologies</div>
+            <p class="text-xs text-slate-700 leading-relaxed">${app.competing}</p>
+          </div>
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-[#E5E0D5] text-[11px] text-slate-500">
+          <strong>Provenance:</strong> ${app.source}
+        </div>
+      `;
+    }
+
+    function updateSimulator() {
+      const totalSubpixels = 24883200;
+      const deadPixels = Math.round(totalSubpixels * (1 - state.simYield));
+      const hours = (totalSubpixels / 1000000) / state.simToolSpeed;
+      let timeStr = '';
+      if (hours >= 1) {
+        timeStr = `${hours.toFixed(1)} hrs`;
+      } else {
+        timeStr = `${(hours * 60).toFixed(1)} min`;
+      }
+
+      document.getElementById('sim-dead-pixels').textContent = deadPixels.toLocaleString();
+      document.getElementById('sim-repair-note').textContent = deadPixels <= 3 ? 'Approaches zero-repair threshold' : `~${deadPixels.toLocaleString()} laser repairs needed/panel`;
+      document.getElementById('sim-cycle-time').textContent = timeStr;
+      document.getElementById('sim-viability-note').textContent = state.simToolSpeed >= 100 ? 'Meets >100M/hr commercial target' : 'Below >100M/hr commercial target';
+    }
+
+    function renderEconomicsCharts() {
+      const ctx = document.getElementById('economicsMainChart').getContext('2d');
+      if (state.charts.econ) state.charts.econ.destroy();
+
+      if (state.econChartMode === 'aumovio') {
+        document.getElementById('econ-chart-title').textContent = 'AUMOVIO Empirical White-Point & Thermal Droop Measurements';
+        document.getElementById('econ-chart-desc').innerHTML = 'AUMOVIO measurements (Kai Hohmann) show native automotive MicroLED white skews cyan; calibrating to an OLED white point incurs a <strong>2.5x brightness penalty (-60% luminance)</strong>, while white uniformity measures <strong>&lt;30% vs. 80% target</strong>. Driving 850 → 300k nits raises temp 38°C → 71°C and drops uniformity 67% → 33%.';
+        document.getElementById('econ-chart-note').textContent = 'Source: AUMOVIO (Kai Hohmann), MicroLED Connect; Ennostar Touch Taiwan Apr 2026 (>8% EQE InGaN Red mitigation).';
+
+        state.charts.econ = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: [
+              wrapLabel('Relative Brightness (OLED White Cal.)'),
+              wrapLabel('Measured White Uniformity (%)'),
+              wrapLabel('Uniformity @ 850 nits (38°C)'),
+              wrapLabel('Uniformity @ 300k nits (71°C)')
+            ],
+            datasets: [
+              {
+                label: 'Measured MicroLED Prototype (%)',
+                data: [40, 29, 67, 33],
+                backgroundColor: ['#D97706', '#DC2626', '#0D9488', '#B45309'],
+                borderRadius: 6
+              },
+              {
+                label: 'Baseline / Target Benchmark (%)',
+                data: [100, 80, 80, 80],
+                backgroundColor: '#CBD5E1',
+                borderRadius: 6
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: 'top', labels: { font: { size: 11 } } },
+              tooltip: {
+                ...commonTooltip,
+                callbacks: {
+                  label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y}%`
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                max: 110,
+                grid: { color: '#E5E0D5' },
+                ticks: { callback: v => v + '%', font: { size: 11 } }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { font: { size: 10 } }
+              }
+            }
+          }
+        });
+      } else {
+        document.getElementById('econ-chart-title').textContent = 'Competing Display Panel Cost Benchmarks (USD / Panel, L3)';
+        document.getElementById('econ-chart-desc').innerHTML = 'Gen-8.6/8.7 Tandem OLED fabs (BOE B16, SDC A6) and TCL CSOT IJP-OLED compress OLED costs through 2027, widening the barrier against MicroLED panels (currently <strong>2.5–3x</strong> OLED in wearables and <strong>4–5x+</strong> in larger formats).';
+        document.getElementById('econ-chart-note').textContent = 'Sources: Counterpoint Research (12.9"–13.4" IT & 16.3" benchmarks), Panox 2026 (12.3" & 15.6" Auto AMOLED), TrendForce.';
+
+        state.charts.econ = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: [
+              wrapLabel('13" LTPS LCD (2027 Est.)'),
+              wrapLabel('13" G8.7 Tandem OLED (2027)'),
+              wrapLabel('13" MiniLED LCD (2027)'),
+              wrapLabel('12.3" Auto AMOLED (2026)'),
+              wrapLabel('15.6" Auto AMOLED CID (2026)'),
+              wrapLabel('12.3" Auto MicroLED (2.5x–4x Est.)')
+            ],
+            datasets: [{
+              label: 'Midpoint Panel Cost ($ USD)',
+              data: [122, 151, 162, 200, 250, 650],
+              backgroundColor: [
+                '#94A3B8',
+                '#0F766E',
+                '#14B8A6',
+                '#0D9488',
+                '#475569',
+                '#D97706'
+              ],
+              borderRadius: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                ...commonTooltip,
+                callbacks: {
+                  label: ctx => `Benchmark Cost: ~$${ctx.parsed.y} USD`
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                grid: { color: '#E5E0D5' },
+                ticks: { callback: v => '$' + v, font: { size: 11 } }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { font: { size: 10 } }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    function renderRoutesCards() {
+      const container = document.getElementById('routes-cards-grid');
+      container.innerHTML = routesData.map(r => `
+        <div class="bg-[#FAF8F5] border border-[#E5E0D5] rounded-xl p-4 flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-teal-100 text-teal-900 mb-2">${r.badge}</span>
+            <h4 class="text-sm font-bold text-slate-900">${r.title}</h4>
+            <p class="text-xs text-slate-700 mt-2 leading-relaxed"><strong>Benchmarks:</strong> ${r.metrics}</p>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-[#E5E0D5] text-xs text-amber-900 leading-snug">
+            <strong>Bottleneck:</strong> ${r.bottleneck}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderSuppliersTable() {
+      const tbody = document.getElementById('supplier-table-body');
+      const q = state.supplierSearch.trim().toLowerCase();
+      const filtered = suppliersData.filter(s => {
+        const matchRole = state.supplierRole === 'all' || s.roleGroup === state.supplierRole;
+        const matchQuery = !q ||
+          s.company.toLowerCase().includes(q) ||
+          s.microled.toLowerCase().includes(q) ||
+          s.role.toLowerCase().includes(q);
+        return matchRole && matchQuery;
+      });
+
+      tbody.innerHTML = filtered.map(s => `
+        <tr class="hover:bg-[#FAF8F5] transition-colors">
+          <td class="px-3.5 py-3">
+            <div class="font-bold text-slate-900">${s.company}</div>
+            <div class="text-[11px] font-semibold text-teal-800">${s.role}</div>
+          </td>
+          <td class="px-3.5 py-3 text-slate-700 leading-snug">${s.fy25}</td>
+          <td class="px-3.5 py-3 text-slate-800 leading-snug">${s.ytd26}</td>
+          <td class="px-3.5 py-3 text-slate-700 leading-snug">${s.microled}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderAuditGaps() {
+      const container = document.getElementById('audit-gaps-grid');
+      const filtered = auditGapsData.filter(g => state.gapFilter === 'all' || g.type === state.gapFilter);
+      container.innerHTML = filtered.map(g => {
+        const badgeStyle = g.type === 'disqualified'
+          ? 'bg-red-100 text-red-900 border-red-200'
+          : (g.type === 'paywalled' ? 'bg-amber-100 text-amber-900 border-amber-200' : 'bg-teal-100 text-teal-900 border-teal-200');
+        return `
+          <div class="bg-[#FAF8F5] border border-[#E5E0D5] rounded-xl p-4 flex flex-col justify-between">
+            <div>
+              <span class="inline-block text-[10px] font-bold uppercase px-2 py-0.5 rounded border ${badgeStyle} mb-2">${g.badge}</span>
+              <h4 class="text-sm font-bold text-slate-900">${g.id}. ${g.title}</h4>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${g.issue}</p>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-[#E5E0D5] text-xs text-teal-950 font-medium leading-snug">
+              <strong>WS1 Action:</strong> ${g.action}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function switchView(viewName) {
+      state.activeView = viewName;
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById(`view-${viewName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.view === viewName) {
+          btn.classList.remove('nav-tab-inactive');
+          btn.classList.add('nav-tab-active');
+        } else {
+          btn.classList.remove('nav-tab-active');
+          btn.classList.add('nav-tab-inactive');
+        }
+      });
+
+      if (viewName === 'overview') renderOverviewCharts();
+      if (viewName === 'forecasts') renderForecastCharts();
+      if (viewName === 'economics') renderEconomicsCharts();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchView(btn.dataset.view));
+      });
+
+      document.getElementById('btn-chart-margins').addEventListener('click', e => {
+        state.overviewChartMode = 'margins';
+        e.target.className = 'px-2.5 py-1 text-xs font-semibold rounded-md bg-teal-700 text-white cursor-pointer';
+        document.getElementById('btn-chart-fidm').className = 'px-2.5 py-1 text-xs font-semibold rounded-md text-slate-700 hover:bg-white cursor-pointer';
+        renderOverviewCharts();
+      });
+
+      document.getElementById('btn-chart-fidm').addEventListener('click', e => {
+        state.overviewChartMode = 'fidm';
+        e.target.className = 'px-2.5 py-1 text-xs font-semibold rounded-md bg-teal-700 text-white cursor-pointer';
+        document.getElementById('btn-chart-margins').className = 'px-2.5 py-1 text-xs font-semibold rounded-md text-slate-700 hover:bg-white cursor-pointer';
+        renderOverviewCharts();
+      });
+
+      document.querySelectorAll('.shock-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.shockFilter = btn.dataset.shockFilter;
+          document.querySelectorAll('.shock-filter-btn').forEach(b => {
+            b.className = b.dataset.shockFilter === state.shockFilter
+              ? 'shock-filter-btn px-2.5 py-1 text-xs font-semibold rounded-md bg-slate-800 text-white cursor-pointer'
+              : 'shock-filter-btn px-2.5 py-1 text-xs font-semibold rounded-md text-slate-700 hover:bg-white cursor-pointer';
+          });
+          renderTimelineFeed();
+        });
+      });
+
+      document.getElementById('btn-fc-narrow').addEventListener('click', e => {
+        state.forecastChart1Mode = 'narrow';
+        e.target.className = 'px-2.5 py-1 text-xs font-semibold rounded-md bg-teal-700 text-white cursor-pointer';
+        document.getElementById('btn-fc-parent').className = 'px-2.5 py-1 text-xs font-semibold rounded-md text-slate-700 hover:bg-slate-100 cursor-pointer';
+        renderForecastCharts();
+      });
+
+      document.getElementById('btn-fc-parent').addEventListener('click', e => {
+        state.forecastChart1Mode = 'parent';
+        e.target.className = 'px-2.5 py-1 text-xs font-semibold rounded-md bg-teal-700 text-white cursor-pointer';
+        document.getElementById('btn-fc-narrow').className = 'px-2.5 py-1 text-xs font-semibold rounded-md text-slate-700 hover:bg-slate-100 cursor-pointer';
+        renderForecastCharts();
+      });
+
+      document.getElementById('btn-fc-ar').addEventListener('click', e => {
+        state.forecastChart2Mode = 'ar';
+        e.target.className = 'px-2.5 py-1 text-xs font-semibold rounded-md bg-teal-700 text-white cursor-pointer';
+        document.getElementById('btn-fc-adb').className = 'px-2.5 py-1 text-xs font-semibold rounded-md text-slate-700 hover:bg-slate-100 cursor-pointer';
+        renderForecastCharts();
+      });
+
+      document.getElementById('btn-fc-adb').addEventListener('click', e => {
+        state.forecastChart2Mode = 'adb';
+        e.target.className = 'px-2.5 py-1 text-xs font-semibold rounded-md bg-teal-700 text-white cursor-pointer';
+        document.getElementById('btn-fc-ar').className = 'px-2.5 py-1 text-xs font-semibold rounded-md text-slate-700 hover:bg-slate-100 cursor-pointer';
+        renderForecastCharts();
+      });
+
+      document.getElementById('forecast-scope-filter').addEventListener('change', e => {
+        state.forecastScopeFilter = e.target.value;
+        renderForecastTable();
+      });
+
+      document.getElementById('app-search').addEventListener('input', e => {
+        state.appSearch = e.target.value;
+        renderApplicationsView();
+      });
+
+      document.getElementById('app-cluster-filter').addEventListener('change', e => {
+        state.appCluster = e.target.value;
+        renderApplicationsView();
+      });
+
+      document.getElementById('app-wave-filter').addEventListener('change', e => {
+        state.appWave = e.target.value;
+        renderApplicationsView();
+      });
+
+      document.getElementById('app-route-filter').addEventListener('change', e => {
+        state.appRoute = e.target.value;
+        renderApplicationsView();
+      });
+
+      document.getElementById('app-list-container').addEventListener('click', e => {
+        const btn = e.target.closest('.app-select-btn');
+        if (btn) {
+          state.selectedAppId = Number(btn.dataset.appId);
+          renderApplicationsView();
+        }
+      });
+
+      document.getElementById('sim-yield').addEventListener('change', e => {
+        state.simYield = Number(e.target.value);
+        updateSimulator();
+      });
+
+      document.getElementById('sim-tool').addEventListener('change', e => {
+        state.simToolSpeed = Number(e.target.value);
+        updateSimulator();
+      });
+
+      document.getElementById('btn-econ-aumovio').addEventListener('click', e => {
+        state.econChartMode = 'aumovio';
+        e.target.className = 'px-2.5 py-1 text-xs font-semibold rounded-md bg-teal-700 text-white cursor-pointer';
+        document.getElementById('btn-econ-bom').className = 'px-2.5 py-1 text-xs font-semibold rounded-md text-slate-700 hover:bg-slate-100 cursor-pointer';
+        renderEconomicsCharts();
+      });
+
+      document.getElementById('btn-econ-bom').addEventListener('click', e => {
+        state.econChartMode = 'bom';
+        e.target.className = 'px-2.5 py-1 text-xs font-semibold rounded-md bg-teal-700 text-white cursor-pointer';
+        document.getElementById('btn-econ-aumovio').className = 'px-2.5 py-1 text-xs font-semibold rounded-md text-slate-700 hover:bg-slate-100 cursor-pointer';
+        renderEconomicsCharts();
+      });
+
+      document.getElementById('supplier-search').addEventListener('input', e => {
+        state.supplierSearch = e.target.value;
+        renderSuppliersTable();
+      });
+
+      document.getElementById('supplier-role-filter').addEventListener('change', e => {
+        state.supplierRole = e.target.value;
+        renderSuppliersTable();
+      });
+
+      document.getElementById('gap-type-filter').addEventListener('change', e => {
+        state.gapFilter = e.target.value;
+        renderAuditGaps();
+      });
+
+      renderOverviewCharts();
+      renderTimelineFeed();
+      renderDriversGrid();
+      renderForecastTable();
+      renderApplicationsView();
+      updateSimulator();
+      renderRoutesCards();
+      renderSuppliersTable();
+      renderAuditGaps();
+    });
+  </script>
+</body>
+</html>

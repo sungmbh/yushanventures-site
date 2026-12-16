@@ -42,29 +42,9 @@ body{background:var(--paper);color:var(--ink)}
   <div class="ic-card"><h2>How it works</h2><p>We score your reasoning, not which decision you choose. No engineering background required.</p><div class="ic-test"><div class="ic-test-item"><span class="ic-num">1</span><div><b>Spot mismatched numbers.</b><span>300 W and 1,000 W are not the same workload.</span></div></div><div class="ic-test-item"><span class="ic-num">2</span><div><b>Find a real source.</b><span>Use one public supplier document to show how efficiency changes with load.</span></div></div><div class="ic-test-item"><span class="ic-num">3</span><div><b>Make a business call.</b><span>Explain what the evidence proves, what it does not, and what you would do next.</span></div></div></div>
     <p>Find one public technical document for a real 48 V-to-12 V server power converter or power stage. Give the exact link and the figure or table you used. Then recommend <b>move forward, wait, or pass</b> on Relay Mesa.</p><p>You do not need to identify the incumbent or find its test results.</p><div class="ic-rules"><div class="ic-rule"><b>130 words</b><span>For your decision answer.</span></div><div class="ic-rule"><b>One source</b><span>Exact public supplier link.</span></div><div class="ic-rule"><b>One line</b><span>How you used search or AI, if at all.</span></div></div><div class="ic-example"><b>How to submit it</b>Paste text only; there is no file upload. For “figure or table,” write where the reviewer should look. A figure is a chart or image; a table is row-and-column data. Example format: <code>Page 7, Figure 4, efficiency vs load</code>.</div><p class="ic-footnote">We intentionally do not provide the source. Finding a useful primary document is part of the exercise.</p></div>
 </div></section>
-<section class="section-green on-green"><div class="wrap" style="max-width:860px"><div class="section-head"><span class="eyebrow">Submit privately</span><h2 class="title">Send your answer to Yushan.</h2><p class="lede">Only the fields below are collected. No email, phone number, resume or account is requested on this page.</p></div><form id="challenge" class="ic-form ic-card">
-  <div class="ic-field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" maxlength="120" required><small>Used only to connect your answer to your application.</small></div>
-  <div class="ic-field"><label for="source_url">Primary source link</label><input id="source_url" name="source_url" type="url" inputmode="url" maxlength="500" placeholder="https://supplier.com/.../technical-document.pdf" required><small>One exact public https link to the supplier document.</small></div>
-  <div class="ic-field"><label for="source_detail">Figure or table used</label><input id="source_detail" name="source_detail" maxlength="200" placeholder="Example: Figure 2, efficiency at different loads" required><small>Name the exact figure, table or page you relied on.</small></div>
-  <div class="ic-field"><label for="answer">Decision answer</label><textarea id="answer" name="answer" maxlength="1800" required></textarea><div class="ic-word"><span id="count">0</span>/130 words</div><small>Say whether you would move forward, wait or pass, and why the evidence is enough or not enough.</small></div>
-  <div class="ic-field"><label for="tool_note">Search / AI note</label><input id="tool_note" name="tool_note" maxlength="240" placeholder="Example: Web search used to find the datasheet; no AI used."><small>One short line. Leave blank only if you used neither search nor AI.</small></div>
-  <div class="ic-hp" aria-hidden="true"><label>Company <input name="company" tabindex="-1" autocomplete="off"></label></div>
-  <div class="ic-privacy">Yushan Ventures collects your name, source link, figure/table reference, answer and tool note solely to review this application. Submissions are stored privately for the authorized Yushan reviewer and are not published. No answer key is public.</div>
-  <div id="status" class="ic-status" role="status" aria-live="polite"></div>
-  <button class="ic-submit" type="submit">Submit answer</button>
-</form></div></section>
+<section class="section-green on-green"><div class="wrap" style="max-width:860px"><div class="section-head"><span class="eyebrow">Submission status</span><h2 class="title">Submitting your answer</h2></div><div class="ic-card"><p><strong>Submissions are paused.</strong> You can read the exercise, but this page cannot accept an answer right now.</p></div></div></section>
 </main>
 <footer class="footer"><div class="wrap footer-inner"><div>© Yushan Ventures</div><a href="/">Back to yushanventures.com</a></div></footer>
-<script>
-(function(){
-var form=document.getElementById('challenge'),status=document.getElementById('status'),answer=document.getElementById('answer'),count=document.getElementById('count'),wordBox=document.querySelector('.ic-word');
-function words(s){s=s.trim();return s?s.split(/\s+/).length:0}
-function update(){var n=words(answer.value);count.textContent=n;wordBox.classList.toggle('over',n>130)}
-answer.addEventListener('input',update);update();
-form.addEventListener('submit',function(e){e.preventDefault();status.className='ic-status';status.textContent='';var n=words(answer.value);if(n>130){status.className='ic-status err';status.textContent='Please shorten the decision answer to 130 words or fewer.';return}var btn=form.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Submitting…';
-var data={name:form.name.value,source_url:form.source_url.value,source_detail:form.source_detail.value,answer:form.answer.value,tool_note:form.tool_note.value,company:form.company.value};
-fetch('https://yushan-crm.onrender.com/api/intern-challenge',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(function(r){return r.json().catch(function(){return {error:'Submission failed'}}).then(function(j){if(!r.ok)throw new Error(j.error||'Submission failed');status.className='ic-status ok';status.textContent='Received. Thank you. Your response is private to the Yushan review.';form.reset();update()})}).catch(function(err){status.className='ic-status err';status.textContent=err.message||'Submission failed. Please try again.'}).finally(function(){btn.disabled=false;btn.textContent='Submit answer'})});
-})();
-</script>
+
 </body>
 </html>

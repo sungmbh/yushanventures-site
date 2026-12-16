@@ -56,13 +56,16 @@ body{background:var(--paper);color:var(--ink)}
 .icm-status{line-height:1.45;font-weight:600;color:#173e25;margin:0}.icm-status:empty{display:none}
 .icm-card .ic-privacy{margin-bottom:0;margin-top:20px}
 .icm-sr{clip-path:inset(50%);position:absolute;width:1px;height:1px;white-space:nowrap;overflow:hidden}
+.icm-closed{background:var(--amber);color:#5c4500;border-radius:10px;padding:12px 15px;margin:0 0 20px;line-height:1.45;font-weight:600}.icm-closed[hidden]{display:none}
+.icm-owner{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:12px;justify-items:start}.icm-owner p{margin:0;font-size:13.5px;line-height:1.45;color:var(--muted)}.icm-owner b{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6d5200;background:var(--amber);border-radius:999px;padding:3px 9px}
+.icm-status.ok{color:#174b2c}.icm-status.err{color:#8f1d12}
 @media(max-width:420px){.icm-copy-primary,.icm-webmail a{width:100%;justify-content:center}.icm-card{padding:17px}}
 
 </style>
 </head>
 <body>
 <nav class="nav"><div class="nav-inner"><a href="/" class="nav-logo"><img src="assets/yushan-logo.png" alt="Yushan Ventures"></a><button class="nav-burger" aria-label="Toggle menu" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button><div class="nav-links" id="navlinks"><a href="/">Home</a><a href="services.html">Services</a><a href="case-studies.html">Case Studies</a><a href="/#contact" class="nav-cta">Start a Conversation</a></div></div></nav>
-<header class="ic-hero"><div class="wrap icv-hero-grid"><div><div class="ic-kicker">Yushan Ventures · Business Development & Research Intern</div><h1>Can you tell a strong claim from a weak one?</h1><p><strong>Relay Mesa is fictional.</strong> Do not look it up or contact any company. Use one public document from a real supplier as a comparison example, not as evidence about Relay Mesa.</p><div class="ic-pills"><span class="ic-pill">10–15 minutes</span><span class="ic-pill">English</span><span class="ic-pill">130 words max</span><span class="ic-pill">Search and AI allowed</span></div><nav class="icv-jump" aria-label="Challenge shortcuts"><a href="#challenge-case">Read the case</a><a href="#challenge-task">Go to the task</a><a href="#challenge-email-heading">Email your answer</a></nav></div><svg class="icv-hero-art" viewBox="0 0 460 375" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<header class="ic-hero"><div class="wrap icv-hero-grid"><div><div class="ic-kicker">Yushan Ventures · Business Development & Research Intern</div><h1>Can you tell a strong claim from a weak one?</h1><p><strong>Relay Mesa is fictional.</strong> Do not look it up or contact any company. Use one public document from a real supplier as a comparison example, not as evidence about Relay Mesa.</p><div class="ic-pills"><span class="ic-pill">10–15 minutes</span><span class="ic-pill">English</span><span class="ic-pill">130 words max</span><span class="ic-pill">Search and AI allowed</span></div><nav class="icv-jump" aria-label="Challenge shortcuts"><a href="#challenge-case">Read the case</a><a href="#challenge-task">Go to the task</a><a href="#challenge-email-heading">Submit your answer</a></nav></div><svg class="icv-hero-art" viewBox="0 0 460 375" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
 <defs><linearGradient id="icv-top" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#a9ec94"/><stop offset="1" stop-color="#4b9c6f"/></linearGradient><linearGradient id="icv-side" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#3a805d"/><stop offset="1" stop-color="#14432f"/></linearGradient><pattern id="icv-grid" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#a9ec94" opacity=".27"/></pattern></defs>
 <rect x="5" y="5" width="450" height="365" rx="30" fill="url(#icv-grid)"/>
 <g fill="none" stroke="#86cb91" opacity=".6" stroke-width="1.5"><path d="M386 37v45l-62 26M42 247h88l49 31h79l63-29h90M39 123h66l25 17m180 165 32 16h70"/><circle cx="386" cy="35" r="4"/><circle cx="38" cy="247" r="4"/><circle cx="35" cy="123" r="4"/><circle cx="416" cy="321" r="4"/></g>
@@ -91,28 +94,19 @@ body{background:var(--paper);color:var(--ink)}
 </div></section>
 <section class="section-green on-green" aria-labelledby="challenge-email-heading">
   <div class="wrap" style="max-width:860px">
-    <div class="section-head"><span class="eyebrow">Submit by email</span><h2 class="title" id="challenge-email-heading" tabindex="-1">Send your answer to Yushan</h2><p class="lede">Fill in your answers, then copy them into a new email. Review the message and press Send in your email service.</p></div>
+    <div class="section-head"><span class="eyebrow">Submit your answer</span><h2 class="title" id="challenge-email-heading" tabindex="-1">Send your answer to Yushan</h2><p class="lede">Fill in the five fields below.</p></div>
     <div class="ic-card icm-card">
-      <p class="icm-recipient">To: <strong>jobs@yushanventures.com</strong><br>Subject: <strong>Yushan Ventures Intern Challenge</strong></p>
-      <noscript><p>With JavaScript off, write an email to the address above using the subject shown. Include your name, primary source link, figure or table used, decision answer (130 words max), and a short search or AI note if applicable.</p></noscript>
+      <p class="icm-closed" id="icm-closed">Submissions are not open yet. This page does not send or store anything you type here.</p>
+      <noscript><p>Submissions are not open yet.</p></noscript>
       <fieldset id="challenge-email" class="icm-fields" autocomplete="off" hidden><legend class="icm-sr">Challenge answers</legend>
         <div class="ic-field"><label for="icm-name">Name</label><input id="icm-name" maxlength="120" autocomplete="off" required></div>
         <div class="ic-field"><label for="icm-source">Primary source link</label><input id="icm-source" type="url" inputmode="url" maxlength="500" autocomplete="off" required aria-describedby="icm-source-hint"><small id="icm-source-hint">The exact public HTTPS link to the supplier document.</small></div>
         <div class="ic-field"><label for="icm-figure">Figure or table used</label><input id="icm-figure" maxlength="200" autocomplete="off" placeholder="Page 7, Figure 4, efficiency vs load" required></div>
         <div class="ic-field"><label for="icm-answer">Decision answer</label><textarea id="icm-answer" maxlength="1800" autocomplete="off" required aria-describedby="icm-words"></textarea><div class="ic-word" id="icm-words">0 / 130 words</div></div>
         <div class="ic-field"><label for="icm-note">Search / AI note <span>(optional)</span></label><input id="icm-note" maxlength="240" autocomplete="off" aria-describedby="icm-note-hint"><small id="icm-note-hint">One short line on how you used search or AI, if at all.</small></div>
-        <button type="button" class="ic-submit icm-copy-primary" id="icm-copy">Copy answers</button>
+        <div class="icm-owner" id="icm-owner" hidden></div>
         <p class="icm-status" id="icm-status" role="status" aria-atomic="true"></p>
-        <div class="ic-field" id="icm-manual" hidden><label for="icm-manual-text">Answers to copy manually</label><textarea id="icm-manual-text" readonly spellcheck="false" aria-describedby="icm-manual-hint"></textarea><small id="icm-manual-hint">Select and copy these answers, then paste them into an email to the address above.</small></div>
       </fieldset>
-      <div class="icm-webmail" aria-labelledby="icm-web-heading">
-        <h3 id="icm-web-heading">Open your email in a browser</h3>
-        <p>Choose Gmail or Outlook, or open the email service you used to apply. Sign in if asked. If you see your inbox, choose Compose or New mail.</p>
-        <div class="icm-providers"><a class="icm-secondary" id="icm-gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;tf=cm" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Open Gmail <span class="icm-sr">in browser (new tab)</span></a><a class="icm-secondary" id="icm-outlook" href="https://outlook.live.com/mail/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Open Outlook <span class="icm-sr">in browser (new tab)</span></a></div>
-        <p>Set the To address and subject shown above, then paste your answers into the message. Send it from the email address you applied with, if you can.</p>
-      </div>
-      <details class="icm-app" id="icm-app" hidden><summary>Already have a default email app?</summary><p>You can try opening a prefilled draft in that app instead. If no draft opens, use the browser option above.</p><button type="button" class="icm-secondary" id="icm-draft">Try my email app</button><p class="icm-status" id="icm-app-status" role="status" aria-atomic="true"></p></details>
-      <p class="ic-privacy">This page doesn't send or store your answers. The browser links don't carry your answers. Yushan receives your answers and your sending email address only when you send the message.</p>
     </div>
   </div>
 </section>
@@ -122,16 +116,19 @@ body{background:var(--paper);color:var(--ink)}
 <script>
 (() => {
   'use strict';
-  const recipient = 'jobs@yushanventures.com';
-  const subject = 'Yushan Ventures Intern Challenge';
+  // Owner-only save: the Send control exists only after the owner signs in with Google and the
+  // owner-only Apps Script deployment answers. Visitors never load Google scripts or see Send.
+  const CLIENT_ID = '1020630942756-1kg2aug9gq1sp3vb8mmsrb28e1idd69m.apps.googleusercontent.com';
+  const DEPLOYMENT_ID = 'AKfycbx0Piyv5I9yEbwhnlOW56lfCZiYTOqtnoCClDEaWITfSfSzWePdqyeXN3WoVrvu_eXe';
+  const SCOPE = 'https://www.googleapis.com/auth/forms.currentonly';
+  const RUN_URL = 'https://script.googleapis.com/v1/scripts/' + DEPLOYMENT_ID + ':run';
+  const ownerMode = location.hash === '#owner-test';
   const get = id => document.getElementById('icm-' + id);
   const name = get('name'), source = get('source'), figure = get('figure'), answer = get('answer'), note = get('note');
-  const status = get('status'), appStatus = get('app-status'), manual = get('manual'), manualText = get('manual-text'), counter = get('words');
+  const status = get('status'), counter = get('words'), owner = get('owner');
   const inputs = [name, source, figure, answer, note];
   const words = value => (value.trim().match(/\S+/gu) || []).length;
-  const crlf = text => text.replace(/\r\n?|\n/g, '\r\n');
   const safeText = text => text.trim().replace(/[\uD800-\uDFFF]/gu, '\uFFFD');
-  const encode = value => encodeURIComponent(value).replace(/[!'()*]/g, x => '%' + x.charCodeAt(0).toString(16).toUpperCase());
   function update() {
     const count = words(answer.value);
     counter.textContent = count + ' / 130 words';
@@ -149,57 +146,147 @@ body{background:var(--paper);color:var(--ink)}
     } catch (_) { return problem(source, 'Enter a complete public link that starts with https://.'); }
     if (words(answer.value) > 130) return problem(answer, 'Keep your decision answer to 130 words or fewer.');
     for (const field of inputs) field.removeAttribute('aria-invalid');
-    return crlf('Name: '+safeText(name.value)+'\n\nPrimary source link: '+safeText(source.value)+'\n\nFigure or table used: '+safeText(figure.value)+'\n\nDecision answer:\n'+safeText(answer.value)+'\n\nSearch / AI note: '+(safeText(note.value)||'Not provided'));
+    return { name: safeText(name.value), source: safeText(source.value), figure: safeText(figure.value), answer: safeText(answer.value), note: safeText(note.value) };
   }
   function problem(field, message) {
     field.setAttribute('aria-invalid', 'true');
-    status.textContent = message;
+    say(message, 'err');
     field.focus();
     return null;
   }
-  function displayCopy(body, message) {
-    manualText.value = body;
-    manual.hidden = false;
+  function say(message, kind) {
     status.textContent = message;
-    manualText.focus();
-    manualText.select();
+    status.className = 'icm-status' + (kind ? ' ' + kind : '');
   }
   for (const field of inputs) field.addEventListener('input', () => {
     field.removeAttribute('aria-invalid');
-    status.textContent = '';
-    appStatus.textContent = '';
-    manual.hidden = true;
-    manualText.value = '';
+    say('');
     update();
   });
-  get('draft').addEventListener('click', () => {
-    const body = validate();
-    if (!body) { appStatus.textContent = 'Check the answer fields above before opening a draft.'; return; }
-    const href = 'mailto:'+recipient+'?subject='+encode(subject)+'&body='+encode(body);
-    // Keep prefilled drafts small enough for restrictive mail apps; never truncate an answer.
-    if (href.length > 1900) {
-      appStatus.textContent = 'This answer is too long for the email-app link. Use the copied text and open your email in the browser.';
-      return displayCopy(body, 'Copy the full answer below and paste it into a new email. Nothing was sent.');
-    }
-    appStatus.textContent = 'If no draft appears, use Copy answers and open your email in the browser. Nothing was sent by this page.';
-    const draft = document.createElement('a');
-    draft.href = href;
-    draft.hidden = true;
-    document.body.append(draft);
-    try { draft.click(); } finally { draft.remove(); }
-  });
-  get('copy').addEventListener('click', async () => {
-    const body = validate();
-    if (!body) return;
-    try {
-      await navigator.clipboard.writeText(body);
-      status.textContent = 'Answers copied. Paste them into a new email to '+recipient+'. Nothing was sent.';
-    } catch (_) {
-      displayCopy(body, 'Automatic copying is unavailable. Copy the answers below, then paste them into a new email. Nothing was sent.');
-    }
-  });
   document.getElementById('challenge-email').hidden = false;
-  get('app').hidden = false;
+  if (ownerMode) startOwnerTest();
+
+  function startOwnerTest() {
+    owner.innerHTML = '<b>Owner test</b><p>Saves to Yushan’s private Google Form. Only the Form owner’s Google account can save.</p><button type="button" class="icm-secondary" id="icm-signin" disabled>Sign in with Google</button>';
+    owner.hidden = false;
+    const signin = get('signin');
+    let token = '', expires = 0, client = null, send = null, busy = false;
+    const gis = document.createElement('script');
+    gis.src = 'https://accounts.google.com/gsi/client';
+    gis.async = true;
+    gis.onload = () => {
+      client = google.accounts.oauth2.initTokenClient({
+        client_id: CLIENT_ID, scope: SCOPE, hd: 'yushanventures.com',
+        callback: granted, error_callback: () => say('Google sign-in was closed. Nothing was sent.', 'err')
+      });
+      signin.disabled = false;
+    };
+    gis.onerror = () => say('Google sign-in could not load. Nothing was sent.', 'err');
+    document.head.append(gis);
+    signin.addEventListener('click', () => client && client.requestAccessToken({ prompt: token ? '' : 'select_account' }));
+
+    async function granted(reply) {
+      if (reply.error || !google.accounts.oauth2.hasGrantedAllScopes(reply, SCOPE)) return say('Google did not grant access. Nothing was sent.', 'err');
+      token = reply.access_token;
+      expires = Date.now() + (Number(reply.expires_in) - 120) * 1000;
+      say('Checking access to the Form…');
+      try {
+        const check = await run('ownerCheck', null, 30000);
+        if (!check || check.ok !== true) throw Error('check');
+      } catch (_) {
+        token = '';
+        return say('This Google account cannot save to the Form. Nothing was sent.', 'err');
+      }
+      if (!send) {
+        send = document.createElement('button');
+        send.type = 'button';
+        send.className = 'ic-submit icm-copy-primary';
+        send.textContent = 'Send';
+        send.addEventListener('click', save);
+        owner.append(send);
+      }
+      signin.hidden = true;
+      say('Signed in. Send saves to the private Form.', 'ok');
+    }
+
+    async function save() {
+      if (busy) return;
+      const fields = validate();
+      if (!fields) return;
+      if (!token || Date.now() > expires) {
+        signin.hidden = false;
+        return say('Your Google sign-in expired. Sign in again, then press Send. Nothing was sent.', 'err');
+      }
+      busy = true;
+      send.disabled = true;
+      let requestId = '';
+      try {
+        requestId = await requestIdFor(fields);
+      } catch (_) {
+        busy = false;
+        send.disabled = false;
+        return say('This browser cannot create a receipt. Nothing was sent.', 'err');
+      }
+      say('Saving… Wait for Google to confirm.');
+      try {
+        const result = await run('saveChallenge', Object.assign({ requestId }, fields), 60000);
+        if (!result || !result.responseId || result.requestId !== requestId) throw Object.assign(Error('no receipt'), { unsure: true });
+        say(result.status === 'saved'
+          ? 'Saved. Google confirmed the response (receipt ' + requestId + ').'
+          : 'Already saved. Google returned the existing response for receipt ' + requestId + '; no new response was added.', 'ok');
+      } catch (error) {
+        if (error.rejected) say('Not saved: ' + error.rejected, 'err');
+        else say('Save not confirmed. Check the Form’s Responses for receipt ' + requestId + ' before trying again. Sending the same answers again reuses this receipt.', 'err');
+      } finally {
+        busy = false;
+        send.disabled = false;
+      }
+    }
+
+    async function run(fn, input, timeout) {
+      const abort = new AbortController();
+      const timer = setTimeout(() => abort.abort(), timeout);
+      let reply;
+      try {
+        reply = await fetch(RUN_URL, {
+          method: 'POST', cache: 'no-store', signal: abort.signal,
+          headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ function: fn, parameters: input ? [input] : [], devMode: false })
+        });
+      } catch (_) {
+        throw Object.assign(Error('network'), { unsure: true });
+      } finally {
+        clearTimeout(timer);
+      }
+      const data = await reply.json().catch(() => null);
+      // Google refused the call before the script ran: nothing was written.
+      if (reply.status >= 400 && reply.status < 500) throw Object.assign(Error('http'), { rejected: 'Google refused the request (' + reply.status + ').' });
+      if (!reply.ok || !data) throw Object.assign(Error('http'), { unsure: true });
+      if (data.error) {
+        const detail = (data.error.details && data.error.details[0] && data.error.details[0].errorMessage) || '';
+        // These script errors are raised before the Form is touched.
+        const before = /\b(INVALID|BUSY|WRONG_FORM|NOT_CONFIGURED):\s*(.*)$/.exec(detail);
+        throw Object.assign(Error('script'), before ? { rejected: before[2] || before[1] } : { unsure: true });
+      }
+      return data.response && data.response.result;
+    }
+
+    // The same answers keep the same receipt, so a repeated Send cannot add a second response.
+    async function requestIdFor(fields) {
+      const bytes = new TextEncoder().encode(JSON.stringify([fields.name, fields.source, fields.figure, fields.answer, fields.note]));
+      const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)), b => b.toString(16).padStart(2, '0')).join('');
+      const key = 'yv-intern-receipt:' + hash;
+      let id = '';
+      try { id = localStorage.getItem(key) || ''; } catch (_) {}
+      if (!/^[A-Za-z0-9_-]{16,64}$/.test(id)) {
+        id = requestIdFor.memory[key] || crypto.randomUUID();
+        try { localStorage.setItem(key, id); } catch (_) {}
+      }
+      requestIdFor.memory[key] = id;
+      return id;
+    }
+    requestIdFor.memory = {};
+  }
 })();
 </script>
 </body>

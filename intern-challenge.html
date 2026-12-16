@@ -52,11 +52,11 @@ body{background:var(--paper);color:var(--ink)}
 .icm-recipient{background:#edf4ee;border-radius:10px;padding:12px 15px;margin:0 0 20px;overflow-wrap:anywhere}
 .icm-fields{border:0;padding:0;margin:0;min-width:0;display:grid;gap:16px}.icm-fields[hidden],.icm-fields [hidden]{display:none!important}
 .icm-fields label span{font-weight:400}.icm-fields [aria-invalid="true"]{border:2px solid #9f3a25}.icm-fields :focus-visible{outline:3px solid #1f6f4a;outline-offset:3px}
-.icm-actions{display:flex;flex-wrap:wrap;gap:10px}.icm-secondary{color:#173e25;background:#edf4ee;border:1px solid #6c9476;border-radius:999px;min-height:52px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer}.icm-secondary:hover{background:#deecdf}
+.icm-copy-primary{justify-self:start}.icm-webmail,.icm-app{border-top:1px solid var(--line);padding-top:14px;margin-top:18px}.on-green .icm-card .icm-webmail h3{margin:0;font-size:19px;color:#10241a}.icm-webmail p,.icm-app p{margin:8px 0;line-height:1.45}.icm-providers{display:flex;flex-wrap:wrap;gap:8px}.on-green .icm-card .icm-webmail a.icm-secondary{display:inline-flex;align-items:center;text-decoration:none;box-sizing:border-box;color:#173e25}.icm-webmail a:focus-visible,.icm-app :focus-visible{outline:3px solid #1f6f4a;outline-offset:3px}.icm-app summary{min-height:44px;padding:10px 0;box-sizing:border-box;cursor:pointer;font-weight:700}.icm-app .icm-status:empty{display:none}.icm-secondary{color:#173e25;background:#edf4ee;border:1px solid #6c9476;border-radius:999px;min-height:52px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer}.icm-secondary:hover{background:#deecdf}
 .icm-status{line-height:1.45;font-weight:600;color:#173e25;margin:0}.icm-status:empty{display:none}
 .icm-card .ic-privacy{margin-bottom:0;margin-top:20px}
 .icm-sr{clip-path:inset(50%);position:absolute;width:1px;height:1px;white-space:nowrap;overflow:hidden}
-@media(max-width:420px){.icm-actions button{width:100%}.icm-card{padding:17px}}
+@media(max-width:420px){.icm-copy-primary,.icm-webmail a{width:100%;justify-content:center}.icm-card{padding:17px}}
 
 </style>
 </head>
@@ -91,7 +91,7 @@ body{background:var(--paper);color:var(--ink)}
 </div></section>
 <section class="section-green on-green" aria-labelledby="challenge-email-heading">
   <div class="wrap" style="max-width:860px">
-    <div class="section-head"><span class="eyebrow">Submit by email</span><h2 class="title" id="challenge-email-heading" tabindex="-1">Send your answer to Yushan</h2><p class="lede">Fill in your answers, open a draft in your email app, then review it and press Send there.</p></div>
+    <div class="section-head"><span class="eyebrow">Submit by email</span><h2 class="title" id="challenge-email-heading" tabindex="-1">Send your answer to Yushan</h2><p class="lede">Fill in your answers, then copy them into a new email. Review the message and press Send in your email service.</p></div>
     <div class="ic-card icm-card">
       <p class="icm-recipient">To: <strong>jobs@yushanventures.com</strong><br>Subject: <strong>Yushan Ventures Intern Challenge</strong></p>
       <noscript><p>With JavaScript off, write an email to the address above using the subject shown. Include your name, primary source link, figure or table used, decision answer (130 words max), and a short search or AI note if applicable.</p></noscript>
@@ -101,11 +101,18 @@ body{background:var(--paper);color:var(--ink)}
         <div class="ic-field"><label for="icm-figure">Figure or table used</label><input id="icm-figure" maxlength="200" autocomplete="off" placeholder="Page 7, Figure 4, efficiency vs load" required></div>
         <div class="ic-field"><label for="icm-answer">Decision answer</label><textarea id="icm-answer" maxlength="1800" autocomplete="off" required aria-describedby="icm-words"></textarea><div class="ic-word" id="icm-words">0 / 130 words</div></div>
         <div class="ic-field"><label for="icm-note">Search / AI note <span>(optional)</span></label><input id="icm-note" maxlength="240" autocomplete="off" aria-describedby="icm-note-hint"><small id="icm-note-hint">One short line on how you used search or AI, if at all.</small></div>
-        <div class="icm-actions"><button type="button" class="ic-submit" id="icm-draft">Open email draft</button><button type="button" class="icm-secondary" id="icm-copy">Copy answers</button></div>
+        <button type="button" class="ic-submit icm-copy-primary" id="icm-copy">Copy answers</button>
         <p class="icm-status" id="icm-status" role="status" aria-atomic="true"></p>
         <div class="ic-field" id="icm-manual" hidden><label for="icm-manual-text">Answers to copy manually</label><textarea id="icm-manual-text" readonly spellcheck="false" aria-describedby="icm-manual-hint"></textarea><small id="icm-manual-hint">Select and copy these answers, then paste them into an email to the address above.</small></div>
       </fieldset>
-      <p class="ic-privacy">This page does not send or store your answers. If an email app does not open, use Copy answers and paste them into a new email. Yushan receives your answers and your sending email address only when you send the message. Use the same email address you applied with if you can.</p>
+      <div class="icm-webmail" aria-labelledby="icm-web-heading">
+        <h3 id="icm-web-heading">Open your email in a browser</h3>
+        <p>Choose Gmail or Outlook, or open the email service you used to apply. Sign in if asked. If you see your inbox, choose Compose or New mail.</p>
+        <div class="icm-providers"><a class="icm-secondary" id="icm-gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;tf=cm" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Open Gmail <span class="icm-sr">in browser (new tab)</span></a><a class="icm-secondary" id="icm-outlook" href="https://outlook.live.com/mail/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Open Outlook <span class="icm-sr">in browser (new tab)</span></a></div>
+        <p>Set the To address and subject shown above, then paste your answers into the message. Send it from the email address you applied with, if you can.</p>
+      </div>
+      <details class="icm-app" id="icm-app" hidden><summary>Already have a default email app?</summary><p>You can try opening a prefilled draft in that app instead. If no draft opens, use the browser option above.</p><button type="button" class="icm-secondary" id="icm-draft">Try my email app</button><p class="icm-status" id="icm-app-status" role="status" aria-atomic="true"></p></details>
+      <p class="ic-privacy">This page doesn't send or store your answers. The browser links don't carry your answers. Yushan receives your answers and your sending email address only when you send the message.</p>
     </div>
   </div>
 </section>
@@ -119,7 +126,7 @@ body{background:var(--paper);color:var(--ink)}
   const subject = 'Yushan Ventures Intern Challenge';
   const get = id => document.getElementById('icm-' + id);
   const name = get('name'), source = get('source'), figure = get('figure'), answer = get('answer'), note = get('note');
-  const status = get('status'), manual = get('manual'), manualText = get('manual-text'), counter = get('words');
+  const status = get('status'), appStatus = get('app-status'), manual = get('manual'), manualText = get('manual-text'), counter = get('words');
   const inputs = [name, source, figure, answer, note];
   const words = value => (value.trim().match(/\S+/gu) || []).length;
   const crlf = text => text.replace(/\r\n?|\n/g, '\r\n');
@@ -160,17 +167,21 @@ body{background:var(--paper);color:var(--ink)}
   for (const field of inputs) field.addEventListener('input', () => {
     field.removeAttribute('aria-invalid');
     status.textContent = '';
+    appStatus.textContent = '';
     manual.hidden = true;
     manualText.value = '';
     update();
   });
   get('draft').addEventListener('click', () => {
     const body = validate();
-    if (!body) return;
+    if (!body) { appStatus.textContent = 'Check the answer fields above before opening a draft.'; return; }
     const href = 'mailto:'+recipient+'?subject='+encode(subject)+'&body='+encode(body);
     // Keep prefilled drafts small enough for restrictive mail apps; never truncate an answer.
-    if (href.length > 1900) return displayCopy(body, 'This answer is too long for a prefilled email link. Copy the full answer below and paste it into a new email. Nothing was sent.');
-    status.textContent = 'If a draft opens, review it and press Send in your email app. If it does not open, use Copy answers. Nothing was sent by this page.';
+    if (href.length > 1900) {
+      appStatus.textContent = 'This answer is too long for the email-app link. Use the copied text and open your email in the browser.';
+      return displayCopy(body, 'Copy the full answer below and paste it into a new email. Nothing was sent.');
+    }
+    appStatus.textContent = 'If no draft appears, use Copy answers and open your email in the browser. Nothing was sent by this page.';
     const draft = document.createElement('a');
     draft.href = href;
     draft.hidden = true;
@@ -188,6 +199,7 @@ body{background:var(--paper);color:var(--ink)}
     }
   });
   document.getElementById('challenge-email').hidden = false;
+  get('app').hidden = false;
 })();
 </script>
 </body>

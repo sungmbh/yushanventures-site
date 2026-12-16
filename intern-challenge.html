@@ -41,18 +41,28 @@ body{background:var(--paper);color:var(--ink)}
 .icv-jump{display:flex;flex-wrap:wrap;gap:9px;margin-top:17px}
 .icv-jump a{display:inline-flex;color:#fff;border:1px solid #b5d9ac;border-radius:8px;padding:8px 11px;min-height:44px;align-items:center;font-size:14px;font-weight:700;line-height:1.2;text-decoration:none}
 .icv-jump a:hover{background:#285639}.icv-jump a:focus-visible{outline:3px solid #f4cf83;outline-offset:3px}
-#challenge-case,#challenge-task{scroll-margin-top:100px}
-#challenge-case:focus-visible,#challenge-task:focus-visible{outline:3px solid #1a6740;outline-offset:5px;border-radius:2px}
+#challenge-case,#challenge-task,#challenge-email-heading{scroll-margin-top:100px}
+#challenge-case:focus-visible,#challenge-task:focus-visible,#challenge-email-heading:focus-visible{outline:3px solid #1a6740;outline-offset:5px;border-radius:2px}
 .ic-test-item .ic-num{color:#fff}
 .icv-locator{margin-top:13px;border-top:1px solid #c3d1c4}.icv-locator summary{cursor:pointer;min-height:44px;color:#173e25;font-weight:700;padding:10px 2px;box-sizing:border-box}.icv-locator summary:focus-visible{outline:3px solid #1a6740;outline-offset:2px}
 .icv-locator-layout{background:#e9f1e7;border-radius:8px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px;align-items:center;padding:8px;color:#214f33}
 .icv-locator-layout svg{display:block;width:100%;height:auto}.icv-locator-layout dl{margin:0;line-height:1.36}.icv-locator-layout dl div{display:grid;grid-template-columns:53px minmax(0,1fr);gap:6px;padding:2px 0}.icv-locator-layout dt{font-weight:700}.icv-locator-layout dd{margin:0;overflow-wrap:anywhere}
 @media(max-width:540px){.ic-hero{padding:31px 0 23px}.ic-hero h1{font-size:clamp(31px,8.6vw,43px);margin-bottom:11px}.ic-hero p{font-size:16px;line-height:1.45}.ic-pills{margin-top:17px;gap:6px}.ic-pill{padding:5px 8px;font-size:10px}.icv-hero-grid{gap:10px}.icv-hero-art{width:min(62%,226px);max-height:145px}.icv-jump{margin-top:14px}.icv-locator-layout{grid-template-columns:53px minmax(0,1fr);gap:4px}}
+.icm-card{max-width:720px;margin-inline:auto}
+.icm-recipient{background:#edf4ee;border-radius:10px;padding:12px 15px;margin:0 0 20px;overflow-wrap:anywhere}
+.icm-fields{border:0;padding:0;margin:0;min-width:0;display:grid;gap:16px}.icm-fields[hidden],.icm-fields [hidden]{display:none!important}
+.icm-fields label span{font-weight:400}.icm-fields [aria-invalid="true"]{border:2px solid #9f3a25}.icm-fields :focus-visible{outline:3px solid #1f6f4a;outline-offset:3px}
+.icm-actions{display:flex;flex-wrap:wrap;gap:10px}.icm-secondary{color:#173e25;background:#edf4ee;border:1px solid #6c9476;border-radius:999px;min-height:52px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer}.icm-secondary:hover{background:#deecdf}
+.icm-status{line-height:1.45;font-weight:600;color:#173e25;margin:0}.icm-status:empty{display:none}
+.icm-card .ic-privacy{margin-bottom:0;margin-top:20px}
+.icm-sr{clip-path:inset(50%);position:absolute;width:1px;height:1px;white-space:nowrap;overflow:hidden}
+@media(max-width:420px){.icm-actions button{width:100%}.icm-card{padding:17px}}
+
 </style>
 </head>
 <body>
 <nav class="nav"><div class="nav-inner"><a href="/" class="nav-logo"><img src="assets/yushan-logo.png" alt="Yushan Ventures"></a><button class="nav-burger" aria-label="Toggle menu" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button><div class="nav-links" id="navlinks"><a href="/">Home</a><a href="services.html">Services</a><a href="case-studies.html">Case Studies</a><a href="/#contact" class="nav-cta">Start a Conversation</a></div></div></nav>
-<header class="ic-hero"><div class="wrap icv-hero-grid"><div><div class="ic-kicker">Yushan Ventures · Business Development & Research Intern</div><h1>Can you tell a strong claim from a weak one?</h1><p><strong>Relay Mesa is fictional.</strong> Do not look it up or contact any company. Use one public document from a real supplier as a comparison example, not as evidence about Relay Mesa.</p><div class="ic-pills"><span class="ic-pill">10–15 minutes</span><span class="ic-pill">English</span><span class="ic-pill">130 words max</span><span class="ic-pill">Search and AI allowed</span></div><nav class="icv-jump" aria-label="Challenge shortcuts"><a href="#challenge-case">Read the case</a><a href="#challenge-task">Go to the task</a></nav></div><svg class="icv-hero-art" viewBox="0 0 460 375" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<header class="ic-hero"><div class="wrap icv-hero-grid"><div><div class="ic-kicker">Yushan Ventures · Business Development & Research Intern</div><h1>Can you tell a strong claim from a weak one?</h1><p><strong>Relay Mesa is fictional.</strong> Do not look it up or contact any company. Use one public document from a real supplier as a comparison example, not as evidence about Relay Mesa.</p><div class="ic-pills"><span class="ic-pill">10–15 minutes</span><span class="ic-pill">English</span><span class="ic-pill">130 words max</span><span class="ic-pill">Search and AI allowed</span></div><nav class="icv-jump" aria-label="Challenge shortcuts"><a href="#challenge-case">Read the case</a><a href="#challenge-task">Go to the task</a><a href="#challenge-email-heading">Email your answer</a></nav></div><svg class="icv-hero-art" viewBox="0 0 460 375" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
 <defs><linearGradient id="icv-top" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#a9ec94"/><stop offset="1" stop-color="#4b9c6f"/></linearGradient><linearGradient id="icv-side" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#3a805d"/><stop offset="1" stop-color="#14432f"/></linearGradient><pattern id="icv-grid" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#a9ec94" opacity=".27"/></pattern></defs>
 <rect x="5" y="5" width="450" height="365" rx="30" fill="url(#icv-grid)"/>
 <g fill="none" stroke="#86cb91" opacity=".6" stroke-width="1.5"><path d="M386 37v45l-62 26M42 247h88l49 31h79l63-29h90M39 123h66l25 17m180 165 32 16h70"/><circle cx="386" cy="35" r="4"/><circle cx="38" cy="247" r="4"/><circle cx="35" cy="123" r="4"/><circle cx="416" cy="321" r="4"/></g>
@@ -79,9 +89,106 @@ body{background:var(--paper);color:var(--ink)}
       <dl><div><dt>Page</dt><dd>7</dd></div><div><dt>Figure</dt><dd>4</dd></div><div><dt>Topic</dt><dd>Efficiency vs load</dd></div></dl>
     </div></details></div><p class="ic-footnote">We intentionally do not provide the source. Finding a useful primary document is part of the exercise.</p></div>
 </div></section>
-<section class="section-green on-green"><div class="wrap" style="max-width:860px"><div class="section-head"><span class="eyebrow">Submission status</span><h2 class="title">Submitting your answer</h2></div><div class="ic-card"><p><strong>Submissions are paused.</strong> You can read the exercise, but this page cannot accept an answer right now.</p></div></div></section>
+<section class="section-green on-green" aria-labelledby="challenge-email-heading">
+  <div class="wrap" style="max-width:860px">
+    <div class="section-head"><span class="eyebrow">Submit by email</span><h2 class="title" id="challenge-email-heading" tabindex="-1">Send your answer to Yushan</h2><p class="lede">Fill in your answers, open a draft in your email app, then review it and press Send there.</p></div>
+    <div class="ic-card icm-card">
+      <p class="icm-recipient">To: <strong>jobs@yushanventures.com</strong><br>Subject: <strong>Yushan Ventures Intern Challenge</strong></p>
+      <noscript><p>With JavaScript off, write an email to the address above using the subject shown. Include your name, primary source link, figure or table used, decision answer (130 words max), and a short search or AI note if applicable.</p></noscript>
+      <fieldset id="challenge-email" class="icm-fields" autocomplete="off" hidden><legend class="icm-sr">Challenge answers</legend>
+        <div class="ic-field"><label for="icm-name">Name</label><input id="icm-name" maxlength="120" autocomplete="off" required></div>
+        <div class="ic-field"><label for="icm-source">Primary source link</label><input id="icm-source" type="url" inputmode="url" maxlength="500" autocomplete="off" required aria-describedby="icm-source-hint"><small id="icm-source-hint">The exact public HTTPS link to the supplier document.</small></div>
+        <div class="ic-field"><label for="icm-figure">Figure or table used</label><input id="icm-figure" maxlength="200" autocomplete="off" placeholder="Page 7, Figure 4, efficiency vs load" required></div>
+        <div class="ic-field"><label for="icm-answer">Decision answer</label><textarea id="icm-answer" maxlength="1800" autocomplete="off" required aria-describedby="icm-words"></textarea><div class="ic-word" id="icm-words">0 / 130 words</div></div>
+        <div class="ic-field"><label for="icm-note">Search / AI note <span>(optional)</span></label><input id="icm-note" maxlength="240" autocomplete="off" aria-describedby="icm-note-hint"><small id="icm-note-hint">One short line on how you used search or AI, if at all.</small></div>
+        <div class="icm-actions"><button type="button" class="ic-submit" id="icm-draft">Open email draft</button><button type="button" class="icm-secondary" id="icm-copy">Copy answers</button></div>
+        <p class="icm-status" id="icm-status" role="status" aria-atomic="true"></p>
+        <div class="ic-field" id="icm-manual" hidden><label for="icm-manual-text">Answers to copy manually</label><textarea id="icm-manual-text" readonly spellcheck="false" aria-describedby="icm-manual-hint"></textarea><small id="icm-manual-hint">Select and copy these answers, then paste them into an email to the address above.</small></div>
+      </fieldset>
+      <p class="ic-privacy">This page does not send or store your answers. If an email app does not open, use Copy answers and paste them into a new email. Yushan receives your answers and your sending email address only when you send the message. Use the same email address you applied with if you can.</p>
+    </div>
+  </div>
+</section>
 </main>
 <footer class="footer"><div class="wrap footer-inner"><div>© Yushan Ventures</div><a href="/">Back to yushanventures.com</a></div></footer>
 
+<script>
+(() => {
+  'use strict';
+  const recipient = 'jobs@yushanventures.com';
+  const subject = 'Yushan Ventures Intern Challenge';
+  const get = id => document.getElementById('icm-' + id);
+  const name = get('name'), source = get('source'), figure = get('figure'), answer = get('answer'), note = get('note');
+  const status = get('status'), manual = get('manual'), manualText = get('manual-text'), counter = get('words');
+  const inputs = [name, source, figure, answer, note];
+  const words = value => (value.trim().match(/\S+/gu) || []).length;
+  const crlf = text => text.replace(/\r\n?|\n/g, '\r\n');
+  const safeText = text => text.trim().replace(/[\uD800-\uDFFF]/gu, '\uFFFD');
+  const encode = value => encodeURIComponent(value).replace(/[!'()*]/g, x => '%' + x.charCodeAt(0).toString(16).toUpperCase());
+  function update() {
+    const count = words(answer.value);
+    counter.textContent = count + ' / 130 words';
+    counter.classList.toggle('over', count > 130);
+  }
+  function validate() {
+    const required = [[name, 'Enter your name.'], [source, 'Enter the exact public HTTPS link.'], [figure, 'Enter the figure or table you used.'], [answer, 'Enter your decision answer.']];
+    for (const [field, message] of required) {
+      if (!safeText(field.value)) return problem(field, message);
+    }
+    try {
+      const value = safeText(source.value);
+      const url = new URL(value);
+      if (url.protocol !== 'https:' || !value.toLowerCase().startsWith('https://') || !url.hostname.includes('.') || url.username || url.password || /\s/u.test(value)) throw Error('source');
+    } catch (_) { return problem(source, 'Enter a complete public link that starts with https://.'); }
+    if (words(answer.value) > 130) return problem(answer, 'Keep your decision answer to 130 words or fewer.');
+    for (const field of inputs) field.removeAttribute('aria-invalid');
+    return crlf('Name: '+safeText(name.value)+'\n\nPrimary source link: '+safeText(source.value)+'\n\nFigure or table used: '+safeText(figure.value)+'\n\nDecision answer:\n'+safeText(answer.value)+'\n\nSearch / AI note: '+(safeText(note.value)||'Not provided'));
+  }
+  function problem(field, message) {
+    field.setAttribute('aria-invalid', 'true');
+    status.textContent = message;
+    field.focus();
+    return null;
+  }
+  function displayCopy(body, message) {
+    manualText.value = body;
+    manual.hidden = false;
+    status.textContent = message;
+    manualText.focus();
+    manualText.select();
+  }
+  for (const field of inputs) field.addEventListener('input', () => {
+    field.removeAttribute('aria-invalid');
+    status.textContent = '';
+    manual.hidden = true;
+    manualText.value = '';
+    update();
+  });
+  get('draft').addEventListener('click', () => {
+    const body = validate();
+    if (!body) return;
+    const href = 'mailto:'+recipient+'?subject='+encode(subject)+'&body='+encode(body);
+    // Keep prefilled drafts small enough for restrictive mail apps; never truncate an answer.
+    if (href.length > 1900) return displayCopy(body, 'This answer is too long for a prefilled email link. Copy the full answer below and paste it into a new email. Nothing was sent.');
+    status.textContent = 'If a draft opens, review it and press Send in your email app. If it does not open, use Copy answers. Nothing was sent by this page.';
+    const draft = document.createElement('a');
+    draft.href = href;
+    draft.hidden = true;
+    document.body.append(draft);
+    try { draft.click(); } finally { draft.remove(); }
+  });
+  get('copy').addEventListener('click', async () => {
+    const body = validate();
+    if (!body) return;
+    try {
+      await navigator.clipboard.writeText(body);
+      status.textContent = 'Answers copied. Paste them into a new email to '+recipient+'. Nothing was sent.';
+    } catch (_) {
+      displayCopy(body, 'Automatic copying is unavailable. Copy the answers below, then paste them into a new email. Nothing was sent.');
+    }
+  });
+  document.getElementById('challenge-email').hidden = false;
+})();
+</script>
 </body>
 </html>

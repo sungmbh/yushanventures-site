@@ -57,6 +57,16 @@ body{background:var(--paper);color:var(--ink)}
 .icm-card .ic-privacy{margin-bottom:0;margin-top:20px}
 .icm-sr{clip-path:inset(50%);position:absolute;width:1px;height:1px;white-space:nowrap;overflow:hidden}
 .icm-status.ok{color:#174b2c}.icm-status.err{color:#8f1d12}
+.ic-claim{position:relative}.ic-claim:after{content:'Claim under review';position:absolute;right:14px;top:-13px;transform:rotate(3deg);font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#8a5a00;background:var(--amber);border:1.5px solid #d9a93a;border-radius:6px;padding:3px 8px}
+.icm-progress{display:grid;gap:8px;margin:0 0 22px}.icm-progress[hidden]{display:none}.icm-progress-top{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.icm-progress-top b{color:var(--green2)}
+.icm-progress-bar{height:8px;border-radius:999px;background:#e4ece5;overflow:hidden}.icm-progress-bar span{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#1f6f4a,#7cc58a);transition:width .35s ease}
+.icm-fields .ic-field>label{display:flex;align-items:center;gap:10px}.icm-step{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid #b9c9bc;color:#56695d;font-family:var(--mono);font-size:11px;display:inline-flex;align-items:center;justify-content:center;transition:background .2s,border-color .2s,transform .2s}
+.ic-field.done .icm-step{background:var(--green2);border-color:var(--green2);color:transparent;position:relative;transform:scale(1.06)}.ic-field.done .icm-step:after{content:'\2713';position:absolute;color:#fff;font-size:13px;font-family:system-ui,sans-serif}
+.icm-meter{height:5px;border-radius:999px;background:#e4ece5;overflow:hidden;margin-top:8px}.icm-meter span{display:block;height:100%;width:0;background:#1f6f4a;transition:width .2s,background .2s}.icm-meter span.over{background:#b3261e}
+.icm-done{display:flex;gap:18px;align-items:center;background:linear-gradient(135deg,#edf6ec,#f8fbf4);border:1px solid #b5d9ac;border-radius:14px;padding:20px 22px;margin-top:6px;animation:icm-pop .45s cubic-bezier(.2,1.4,.4,1)}.icm-done[hidden]{display:none}.icm-done svg{flex:none;width:58px;height:58px;color:#1f6f4a}.icm-done b{font-family:var(--serif);font-size:24px;display:block;color:#10241a}.icm-done p{margin:4px 0 0;color:#364b40}.icm-ticket code{font-family:var(--mono);font-size:12px;background:#fff;border:1px dashed #9fbfa5;border-radius:6px;padding:2px 7px;overflow-wrap:anywhere}
+.icm-confetti{position:fixed;top:-12px;width:9px;height:14px;border-radius:2px;pointer-events:none;z-index:50;animation:icm-fall 1.6s ease-in forwards}
+@keyframes icm-pop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}@keyframes icm-fall{to{transform:translateY(105vh) rotate(540deg);opacity:.2}}
+@media(prefers-reduced-motion:reduce){.icm-done{animation:none}.icm-progress-bar span,.icm-meter span,.icm-step{transition:none}}
 @media(max-width:420px){.icm-copy-primary,.icm-webmail a{width:100%;justify-content:center}.icm-card{padding:17px}}
 
 </style>
@@ -83,8 +93,8 @@ body{background:var(--paper);color:var(--ink)}
       <div class="ic-flow" aria-label="Chip to server decision"><details class="ic-node icv-node" open><summary><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><rect x="12" y="12" width="32" height="32" rx="6"/><rect x="20" y="20" width="16" height="16" rx="3"/><path d="M20 6v6m8-6v6m8-6v6M20 44v6m8-6v6m8-6v6M6 20h6m-6 8h6m-6 8h6m32-16h6m-6 8h6m-6 8h6"/></svg><b>Chip</b><span class="icv-toggle" aria-hidden="true"></span></summary><small>One component claim.</small></details><div class="ic-arrow" aria-hidden="true">→</div><details class="ic-node icv-node"><summary><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><rect x="6" y="11" width="44" height="34" rx="6"/><circle cx="25" cy="27" r="7"/><path d="M12 28h6m14-7h9v-5m-9 19h9m-25 5h7m-2-13h8"/></svg><b>Power converter</b><span class="icv-toggle" aria-hidden="true"></span></summary><small>Needs the full design around the chip.</small></details><div class="ic-arrow" aria-hidden="true">→</div><details class="ic-node icv-node"><summary><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><rect x="10" y="7" width="36" height="42" rx="6"/><path d="M16 17h24m-24 11h24M16 39h24m-22-22h1m-1 11h1m-1 11h1"/></svg><b>Server decision</b><span class="icv-toggle" aria-hidden="true"></span></summary><small>Needs evidence that works in production.</small></details></div>
     </div>
   </div>
-  <div class="ic-card"><h2 id="challenge-task" tabindex="-1">How it works</h2><p>We score your reasoning, not which decision you choose. No engineering background required.</p><div class="ic-test"><div class="ic-test-item"><span class="ic-num">1</span><div><b>Audit the technical claim.</b><span>Check whether the numbers and engineering assumptions support the conclusion.</span></div></div><div class="ic-test-item"><span class="ic-num">2</span><div><b>Find a real source.</b><span>Use one public supplier document to show how efficiency changes with load.</span></div></div><div class="ic-test-item"><span class="ic-num">3</span><div><b>Make a business call.</b><span>Explain what the evidence proves, what it does not, and what you would do next.</span></div></div></div>
-    <p>Find one public technical document for a real 48 V-to-12 V server power converter or power stage. Give the exact link and the figure or table you used. Then recommend <b>move forward, wait, or pass</b> on Relay Mesa.</p><p>In your 130-word answer, briefly state which partner in Taiwan's server supply chain actually builds and qualifies the 48 V-to-12 V converter stage before it reaches the server rack.</p><p>You do not need to identify the incumbent or find its test results.</p><div class="ic-rules"><div class="ic-rule"><b>130 words</b><span>For your decision answer.</span></div><div class="ic-rule"><b>One source</b><span>Exact public supplier link.</span></div><div class="ic-rule"><b>One line</b><span>How you used search or AI, if at all.</span></div></div><div class="ic-example"><b>How to submit it</b>Paste text only; there is no file upload. For “figure or table,” write where the reviewer should look. A figure is a chart or image; a table is row-and-column data. Example format: <code>Page 7, Figure 4, efficiency vs load</code>.
+  <div class="ic-card"><h2 id="challenge-task" tabindex="-1">How it works</h2><p>We score your reasoning, not which decision you choose. No engineering background required.</p><div class="ic-test"><div class="ic-test-item"><span class="ic-num">1</span><div><b>Audit the technical claim.</b><span>Check whether the numbers and engineering assumptions support the conclusion.</span></div></div><div class="ic-test-item"><span class="ic-num">2</span><div><b>Find a real source.</b><span>Read two numbers off one public supplier document to show how efficiency changes with load.</span></div></div><div class="ic-test-item"><span class="ic-num">3</span><div><b>Make a business call.</b><span>Explain what the evidence proves, what it does not, and what you would do next.</span></div></div></div>
+    <p>Find one public technical document for a real 48 V-to-12 V server power converter or power stage. Give the exact link, the figure or table you used, and two efficiency numbers you read from it: one at a light load and one at full load. Then recommend <b>move forward, wait, or pass</b> on Relay Mesa.</p><p>In your 130-word answer, say whether your two numbers support or undercut the 1.9-point claim, and briefly state which partner in Taiwan's server supply chain actually builds and qualifies the 48 V-to-12 V converter stage before it reaches the server rack.</p><p>You do not need to identify the incumbent or find its test results.</p><div class="ic-rules"><div class="ic-rule"><b>130 words</b><span>For your decision answer.</span></div><div class="ic-rule"><b>One source, two numbers</b><span>Exact public supplier link, read yourself.</span></div><div class="ic-rule"><b>AI check</b><span>What AI got wrong or didn't know, and how you checked.</span></div></div><div class="ic-example"><b>How to submit it</b>Paste text only; there is no file upload. For “figure or table,” write where the reviewer should look. A figure is a chart or image; a table is row-and-column data. Example format: <code>Page 7, Figure 4, efficiency vs load</code>. For the two numbers: <code>__% at __ A · __% at __ A</code>.
     <details class="icv-locator"><summary>Explore the citation example</summary><div class="icv-locator-layout">
       <svg viewBox="0 0 104 90" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="22" y="8" width="60" height="74" rx="6" fill="#fff"/><path d="M32 21h22m-22 8h37m-37 38h37m-37 6h25"/><rect x="32" y="37" width="39" height="21" rx="2" fill="#dbe9d9"/><path d="M56 55l-9-10-10 10M60 50l-5 5"/><circle cx="61" cy="43" r="2"/></svg>
       <dl><div><dt>Page</dt><dd>7</dd></div><div><dt>Figure</dt><dd>4</dd></div><div><dt>Topic</dt><dd>Efficiency vs load</dd></div></dl>
@@ -92,19 +102,22 @@ body{background:var(--paper);color:var(--ink)}
 </div></section>
 <section class="section-green on-green" aria-labelledby="challenge-email-heading">
   <div class="wrap" style="max-width:860px">
-    <div class="section-head"><span class="eyebrow">Submit your answer</span><h2 class="title" id="challenge-email-heading" tabindex="-1">Send your answer to Yushan</h2><p class="lede">Fill in the five fields, then press Send. Your answers go straight to Yushan.</p></div>
+    <div class="section-head"><span class="eyebrow">Submit your answer</span><h2 class="title" id="challenge-email-heading" tabindex="-1">Send your answer to Yushan</h2><p class="lede">Fill in the six fields, then press Send. Your answers go straight to Yushan.</p></div>
     <div class="ic-card icm-card">
-      <noscript><p>This form needs JavaScript. If you can't turn it on, email your name, source link, figure or table, decision answer (130 words max) and optional search or AI note to jobs@yushanventures.com.</p></noscript>
+      <noscript><p>This form needs JavaScript. If you can't turn it on, email your name, source link, figure or table, two numbers from it, decision answer (130 words max) and AI check to jobs@yushanventures.com.</p></noscript>
+      <div class="icm-progress" id="icm-progress" hidden><div class="icm-progress-top"><span>Your answer</span><b id="icm-progress-text">0 of 6 ready</b></div><div class="icm-progress-bar" aria-hidden="true"><span id="icm-progress-fill"></span></div></div>
       <fieldset id="challenge-email" class="icm-fields" autocomplete="off" hidden><legend class="icm-sr">Challenge answers</legend>
-        <div class="ic-field"><label for="icm-name">Name</label><input id="icm-name" maxlength="120" autocomplete="off" required></div>
-        <div class="ic-field"><label for="icm-source">Primary source link</label><input id="icm-source" type="url" inputmode="url" maxlength="500" autocomplete="off" required aria-describedby="icm-source-hint"><small id="icm-source-hint">The exact public HTTPS link to the supplier document.</small></div>
-        <div class="ic-field"><label for="icm-figure">Figure or table used</label><input id="icm-figure" maxlength="200" autocomplete="off" placeholder="Page 7, Figure 4, efficiency vs load" required></div>
-        <div class="ic-field"><label for="icm-answer">Decision answer</label><textarea id="icm-answer" maxlength="1800" autocomplete="off" required aria-describedby="icm-words"></textarea><div class="ic-word" id="icm-words">0 / 130 words</div></div>
-        <div class="ic-field"><label for="icm-note">Search / AI note <span>(optional)</span></label><input id="icm-note" maxlength="240" autocomplete="off" aria-describedby="icm-note-hint"><small id="icm-note-hint">One short line on how you used search or AI, if at all.</small></div>
+        <div class="ic-field"><label for="icm-name"><span class="icm-step" aria-hidden="true">1</span>Name</label><input id="icm-name" maxlength="120" autocomplete="off" required></div>
+        <div class="ic-field"><label for="icm-source"><span class="icm-step" aria-hidden="true">2</span>Primary source link</label><input id="icm-source" type="url" inputmode="url" maxlength="500" autocomplete="off" required aria-describedby="icm-source-hint"><small id="icm-source-hint">The exact public HTTPS link to the supplier document.</small></div>
+        <div class="ic-field"><label for="icm-figure"><span class="icm-step" aria-hidden="true">3</span>Figure or table used</label><input id="icm-figure" maxlength="200" autocomplete="off" placeholder="Page 7, Figure 4, efficiency vs load" required></div>
+        <div class="ic-field"><label for="icm-numbers"><span class="icm-step" aria-hidden="true">4</span>Two numbers from your figure</label><input id="icm-numbers" maxlength="200" autocomplete="off" placeholder="__% at __ A (light load) · __% at __ A (full load)" required aria-describedby="icm-numbers-hint"><small id="icm-numbers-hint">Read them off your figure: the efficiency at a light load and at full load, with the load for each.</small></div>
+        <div class="ic-field"><label for="icm-answer"><span class="icm-step" aria-hidden="true">5</span>Decision answer</label><textarea id="icm-answer" maxlength="1800" autocomplete="off" required aria-describedby="icm-words"></textarea><div class="icm-meter" aria-hidden="true"><span id="icm-meter"></span></div><div class="ic-word" id="icm-words">0 / 130 words</div></div>
+        <div class="ic-field"><label for="icm-note"><span class="icm-step" aria-hidden="true">6</span>AI check</label><input id="icm-note" maxlength="240" autocomplete="off" required aria-describedby="icm-note-hint"><small id="icm-note-hint">What did AI get wrong or not know, and how did you check it? If you didn't use AI, say how you checked your source.</small></div>
         <div class="ic-hp" aria-hidden="true"><label for="icm-website">Leave this empty</label><input id="icm-website" tabindex="-1" autocomplete="off"></div>
         <button type="button" class="ic-submit icm-copy-primary" id="icm-send">Send</button>
         <p class="icm-status" id="icm-status" role="status" aria-atomic="true"></p>
       </fieldset>
+      <div class="icm-done" id="icm-done" hidden><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="3"/><path d="M19 33l9 9 17-19" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Sent to Yushan</b><p>Thank you. Your answers arrived safely.</p><p class="icm-ticket">Receipt <code id="icm-ticket"></code></p></div></div>
       <p class="ic-privacy">When you press Send, your answers go to Yushan Ventures' private Google Form. Only the Yushan team can see them. This page doesn't keep a copy of your answers.</p>
     </div>
   </div>
@@ -121,29 +134,64 @@ body{background:var(--paper);color:var(--ink)}
   const SAVE_URL = 'https://script.google.com/macros/s/AKfycbwAYWFsbuSZhnwgIVaNP74Bvs4y8PG_YvINn1XopAIM1Byki-LH3cwpEUddNovXOjdz/exec';
   const FALLBACK = 'jobs@yushanventures.com';
   const get = id => document.getElementById('icm-' + id);
-  const name = get('name'), source = get('source'), figure = get('figure'), answer = get('answer'), note = get('note');
+  const name = get('name'), source = get('source'), figure = get('figure'), numbers = get('numbers'), answer = get('answer'), note = get('note');
   const status = get('status'), counter = get('words'), send = get('send'), trap = get('website');
-  const inputs = [name, source, figure, answer, note];
+  const meter = get('meter'), progress = get('progress'), progressText = get('progress-text'), progressFill = get('progress-fill'), sent = get('done'), ticket = get('ticket');
+  const inputs = [name, source, figure, numbers, answer, note];
   const words = value => (value.trim().match(/\S+/gu) || []).length;
   const safeText = text => text.trim().replace(/[\uD800-\uDFFF]/gu, '\uFFFD');
+  function goodSource(raw) {
+    try {
+      const value = safeText(raw);
+      const url = new URL(value);
+      return url.protocol === 'https:' && value.toLowerCase().startsWith('https://') && url.hostname.includes('.') && !url.username && !url.password && !/\s/u.test(value);
+    } catch (_) { return false; }
+  }
+  function ready(field) {
+    if (field === source) return goodSource(source.value);
+    if (field === answer) return !!safeText(answer.value) && words(answer.value) <= 130;
+    return !!safeText(field.value);
+  }
   function update() {
     const count = words(answer.value);
     counter.textContent = count + ' / 130 words';
     counter.classList.toggle('over', count > 130);
+    meter.style.width = Math.min(count / 130, 1) * 100 + '%';
+    meter.classList.toggle('over', count > 130);
+    let done = 0;
+    for (const field of inputs) {
+      const ok = ready(field);
+      field.closest('.ic-field').classList.toggle('done', ok);
+      if (ok) done++;
+    }
+    progressText.textContent = done === inputs.length ? 'All 6 ready, press Send' : done + ' of 6 ready';
+    progressFill.style.width = done / inputs.length * 100 + '%';
   }
   function validate() {
-    const required = [[name, 'Enter your name.'], [source, 'Enter the exact public HTTPS link.'], [figure, 'Enter the figure or table you used.'], [answer, 'Enter your decision answer.']];
+    const required = [[name, 'Enter your name.'], [source, 'Enter the exact public HTTPS link.'], [figure, 'Enter the figure or table you used.'], [numbers, 'Enter the two numbers you read from your figure.'], [answer, 'Enter your decision answer.'], [note, 'Enter your AI check, or say how you checked your source without AI.']];
     for (const [field, message] of required) {
       if (!safeText(field.value)) return problem(field, message);
     }
-    try {
-      const value = safeText(source.value);
-      const url = new URL(value);
-      if (url.protocol !== 'https:' || !value.toLowerCase().startsWith('https://') || !url.hostname.includes('.') || url.username || url.password || /\s/u.test(value)) throw Error('source');
-    } catch (_) { return problem(source, 'Enter a complete public link that starts with https://.'); }
+    if (!goodSource(source.value)) return problem(source, 'Enter a complete public link that starts with https://.');
     if (words(answer.value) > 130) return problem(answer, 'Keep your decision answer to 130 words or fewer.');
     for (const field of inputs) field.removeAttribute('aria-invalid');
-    return { name: safeText(name.value), source: safeText(source.value), figure: safeText(figure.value), answer: safeText(answer.value), note: safeText(note.value) };
+    return { name: safeText(name.value), source: safeText(source.value), figure: safeText(figure.value), numbers: safeText(numbers.value), answer: safeText(answer.value), note: safeText(note.value) };
+  }
+  function celebrate(receipt) {
+    ticket.textContent = receipt;
+    sent.hidden = false;
+    sent.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const colors = ['#1f6f4a', '#7cc58a', '#a9ec94', '#f4cf83', '#0b3318'];
+    for (let i = 0; i < 36; i++) {
+      const bit = document.createElement('span');
+      bit.className = 'icm-confetti';
+      bit.style.left = Math.random() * 100 + 'vw';
+      bit.style.background = colors[i % colors.length];
+      bit.style.animationDelay = Math.random() * 0.35 + 's';
+      document.body.append(bit);
+      setTimeout(() => bit.remove(), 2200);
+    }
   }
   function problem(field, message) {
     field.setAttribute('aria-invalid', 'true');
@@ -158,10 +206,13 @@ body{background:var(--paper);color:var(--ink)}
   for (const field of inputs) field.addEventListener('input', () => {
     field.removeAttribute('aria-invalid');
     say('');
+    sent.hidden = true;
     update();
   });
   send.addEventListener('click', save);
   document.getElementById('challenge-email').hidden = false;
+  progress.hidden = false;
+  update();
 
   let busy = false;
   async function save() {
@@ -184,6 +235,7 @@ body{background:var(--paper);color:var(--ink)}
         say(reply.status === 'already_saved'
           ? 'Already received. Yushan has these answers (receipt ' + receipt + '). Nothing new was added.'
           : 'Sent. Yushan received your answers (receipt ' + receipt + ').', 'ok');
+        if (reply.status === 'saved') celebrate(receipt);
       } else if (reply && reply.ok === false && reply.code === 'INVALID') {
         say('Not sent: ' + reply.message + ' Please fix it and press Send again.', 'err');
       } else if (reply && reply.ok === false && reply.code === 'BUSY') {
@@ -218,7 +270,7 @@ body{background:var(--paper);color:var(--ink)}
 
   // The same answers keep the same receipt, so a repeated Send cannot add a second response.
   async function receiptFor(fields) {
-    const bytes = new TextEncoder().encode(JSON.stringify([fields.name, fields.source, fields.figure, fields.answer, fields.note]));
+    const bytes = new TextEncoder().encode(JSON.stringify([fields.name, fields.source, fields.figure, fields.numbers, fields.answer, fields.note]));
     const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)), b => b.toString(16).padStart(2, '0')).join('');
     const key = 'yv-intern-receipt:' + hash;
     let id = receiptFor.memory[key] || '';

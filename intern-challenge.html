@@ -102,17 +102,18 @@ body{background:var(--paper);color:var(--ink)}
 </div></section>
 <section class="section-green on-green" aria-labelledby="challenge-email-heading">
   <div class="wrap" style="max-width:860px">
-    <div class="section-head"><span class="eyebrow">Submit your answer</span><h2 class="title" id="challenge-email-heading" tabindex="-1">Send your answer to Yushan</h2><p class="lede">Fill in the six fields, then press Send. Your answers go straight to Yushan.</p><p class="lede">we encourage applicants to use AI to conduct analysis and answer the questions</p></div>
+    <div class="section-head"><span class="eyebrow">Submit your answer</span><h2 class="title" id="challenge-email-heading" tabindex="-1">Send your answer to Yushan</h2><p class="lede">Fill in the seven fields, then press Send. Your answers go straight to Yushan.</p><p class="lede">we encourage applicants to use AI to conduct analysis and answer the questions</p></div>
     <div class="ic-card icm-card">
-      <noscript><p>This form needs JavaScript. If you can't turn it on, email your name, source link, figure or table, two numbers from it, decision answer (130 words max) and AI check to jobs@yushanventures.com.</p></noscript>
-      <div class="icm-progress" id="icm-progress" hidden><div class="icm-progress-top"><span>Your answer</span><b id="icm-progress-text">0 of 6 ready</b></div><div class="icm-progress-bar" aria-hidden="true"><span id="icm-progress-fill"></span></div></div>
+      <noscript><p>This form needs JavaScript. If you can't turn it on, email your name, email address, source link, figure or table, two numbers from it, decision answer (130 words max) and AI check to jobs@yushanventures.com.</p></noscript>
+      <div class="icm-progress" id="icm-progress" hidden><div class="icm-progress-top"><span>Your answer</span><b id="icm-progress-text">0 of 7 ready</b></div><div class="icm-progress-bar" aria-hidden="true"><span id="icm-progress-fill"></span></div></div>
       <fieldset id="challenge-email" class="icm-fields" autocomplete="off" hidden><legend class="icm-sr">Challenge answers</legend>
-        <div class="ic-field"><label for="icm-name"><span class="icm-step" aria-hidden="true">1</span>Name</label><input id="icm-name" maxlength="120" autocomplete="off" required></div>
-        <div class="ic-field"><label for="icm-source"><span class="icm-step" aria-hidden="true">2</span>Primary source link</label><input id="icm-source" type="url" inputmode="url" maxlength="500" autocomplete="off" required aria-describedby="icm-source-hint"><small id="icm-source-hint">The exact public HTTPS link to the supplier document.</small></div>
-        <div class="ic-field"><label for="icm-figure"><span class="icm-step" aria-hidden="true">3</span>Figure or table used</label><input id="icm-figure" maxlength="200" autocomplete="off" placeholder="Page 7, Figure 4, efficiency vs load" required></div>
-        <div class="ic-field"><label for="icm-numbers"><span class="icm-step" aria-hidden="true">4</span>Two numbers from your figure</label><input id="icm-numbers" maxlength="200" autocomplete="off" placeholder="__% at __ A (light load) · __% at __ A (full load)" required aria-describedby="icm-numbers-hint"><small id="icm-numbers-hint">Read them off your figure: the efficiency at a light load and at full load, with the load for each.</small></div>
-        <div class="ic-field"><label for="icm-answer"><span class="icm-step" aria-hidden="true">5</span>Decision answer</label><textarea id="icm-answer" maxlength="1800" autocomplete="off" required aria-describedby="icm-words"></textarea><div class="icm-meter" aria-hidden="true"><span id="icm-meter"></span></div><div class="ic-word" id="icm-words">0 / 130 words</div></div>
-        <div class="ic-field"><label for="icm-note"><span class="icm-step" aria-hidden="true">6</span>AI check</label><input id="icm-note" maxlength="240" autocomplete="off" required aria-describedby="icm-note-hint"><small id="icm-note-hint">What did AI get wrong or not know, and how did you check it? If you didn't use AI, say how you checked your source.</small></div>
+        <div class="ic-field"><label for="icm-name"><span class="icm-step" aria-hidden="true">1</span>Name</label><input id="icm-name" maxlength="60" autocomplete="off" required></div>
+        <div class="ic-field"><label for="icm-email"><span class="icm-step" aria-hidden="true">2</span>Email address</label><input id="icm-email" type="email" inputmode="email" maxlength="57" autocomplete="email" required aria-describedby="icm-email-hint"><small id="icm-email-hint">Use the address you applied with, so we can match your answer to your application.</small></div>
+        <div class="ic-field"><label for="icm-source"><span class="icm-step" aria-hidden="true">3</span>Primary source link</label><input id="icm-source" type="url" inputmode="url" maxlength="500" autocomplete="off" required aria-describedby="icm-source-hint"><small id="icm-source-hint">The exact public HTTPS link to the supplier document.</small></div>
+        <div class="ic-field"><label for="icm-figure"><span class="icm-step" aria-hidden="true">4</span>Figure or table used</label><input id="icm-figure" maxlength="200" autocomplete="off" placeholder="Page 7, Figure 4, efficiency vs load" required></div>
+        <div class="ic-field"><label for="icm-numbers"><span class="icm-step" aria-hidden="true">5</span>Two numbers from your figure</label><input id="icm-numbers" maxlength="200" autocomplete="off" placeholder="__% at __ A (light load) · __% at __ A (full load)" required aria-describedby="icm-numbers-hint"><small id="icm-numbers-hint">Read them off your figure: the efficiency at a light load and at full load, with the load for each.</small></div>
+        <div class="ic-field"><label for="icm-answer"><span class="icm-step" aria-hidden="true">6</span>Decision answer</label><textarea id="icm-answer" maxlength="1800" autocomplete="off" required aria-describedby="icm-words"></textarea><div class="icm-meter" aria-hidden="true"><span id="icm-meter"></span></div><div class="ic-word" id="icm-words">0 / 130 words</div></div>
+        <div class="ic-field"><label for="icm-note"><span class="icm-step" aria-hidden="true">7</span>AI check</label><input id="icm-note" maxlength="240" autocomplete="off" required aria-describedby="icm-note-hint"><small id="icm-note-hint">What did AI get wrong or not know, and how did you check it? If you didn't use AI, say how you checked your source.</small></div>
         <div class="ic-hp" aria-hidden="true"><label for="icm-website">Leave this empty</label><input id="icm-website" tabindex="-1" autocomplete="off"></div>
         <button type="button" class="ic-submit icm-copy-primary" id="icm-send">Send</button>
         <p class="icm-status" id="icm-status" role="status" aria-atomic="true"></p>
@@ -134,10 +135,10 @@ body{background:var(--paper);color:var(--ink)}
   const SAVE_URL = 'https://script.google.com/macros/s/AKfycbwAYWFsbuSZhnwgIVaNP74Bvs4y8PG_YvINn1XopAIM1Byki-LH3cwpEUddNovXOjdz/exec';
   const FALLBACK = 'jobs@yushanventures.com';
   const get = id => document.getElementById('icm-' + id);
-  const name = get('name'), source = get('source'), figure = get('figure'), numbers = get('numbers'), answer = get('answer'), note = get('note');
+  const name = get('name'), email = get('email'), source = get('source'), figure = get('figure'), numbers = get('numbers'), answer = get('answer'), note = get('note');
   const status = get('status'), counter = get('words'), send = get('send'), trap = get('website');
   const meter = get('meter'), progress = get('progress'), progressText = get('progress-text'), progressFill = get('progress-fill'), sent = get('done'), ticket = get('ticket');
-  const inputs = [name, source, figure, numbers, answer, note];
+  const inputs = [name, email, source, figure, numbers, answer, note];
   const words = value => (value.trim().match(/\S+/gu) || []).length;
   const safeText = text => text.trim().replace(/[\uD800-\uDFFF]/gu, '\uFFFD');
   function goodSource(raw) {
@@ -147,7 +148,9 @@ body{background:var(--paper);color:var(--ink)}
       return url.protocol === 'https:' && value.toLowerCase().startsWith('https://') && url.hostname.includes('.') && !url.username && !url.password && !/\s/u.test(value);
     } catch (_) { return false; }
   }
+  const goodEmail = raw => /^[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/.test(safeText(raw));
   function ready(field) {
+    if (field === email) return goodEmail(email.value);
     if (field === source) return goodSource(source.value);
     if (field === answer) return !!safeText(answer.value) && words(answer.value) <= 130;
     return !!safeText(field.value);
@@ -164,18 +167,20 @@ body{background:var(--paper);color:var(--ink)}
       field.closest('.ic-field').classList.toggle('done', ok);
       if (ok) done++;
     }
-    progressText.textContent = done === inputs.length ? 'All 6 ready, press Send' : done + ' of 6 ready';
+    progressText.textContent = done === inputs.length ? 'All 7 ready, press Send' : done + ' of 7 ready';
     progressFill.style.width = done / inputs.length * 100 + '%';
   }
   function validate() {
-    const required = [[name, 'Enter your name.'], [source, 'Enter the exact public HTTPS link.'], [figure, 'Enter the figure or table you used.'], [numbers, 'Enter the two numbers you read from your figure.'], [answer, 'Enter your decision answer.'], [note, 'Enter your AI check, or say how you checked your source without AI.']];
+    const required = [[name, 'Enter your name.'], [email, 'Enter your email address.'], [source, 'Enter the exact public HTTPS link.'], [figure, 'Enter the figure or table you used.'], [numbers, 'Enter the two numbers you read from your figure.'], [answer, 'Enter your decision answer.'], [note, 'Enter your AI check, or say how you checked your source without AI.']];
     for (const [field, message] of required) {
       if (!safeText(field.value)) return problem(field, message);
     }
+    if (!goodEmail(email.value)) return problem(email, 'Enter a complete email address, such as name@example.com.');
     if (!goodSource(source.value)) return problem(source, 'Enter a complete public link that starts with https://.');
     if (words(answer.value) > 130) return problem(answer, 'Keep your decision answer to 130 words or fewer.');
     for (const field of inputs) field.removeAttribute('aria-invalid');
-    return { name: safeText(name.value), source: safeText(source.value), figure: safeText(figure.value), numbers: safeText(numbers.value), answer: safeText(answer.value), note: safeText(note.value) };
+    // The email travels in the form's Name answer, as "Name (email)". 60 + 57 + 3 characters stay within its 120 limit.
+    return { name: safeText(name.value) + ' (' + safeText(email.value).toLowerCase() + ')', source: safeText(source.value), figure: safeText(figure.value), numbers: safeText(numbers.value), answer: safeText(answer.value), note: safeText(note.value) };
   }
   function celebrate(receipt) {
     ticket.textContent = receipt;

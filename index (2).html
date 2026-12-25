@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yushan Ventures | Taiwan supply chain, physical AI and investment advisory</title>
+<meta name="description" content="Yushan Ventures helps hardware and physical-AI teams build their supply chain in Taiwan, and runs technology scouting and investment advisory for corporates. Clients include Audi, ABB, ZEISS and Infineon.">
+<link rel="stylesheet" href="yushan-v2.css?v=261225a">
+<script src="assets/d3-array.min.js"></script>
+<script src="assets/d3-selection.min.js"></script>
+<script src="assets/d3-geo.min.js"></script>
+<script src="assets/topojson-client.min.js"></script>
+<script src="image-slot.js"></script>
+<script src="yushan-diagrams.js"></script>
+<script>function logoFail(el){var a=el.getAttribute('alt')||'';var c='lw';if(el.closest('.logo-cell'))c='wm';else if(el.closest('.cs-top'))c='cs-wm';var s=document.createElement('span');s.className=c;s.textContent=a;el.replaceWith(s);}</script>
+<style>
+.hx-title {font-size:clamp(42px,4.7vw,66px);line-height:1.08;max-width:19ch;}
+.hx-audience {font-size:17px;color:#b6d39f;line-height:1.5;margin:22px 0 12px;max-width:550px;}
+.hx-lede {font-size:18px;line-height:1.55;max-width:46ch;}
+@media(max-width:700px){.hx-title {font-size:42px;}.hx-audience {font-size:16px;}.hx-lede {font-size:16px;}}
+</style>
+<!-- Search and public discovery metadata -->
+<link rel="canonical" href="https://yushanventures.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yushan Ventures">
+<meta property="og:title" content="Yushan Ventures | Taiwan supply chain, physical AI and investment advisory">
+<meta property="og:description" content="Yushan Ventures helps hardware and physical-AI teams build their supply chain in Taiwan, and runs technology scouting and investment advisory for corporates. Clients include Audi, ABB, ZEISS and Infineon.">
+<meta property="og:url" content="https://yushanventures.com/">
+<meta property="og:image" content="https://yushanventures.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Yushan Ventures — Taiwan supply chain, technology scouting and investment advisory">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Yushan Ventures | Taiwan supply chain, physical AI and investment advisory">
+<meta name="twitter:description" content="Yushan Ventures helps hardware and physical-AI teams build their supply chain in Taiwan, and runs technology scouting and investment advisory for corporates. Clients include Audi, ABB, ZEISS and Infineon.">
+<meta name="twitter:image" content="https://yushanventures.com/assets/og-image.png">
+<meta name="twitter:image:alt" content="Yushan Ventures — Taiwan supply chain, technology scouting and investment advisory">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://yushanventures.com/#organization", "name": "Yushan Ventures", "url": "https://yushanventures.com/", "logo": "https://yushanventures.com/assets/yushan-logo.png", "description": "Technology strategy and scouting, Taiwan supply chain and build, venture and investment advisory, and startup growth.", "email": "vh@yushanventures.com", "telephone": "+14152856800", "sameAs": ["https://www.linkedin.com/company/yushan-ventures-inc/"], "areaServed": [{"@type": "Country", "name": "Taiwan"}, {"@type": "Country", "name": "United States"}, {"@type": "Country", "name": "Germany"}], "employee": {"@id": "https://yushanventures.com/#volker-heistermann"}, "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Yushan advisory and scouting services", "itemListElement": [{"@type": "Offer", "itemOffered": {"@id": "https://yushanventures.com/#service-taiwan-supply-chain"}}, {"@type": "Offer", "itemOffered": {"@id": "https://yushanventures.com/#service-technology-scouting"}}, {"@type": "Offer", "itemOffered": {"@id": "https://yushanventures.com/#service-investment-advisory"}}]}, "knowsAbout": ["Physical AI", "Semiconductors", "Displays and microLED", "Edge AI and robotics", "Optics and sensing", "Advanced materials"]}, {"@type": "WebSite", "@id": "https://yushanventures.com/#website", "url": "https://yushanventures.com/", "name": "Yushan Ventures", "inLanguage": "en", "publisher": {"@id": "https://yushanventures.com/#organization"}}, {"@type": "Service", "@id": "https://yushanventures.com/#service-taiwan-supply-chain", "name": "Taiwan Supply Chain & Build", "serviceType": "Taiwan Supply Chain & Build", "url": "https://yushanventures.com/taiwan-supply-chain.html", "description": "Supplier research and qualification, bill-of-materials review, quoting discussions and support through first article and ramp for foreign hardware teams.", "provider": {"@id": "https://yushanventures.com/#organization"}, "areaServed": [{"@type": "Country", "name": "Taiwan"}, {"@type": "Country", "name": "United States"}, {"@type": "Country", "name": "Germany"}]}, {"@type": "Service", "@id": "https://yushanventures.com/#service-technology-scouting", "name": "Technology Strategy & Scouting", "serviceType": "Technology Strategy & Scouting", "url": "https://yushanventures.com/taiwan-technology-scouting.html", "description": "Search briefs, evidence checks, screened company shortlists and pilot-discussion handoffs for corporate innovation and engineering teams.", "provider": {"@id": "https://yushanventures.com/#organization"}, "areaServed": [{"@type": "Country", "name": "Taiwan"}, {"@type": "Country", "name": "United States"}, {"@type": "Country", "name": "Germany"}]}, {"@type": "Service", "@id": "https://yushanventures.com/#service-investment-advisory", "name": "Venture & Investment Advisory", "serviceType": "Venture & Investment Advisory", "url": "https://yushanventures.com/services.html#investment", "description": "Deal sourcing, technical and commercial due diligence, investor introductions and portfolio support. Funding is not promised.", "provider": {"@id": "https://yushanventures.com/#organization"}, "areaServed": [{"@type": "Country", "name": "Taiwan"}, {"@type": "Country", "name": "United States"}, {"@type": "Country", "name": "Germany"}]}, {"@type": "WebPage", "@id": "https://yushanventures.com/#webpage", "url": "https://yushanventures.com/", "name": "Yushan Ventures | Taiwan supply chain, physical AI and investment advisory", "inLanguage": "en", "isPartOf": {"@id": "https://yushanventures.com/#website"}, "about": [{"@id": "https://yushanventures.com/#organization"}], "dateModified": "2026-10-05"}, {"@type": "Person", "@id": "https://yushanventures.com/#volker-heistermann", "name": "Volker Heistermann", "jobTitle": "Managing Director", "worksFor": {"@id": "https://yushanventures.com/#organization"}, "sameAs": ["https://www.linkedin.com/in/volkerheistermann/"]}, {"@type": "Person", "@id": "https://yushanventures.com/#kyle-hu", "name": "Kyle Hu", "jobTitle": "Manager, Corporate Innovation and Partnerships", "worksFor": {"@id": "https://yushanventures.com/#organization"}, "sameAs": ["https://www.linkedin.com/in/kyle-hu-874456227/"]}, {"@type": "Person", "@id": "https://yushanventures.com/#kazumi-otani", "name": "Kazumi Otani", "jobTitle": "Business Development Director", "worksFor": {"@id": "https://yushanventures.com/#organization"}, "sameAs": ["https://www.linkedin.com/in/kzmotn"]}, {"@type": "Person", "@id": "https://yushanventures.com/#haley-lin", "name": "Haley Lin", "jobTitle": "Research Associate", "worksFor": {"@id": "https://yushanventures.com/#organization"}}, {"@type": "Person", "@id": "https://yushanventures.com/#bruce-bateman", "name": "Bruce Bateman", "jobTitle": "Partner", "worksFor": {"@id": "https://yushanventures.com/#organization"}, "sameAs": ["https://www.linkedin.com/in/brucewbateman/"]}, {"@type": "Person", "@id": "https://yushanventures.com/#dr-ing-volker-kaese", "name": "Dr.-Ing. Volker Kaese", "jobTitle": "Independent Consultant", "worksFor": {"@id": "https://yushanventures.com/#organization"}, "sameAs": ["https://www.linkedin.com/in/volkerkaese/"]}, {"@type": "Person", "@id": "https://yushanventures.com/#ken-huang", "name": "Ken Huang", "jobTitle": "Venture Partner", "worksFor": {"@id": "https://yushanventures.com/#organization"}, "sameAs": ["https://www.linkedin.com/in/ken-huang-12638166/"]}, {"@type": "Person", "@id": "https://yushanventures.com/#melanie-edwards", "name": "Melanie Edwards", "jobTitle": "Advisor", "worksFor": {"@id": "https://yushanventures.com/#organization"}, "sameAs": ["https://www.linkedin.com/in/melanie--edwards"]}]}</script>
+</head>
+<body id="top">
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo"><img src="assets/yushan-logo.png" alt="Yushan Ventures"></a>
+    <button class="nav-burger" aria-label="Toggle menu" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
+    <div class="nav-links" id="navlinks">
+      <a href="/" class="active">Home</a>
+      <a href="services.html">Services</a>
+      <a href="taiwan-supply-chain.html">Taiwan Supply Chain</a>
+      <a href="case-studies.html">Case Studies</a>
+      <a href="/ces-2027/">CES 2027</a>
+      <a href="#team">Team</a>
+      <a href="jobs.html">Jobs</a>
+      <a href="#contact" class="nav-cta">Start a Conversation</a>
+    </div>
+  </div>
+</nav>
+
+<div class="anchor-rail"><div class="anchor-rail-inner"><a href="#supply">Supply chain</a><a href="#foundry">Foundry access</a><a href="#practices">What we do</a><a href="#clients">Clients</a><a href="#footprint">Footprint</a><a href="#now">Now</a><a href="#work">Work</a><a href="#track">Track record</a><a href="#domains">Domains</a><a href="#method">How we work</a><a href="#speaking">Speaking</a><a href="#story">Story</a><a href="#news">Press</a><a href="#team">Team</a></div></div>
+
+<header class="hero hx" data-screen-label="Hero">
+  <svg class="hx-map" id="hx-map" aria-hidden="true"></svg>
+  <div class="hx-fade" aria-hidden="true"></div>
+  <div class="wrap hx-inner">
+    <span class="hx-eyebrow">Taiwan · USA · Japan · Germany · Southeast Asia</span>
+    <h1 class="hx-title">Physical AI needs <em>capital</em>. And a way to build.</h1>
+    <p class="hx-audience">For physical AI, robotics and the hardware behind them.</p>
+    <p class="hx-lede">We help US and European hardware teams find suppliers in Taiwan and plan the route from prototype to production. We run the supplier search, assess the options and work with your team on the next steps.</p>
+    <div class="hx-ctas">
+      <a class="hx-btn solid" href="#contact">Discuss your build</a>
+      <a class="hx-btn ghost" href="case-studies.html">See our work</a>
+    </div>
+  </div>
+  <div class="wrap hx-foot">
+    <svg width="42" height="20" viewBox="0 0 42 20" fill="none" aria-hidden="true"><path d="M1 19 L11 5 L16 11 L23 1 L31 12 L35 8 L41 19" stroke="#7fb069" stroke-width="1.8" stroke-linejoin="round" fill="none"></path></svg>
+    <span>Named after Yushan 玉山, Taiwan's highest peak</span>
+  </div>
+</header>
+
+<svg class="ridge" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 L0 52 L140 22 L260 44 L420 8 L560 38 L720 2 L880 34 L1040 14 L1200 42 L1330 24 L1440 48 L1440 70 Z" fill="#0b3318" opacity=".16"></path><path d="M0 70 L0 60 L160 34 L300 52 L480 20 L640 46 L800 12 L960 42 L1120 26 L1280 50 L1440 32 L1440 70 Z" fill="#0b3318"></path></svg>
+<div class="section-green on-green stat-band" data-screen-label="Stats">
+  <div class="wrap stat-grid">
+    <div><div class="stat-num">$20<span>M</span></div><div class="stat-label">Strategic round secured for a portfolio company, with a Foxconn alliance and a board seat</div></div>
+    <div><div class="stat-num">25<span>+</span></div><div class="stat-label">Companies we scouted for clients that were later acquired or listed, including by Apple, NVIDIA, Tesla and Microsoft</div></div>
+    <div><div class="stat-num">$100<span>M</span></div><div class="stat-label">Deep-tech fund we advised as venture partner (fully realized after seven years)</div></div>
+    <div><div class="stat-num">15</div><div class="stat-label">Countries where we have done the work, since 2011</div></div>
+  </div>
+</div>
+
+<section id="supply" class="section-white sc" data-screen-label="Supply chain focus">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Our focus · Supply chain &amp; semiconductors</span>
+      <h2 class="title">From components to a workable build plan.</h2>
+      <p class="lede">We assess supplier options against your product, volume and budget, then help plan the next steps.</p>
+    </div>
+    <div class="sc-layers">
+      <div class="sc-layer"><span class="sc-n">01</span><h3>Silicon</h3><p>Foundry and design-house options against your requirements, volume and budget.</p></div>
+      <div class="sc-layer"><span class="sc-n">02</span><h3>Displays &amp; optics</h3><p>Display technology strategy for automotive, and scouting across MicroLED, light-field and holographic optics.</p></div>
+      <div class="sc-layer"><span class="sc-n">03</span><h3>Boards &amp; components</h3><p>What Taiwan can supply, gaps made clear.</p></div>
+      <div class="sc-layer"><span class="sc-n">04</span><h3>Assembly &amp; production</h3><p>Manufacturing options and the steps from first build to production.</p></div>
+    </div>
+    <div class="sc-proof">
+      <a class="sc-p" href="case-studies.html#rebellions"><img src="assets/rebellions-logo.png" alt="Rebellions"><span>Taiwan foundry and design-house strategy for a Korean AI-chip company, 2023–2024</span></a>
+      <a class="sc-p" href="case-studies.html#infineon"><img src="assets/infineon-logo.png" alt="Infineon"><span>Taiwan ecosystem research, including the other foreign semiconductor players on the island</span></a>
+      <a class="sc-p" href="case-studies.html#tier1"><span class="sc-wm">European automotive supplier</span><span>Active display-technology strategy: value chain and partner shortlist</span></a>
+      <a class="sc-p" href="case-studies.html#lixel"><img src="assets/tr/lixel.svg" alt="Lixel"><span>Taiwan display startup: our roadshow led to a proof of concept with Volkswagen</span></a>
+      <a class="sc-p" href="case-studies.html#elephantech"><img src="assets/tr/elephantech.svg" alt="Elephantech"><span>Inkjet-printed circuit boards: introductions to Porsche procurement, Audi and BMW</span></a>
+      <a class="sc-p" href="case-studies.html#indigo"><img src="assets/foxconn-logo.png" alt="Foxconn" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'sc-wm',textContent:'Foxconn'}))"><span>Introduced a portfolio company to Foxconn: strategic alliance and a board seat</span></a>
+    </div>
+    <div class="sc-cta"><a class="hx-btn solid" href="taiwan-supply-chain.html">Taiwan supply chain, layer by layer</a></div>
+  </div>
+</section>
+
+<section id="foundry" class="fx" data-screen-label="TSMC, UMC and MediaTek relationships">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Semiconductor relationships · Taiwan</span>
+      <h2 class="title">We know the people at TSMC, UMC and MediaTek.</h2>
+      <p class="lede">The barrier to TSMC is high for an overseas deep-tech startup. We have relationships at TSMC, UMC and MediaTek, and we use them to bring startups from outside Taiwan into the right conversation.</p>
+    </div>
+    <div class="fx-grid">
+      <div class="fx-card lead">
+        <div class="fx-logo"><img src="assets/tsmc-logo.svg" alt="TSMC"></div>
+        <span class="fx-k">Our strongest relationship</span>
+        <h3>The hardest door in Taiwan semiconductors.</h3>
+        <p>Reaching TSMC as a young overseas company is difficult. We help you work out whether there is a fit, prepare what the other side will want to see, and make the introduction through our relationships.</p>
+      </div>
+      <div class="fx-card">
+        <div class="fx-logo"><img src="assets/umc-logo.svg" alt="UMC"></div>
+        <span class="fx-k">Relationship</span>
+        <h3>A second route into Taiwan's foundry base.</h3>
+        <p>UMC is a different foundry with different strengths. For some products it is the better match, and we can introduce you there as well.</p>
+      </div>
+      <div class="fx-card">
+        <div class="fx-logo"><img src="assets/mediatek-logo.svg" alt="MediaTek"></div>
+        <span class="fx-k">Relationship</span>
+        <h3>A route on the chip design side.</h3>
+        <p>MediaTek designs chips rather than making them. If your product needs a Taiwan chip-design partner, we can open the conversation.</p>
+      </div>
+    </div>
+    <div class="fx-steps">
+      <div class="fx-step"><span class="sc-n">01</span><h4>Check the fit</h4><p>Your product, volume and timing against what each company offers.</p></div>
+      <div class="fx-step"><span class="sc-n">02</span><h4>Prepare the approach</h4><p>What to show, who needs to see it and in what order.</p></div>
+      <div class="fx-step"><span class="sc-n">03</span><h4>Make the introduction</h4><p>We bring your team to the right people through our existing relationships.</p></div>
+    </div>
+    <p class="fx-note">An introduction is not a commitment from any of the three companies. Outcomes depend on fit. TSMC, UMC and MediaTek names and logos belong to their owners and are shown to identify the companies we have relationships with.</p>
+    <div class="fx-cta"><a class="hx-btn solid" href="services.html#supply-chain">Discuss an introduction</a></div>
+  </div>
+</section>
+
+<section id="practices" data-screen-label="What we do">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">What we do</span>
+      <h2 class="title">Four practices.</h2>
+      <p class="lede">Hardware startups come to us for a Taiwan build plan and fundraising preparation. Corporates and investors come to us for technology decisions backed by evidence.</p>
+    </div>
+    <div class="card-grid">
+      <a class="card" href="services.html#supply-chain" style="color:inherit">
+        <div class="card-photo"><image-slot id="practice-supply" src="assets/dom-semiconductors.jpg" shape="rect" placeholder="Photo: fab / SMT line / component tray"></image-slot></div>
+        <span class="card-tag">01 · Supply Chain</span>
+        <h3>Taiwan Supply Chain &amp; Build</h3>
+        <p>For physical AI, robotics and other hardware teams: supplier research, assessment and a practical route from prototype to production in Taiwan.</p>
+        <span class="card-client" style="color:var(--green);font-weight:600">Explore →</span>
+      </a>
+      <a class="card" href="taiwan-technology-scouting.html" style="color:inherit">
+        <div class="card-photo"><image-slot id="practice-scout" src="assets/meeting-room.jpg" shape="rect" placeholder="Photo: scouting / factory floor / lab visit"></image-slot></div>
+        <span class="card-tag">02 · Strategy &amp; Scouting</span>
+        <h3>Technology Strategy &amp; Scouting</h3>
+        <p>Value-chain mapping, technology roadmaps and make-vs-buy-vs-partner analysis down to the process step — then the suppliers and startups to execute, across 15 countries.</p>
+        <span class="card-client" style="color:var(--green);font-weight:600">Explore →</span>
+      </a>
+      <a class="card" href="#contact" style="color:inherit">
+        <div class="card-photo"><image-slot id="practice-invest" src="assets/tel-aviv.jpg" shape="rect" placeholder="Photo: roadshow / boardroom / pitch"></image-slot></div>
+        <span class="card-tag">03 · Investment</span>
+        <h3>Investment for physical AI</h3>
+        <p>Access up to US$3 million through the Mosaic channel, matched one-to-one with an existing investor, for physical AI companies meeting Taiwan's National Development Fund (NDF) criteria. A Taiwan presence is required: an office, R&amp;D or component sourcing.</p>
+        <span class="card-client" style="color:var(--green);font-weight:600">Discuss investment fit →</span>
+      </a>
+      <a class="card" href="services.html#startup-bd" style="color:inherit">
+        <div class="card-photo"><image-slot id="practice-bd" src="assets/startup-weekend.jpg" shape="rect" placeholder="Photo: client meeting / accelerator / workshop"></image-slot></div>
+        <span class="card-tag">04 · Growth</span>
+        <h3>Startup BD &amp; Ecosystem</h3>
+        <p>Market entry for technology startups, accelerator design, and ecosystem programs — from introducing Startup Weekend to Taiwan to co-building the APEC O2O accelerator worldwide.</p>
+        <span class="card-client" style="color:var(--green);font-weight:600">Explore →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="clients" data-screen-label="Client logo wall">
+  <div class="wrap">
+    <div class="section-head" style="text-align:center;margin:0 auto 40px">
+      <span class="eyebrow" style="justify-content:center">Trusted by</span>
+      <h2 class="title">Who we work for.</h2>
+      <p class="lede" style="margin:0 auto">Automotive OEMs, industrial manufacturers and consumer brands. Some engagements run a few weeks. Several have run for years.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="logo-wall">
+      <div class="logo-cell"><img src="assets/vw-logo.svg" alt="Volkswagen Group" onerror="logoFail(this)"></div>
+      <div class="logo-cell"><img src="assets/Audi_logo.png" alt="Audi" onerror="logoFail(this)"></div>
+      <div class="logo-cell"><img src="assets/continental-logo.png" alt="Continental" onerror="logoFail(this)"></div>
+      <div class="logo-cell"><img src="assets/ABB_logo.png" alt="ABB Robotics" onerror="logoFail(this)"></div>
+      <div class="logo-cell"><img src="assets/siemens-logo.svg" alt="Siemens" onerror="logoFail(this)"></div>
+      <div class="logo-cell"><img src="assets/infineon-logo.png" alt="Infineon Technologies" onerror="logoFail(this)"></div>
+      <div class="logo-cell"><img src="assets/rebellions-logo.png" alt="Rebellions" onerror="logoFail(this)"></div>
+      <div class="logo-cell"><img src="assets/google-logo.svg" alt="Google" onerror="logoFail(this)"></div>
+      <div class="logo-cell"><img src="assets/microsoft-logo.svg" alt="Microsoft" onerror="logoFail(this)"></div>
+      <div class="logo-cell"><img class="sq" src="assets/Zeiss_logo.jpeg" alt="ZEISS" onerror="logoFail(this)"></div>
+      <div class="logo-cell"><img src="assets/cocacola-logo.svg" alt="Coca-Cola" onerror="logoFail(this)"></div>
+      <div class="logo-cell"><img src="assets/scg-logo.webp" alt="Siam Cement Group" onerror="logoFail(this)"></div>
+      <div class="logo-cell"><img class="sq" src="assets/chanwanich-logo.jpg" alt="Chanwanich" onerror="logoFail(this)"></div>
+      <div class="logo-cell"><img src="assets/heidelberg-logo.webp" alt="HeidelbergCement" onerror="logoFail(this)"></div>
+      <div class="logo-cell"><img src="assets/liteon-logo.png" alt="Lite-On" onerror="logoFail(this)"></div>
+      <div class="logo-cell"><img src="assets/ibm-logo.svg" alt="IBM" onerror="logoFail(this)"></div>
+      <div class="logo-cell"><img src="assets/aumovio-logo.png" alt="Aumovio" onerror="logoFail(this)"></div>
+      <div class="logo-cell"><img class="sq" src="assets/nisource-logo.avif" alt="NiSource" onerror="logoFail(this)"></div>
+      <div class="logo-cell"><img src="assets/gogoro-logo.png" alt="Gogoro" onerror="logoFail(this)"></div>
+      <div class="logo-cell"><img src="assets/indigo-logo.png" alt="Indigo Technologies" onerror="logoFail(this)"></div>
+      <div class="logo-cell"><img src="assets/stradvision-logo.png" alt="StradVision" onerror="logoFail(this)"></div>
+      <div class="logo-cell"><img src="assets/uno-minda-logo.avif" alt="Uno Minda" onerror="logoFail(this)"></div>
+      <div class="logo-cell"><img src="assets/tptf-logo.png" alt="Trans Pacific Technology Fund" onerror="logoFail(this)"></div>
+      <div class="logo-cell"><img src="assets/foundamental-wordmark.png" alt="Foundamental" onerror="logoFail(this)"></div>
+      <div class="logo-cell"><img src="assets/apec-logo.jpg" alt="APEC" onerror="logoFail(this)"></div>
+      <div class="logo-cell"><img src="assets/un-logo.jpg" alt="United Nations" onerror="logoFail(this)"></div>
+      <div class="logo-cell"><img src="assets/gsma-logo.svg" alt="GSMA" onerror="logoFail(this)"></div>
+      <div class="logo-cell"><img src="assets/mdec-logo.png" alt="MDEC — Malaysia Digital Economy Corporation" onerror="logoFail(this)"></div>
+      <div class="logo-cell"><span class="wm">Cradle<br>Fund</span></div>
+      <div class="logo-cell"><img src="assets/moea-logo.png" alt="Ministry of Economic Affairs, Taiwan" onerror="logoFail(this)"></div>
+    </div>
+    <p class="footnote center">Also engaged: AcBel, VIA Technologies and MobileMonday Taipei. The Infineon and Rebellions engagements were delivered through Mosaic Venture Lab, now an independent company.</p>
+  </div>
+</section>
+
+<section id="footprint" data-screen-label="Global footprint">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Global footprint</span>
+      <h2 class="title">Where we've worked.</h2>
+      <p class="lede">Fifteen countries where we have run scouting, strategy or investment work. Tap or hover a marker to see what we did there.</p>
+    </div>
+    <div class="map-wrap" id="footprint-map">
+      <div class="map-inner">
+        <svg class="map-svg" role="img" aria-label="World map of Yushan Ventures engagement markets"></svg>
+      </div>
+      <div class="map-tip"><div class="mt-country"></div><div class="mt-list"></div></div>
+    </div>
+    <div class="map-legend">
+      <div class="lg"><span class="lg-swatch"></span>Country where we've scouted, advised, or invested</div>
+      <div class="lg"><span class="lg-dot"></span>Engagement hub — tap or hover for the work</div>
+    </div>
+    <figure class="fp-photo">
+      <img src="assets/team-nasa.jpg" alt="Audi senior management at NASA for the demo day" loading="lazy">
+      <figcaption>
+        <div class="fp-k">On the ground</div>
+        <div class="fp-t">15 countries across Asia, Europe, the Americas and Israel.</div>
+        <div class="fp-s">Audi senior management at NASA, demo day.</div>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="now" class="section-white" data-screen-label="Active engagements">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Now</span>
+      <h2 class="title">What we're working on.</h2>
+      <p class="lede">Active engagements on both sides of the Pacific — scouting, market research, and business development.</p>
+    </div>
+    <div class="card-grid">
+      <div class="card accent">
+        <span class="card-tag"><span class="dot live"></span>Active · Technology Strategy</span>
+        <h3>Display-technology strategy — European automotive supplier</h3>
+        <p>Value-chain mapping and a partner shortlist for an R&amp;D decision.</p>
+        <div class="card-logo"><span class="cl-note">Client under NDA</span></div>
+      </div>
+      <div class="card accent">
+        <span class="card-tag"><span class="dot live"></span>Active · Business Development</span>
+        <h3>Carbonix Materials — US Entry</h3>
+        <p>Business development for the advanced-materials startup: US market-entry strategy and warm customer introductions across our corporate network.</p>
+        <div class="card-logo"><img src="assets/carbonix-logo.png" alt="Carbonix Materials" onerror="logoFail(this)"></div>
+      </div>
+      <div class="card">
+        <span class="card-tag done"><span class="dot"></span>2025 · Delivered</span>
+        <h3>Best-Cost-Country Scouting — India</h3>
+        <p>RFQ development and best-cost-country supplier scouting in India — from crafting the RFQ through supplier evaluation and selection.</p>
+        <div class="card-logo"><img src="assets/vw-logo.svg" alt="Volkswagen Group" onerror="logoFail(this)"><span class="cl-note">IAV · Volkswagen Group</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work" data-screen-label="Selected case studies">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Selected work</span>
+      <h2 class="title">Selected work.</h2>
+    </div>
+    <div class="cs-grid">
+      <a class="cs-card" href="case-studies.html#4dp-deep" style="color:inherit">
+        <div class="cs-top"><img src="assets/Audi_logo.png" alt="Audi" onerror="logoFail(this)"><span class="cs-badge">Deep-Tech Scouting</span></div>
+        <div class="cs-region">Taiwan · Europe · US · Asia · 2019</div>
+        <h3>4D printing — research field to four funded options</h3>
+        <p>Turned a technology with 90 patents worldwide into four costed concepts on a three-gate investment path, with a dedicated technical team in Taiwan and an eleven-professor expert network.</p>
+      </a>
+      <a class="cs-card" href="case-studies.html#audi" style="color:inherit">
+        <div class="cs-top"><img src="assets/Audi_logo.png" alt="Audi" onerror="logoFail(this)"><span class="cs-badge">Scouting · Roadshow</span></div>
+        <div class="cs-region">Japan · Korea · China · Israel · USA · Taiwan</div>
+        <h3>Multi-market scouting &amp; Brain-Wave project</h3>
+        <p>Six-country technology scouting for Audi, including the Brain-Wave Scouting project to identify wireless brain-wave sensing for the vehicle — plus executive roadshows.</p>
+      </a>
+      <a class="cs-card" href="case-studies.html#abb" style="color:inherit">
+        <div class="cs-top"><img src="assets/ABB_logo.png" alt="ABB" onerror="logoFail(this)"><span class="cs-badge">Scouting · Roadshow</span></div>
+        <div class="cs-region">Japan · 2018</div>
+        <h3>Vision tech for the YuMi robot</h3>
+        <p>Scouted visualization and machine-vision technologies in Japan for ABB Robotics' YuMi collaborative robot, and ran the executive roadshow.</p>
+      </a>
+      <a class="cs-card" href="case-studies.html#scg" style="color:inherit">
+        <div class="cs-top"><img src="assets/scg-logo.webp" alt="Siam Cement Group" onerror="logoFail(this)"><span class="cs-badge">Scouting</span></div>
+        <div class="cs-region">Thailand</div>
+        <h3>High-temperature kiln sensors</h3>
+        <p>Scouted high-sensitivity, high-temperature sensor technologies for Siam Cement Group's kiln tunnels.</p>
+      </a>
+      <a class="cs-card" href="case-studies.html#tptf" style="color:inherit">
+        <div class="cs-top"><img src="assets/tptf-logo.png" alt="Trans Pacific Technology Fund" onerror="logoFail(this)"><span class="cs-badge">Venture Partner</span></div>
+        <div class="cs-region">USD 100M · Cross-Pacific</div>
+        <h3>Former venture partner to a $100M fund</h3>
+        <p>Served as venture partner sourcing and evaluating deep-tech deals for the Trans Pacific Technology Fund (USD 100M) across the Pacific. The fund was fully realized after seven years.</p>
+      </a>
+      <a class="cs-card" href="case-studies.html#mdec" style="color:inherit">
+        <div class="cs-top"><img src="assets/mdec-logo.png" alt="MDEC" onerror="logoFail(this)"><span class="cs-badge">VC Partner</span></div>
+        <div class="cs-region">Malaysia · 2015–2016</div>
+        <h3>Investor readiness for Malaysian startups</h3>
+        <p>VC partner to the Smart Investment Facilitation programme with MDEC and Cradle Fund. After a workshop for twenty startups we coached five; GridMarkets closed a US$3.5M bridge and Off Peak Hub a US$800K Series A.</p>
+      </a>
+    </div>
+    <div class="btns"><a href="case-studies.html" class="btn btn-outline-green">All case studies</a></div>
+  </div>
+</section>
+
+<section id="track" class="section-white" data-screen-label="Track record">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Track record</span>
+      <h2 class="title">We spot them early.</h2>
+      <p class="lede">Companies our scouting put in front of clients like Audi and the Volkswagen Group, years before their exits, listings and big rounds. The outcomes are theirs. Finding them first is our job.</p>
+    </div>
+    <div class="tr-bar"><h3 class="tr-h">Scouted, then</h3>
+      <div class="tr-chips" role="group" aria-label="Filter by outcome"><button class="on" data-f="all">All 46</button><button data-f="work">Hands-on work</button><button data-f="acq">Acquired</button><button data-f="ipo">Listed</button><button data-f="fund">Funded</button><button data-f="semi">Semiconductors &amp; displays</button></div>
+    </div>
+    <ul class="tr-grid">
+      <li class="tr-tile" data-w="1" data-s="semi" data-k="fund"><div class="tr-lw"><img class="tr-logo" src="assets/tr/lixel.svg" alt="Lixel" loading="lazy"></div><div class="tr-out"><span class="tr-k tr-fund">Funded</span>Series A · National Innovation Award</div><div class="tr-y">Hands-on · roadshow to a VW proof of concept</div></li>
+      <li class="tr-tile" data-w="1" data-s="semi" data-k="fund"><div class="tr-lw"><img class="tr-logo" src="assets/tr/oomii.png" alt="Oomii" loading="lazy"></div><div class="tr-out"><span class="tr-k tr-fund">Funded</span>Listing counselling with Fubon Securities, 2024</div><div class="tr-y">Hands-on · BD retainer, 2021 to 2022</div></li>
+      <li class="tr-tile" data-w="1" data-s="semi" data-k="fund"><div class="tr-lw"><img class="tr-logo" src="assets/tr/elephantech.svg" alt="Elephantech" loading="lazy"></div><div class="tr-out"><span class="tr-k tr-fund">Funded</span>JPY 4B Series F from Mitsubishi Electric</div><div class="tr-y">Hands-on · intros to Porsche, Audi, BMW</div></li>
+      <li class="tr-tile" data-w="1" data-k="work"><div class="tr-lw has-name"><img class="tr-logo" src="assets/tr/red-pill-lab.png" alt="" loading="lazy"><span class="tr-name">Red Pill Lab</span></div><div class="tr-out"><span class="tr-k tr-work">Yushan work</span>Introduced to Meta, then ran a proof of concept</div></li>
+      <li class="tr-tile" data-w="1" data-s="semi" data-k="work"><div class="tr-lw"><img class="tr-logo" src="assets/tr/ultimems.png" alt="Ultimems" loading="lazy"></div><div class="tr-out"><span class="tr-k tr-work">Yushan work</span>MEMS mirrors: introduced to a leading automotive Tier 1</div></li>
+<li class="tr-tile" data-w="1" data-k="work"><div class="tr-lw"><img class="tr-logo" src="assets/tr/prologium.png" alt="ProLogium" loading="lazy"></div><div class="tr-out"><span class="tr-k tr-work">Yushan work</span>Introduced to Audi · Nasdaq SPAC merger announced, not yet closed</div><div class="tr-y">Scouted 2015</div></li>
+<li class="tr-tile" data-w="1" data-k="ipo"><div class="tr-lw"><img class="tr-logo" src="assets/tr/gogoro.svg" alt="Gogoro" loading="lazy"></div><div class="tr-out"><span class="tr-k tr-ipo">Listed</span>Introduced to Audi · Nasdaq listing via SPAC · 2022</div><div class="tr-y">Scouted 2015</div></li>
+      <li class="tr-tile" data-k="acq"><div class="tr-lw"><img class="tr-logo" src="assets/tr/cylance.svg" alt="Cylance" loading="lazy"></div><div class="tr-out"><span class="tr-k tr-acq">Acquired</span>Acquired by BlackBerry · $1.4B</div><div class="tr-y">Scouted 2017</div></li>
+      <li class="tr-tile" data-k="fund"><div class="tr-lw"><img class="tr-logo" src="assets/tr/redwood-materials.png" alt="Redwood Materials" loading="lazy"></div><div class="tr-out"><span class="tr-k tr-fund">Funded</span>Valued at $6B+</div><div class="tr-y">Scouted 2017</div></li>
+      <li class="tr-tile" data-k="acq"><div class="tr-lw"><img class="tr-logo" src="assets/tr/deepmap.png" alt="DeepMap" loading="lazy"></div><div class="tr-out"><span class="tr-k tr-acq">Acquired</span>Acquired by NVIDIA</div><div class="tr-y">Scouted 2017</div></li>
+      <li class="tr-tile" data-k="acq"><div class="tr-lw"><img class="tr-logo" src="assets/tr/deepscale-logo.png" alt="DeepScale" loading="lazy"></div><div class="tr-out"><span class="tr-k tr-acq">Acquired</span>Acquired by Tesla</div><div class="tr-y">Scouted 2017</div></li>
+      <li class="tr-tile" data-k="acq"><div class="tr-lw"><img class="tr-logo" src="assets/tr/drive-ai.png" alt="Drive.ai" loading="lazy"></div><div class="tr-out"><span class="tr-k tr-acq">Acquired</span>Acquired by Apple</div><div class="tr-y">Scouted 2017</div></li>
+      <li class="tr-tile" data-s="semi" data-k="acq"><div class="tr-lw"><img class="tr-logo" src="assets/tr/akonia-holographics.png" alt="Akonia Holographics" loading="lazy"></div><div class="tr-out"><span class="tr-k tr-acq">Acquired</span>Acquired by Apple</div><div class="tr-y">Scouted 2017</div></li>
+      <li class="tr-tile" data-k="acq"><div class="tr-lw has-name"><img class="tr-logo" src="assets/tr/semantic-machines.png" alt="Semantic Machines" loading="lazy"><span class="tr-name">Semantic Machines</span></div><div class="tr-out"><span class="tr-k tr-acq">Acquired</span>Acquired by Microsoft</div><div class="tr-y">Scouted 2017</div></li>
+      <li class="tr-tile" data-k="acq"><div class="tr-lw has-name"><img class="tr-logo" src="assets/tr/kitt-ai.png" alt="Kitt.AI" loading="lazy"><span class="tr-name">Kitt.AI</span></div><div class="tr-out"><span class="tr-k tr-acq">Acquired</span>Acquired by Baidu</div><div class="tr-y">Scouted 2017</div></li>
+      <li class="tr-tile" data-k="acq"><div class="tr-lw has-name"><img class="tr-logo" src="assets/tr/affectiva.png" alt="Affectiva" loading="lazy"><span class="tr-name">Affectiva</span></div><div class="tr-out"><span class="tr-k tr-acq">Acquired</span>Acquired by Smart Eye</div><div class="tr-y">Scouted 2017</div></li>
+      <li class="tr-tile" data-k="acq"><div class="tr-lw has-name"><img class="tr-logo" src="assets/tr/blackmore-sensors.png" alt="Blackmore Sensors" loading="lazy"><span class="tr-name">Blackmore Sensors</span></div><div class="tr-out"><span class="tr-k tr-acq">Acquired</span>Acquired by Aurora</div><div class="tr-y">Scouted 2017</div></li>
+      <li class="tr-tile" data-k="acq"><div class="tr-lw"><img class="tr-logo" src="assets/tr/vicarious.svg" alt="Vicarious" loading="lazy"></div><div class="tr-out"><span class="tr-k tr-acq">Acquired</span>Acquired by Alphabet (Intrinsic)</div><div class="tr-y">Scouted 2017</div></li>
+      <li class="tr-tile" data-k="acq"><div class="tr-lw"><img class="tr-logo" src="assets/tr/metromile.png" alt="Metromile" loading="lazy"></div><div class="tr-out"><span class="tr-k tr-acq">Acquired</span>Nasdaq listing, then acquired by Lemonade</div><div class="tr-y">Scouted 2017</div></li>
+      <li class="tr-tile" data-k="ipo"><div class="tr-lw"><img class="tr-logo" src="assets/tr/solid-power-logo.png" alt="Solid Power" loading="lazy"></div><div class="tr-out"><span class="tr-k tr-ipo">Listed</span>Nasdaq listing · 2021</div><div class="tr-y">Scouted 2017</div></li>
+      <li class="tr-tile" data-s="semi" data-k="ipo"><div class="tr-lw"><img class="tr-logo tr-dark" src="assets/tr/playnitride.svg" alt="PlayNitride" loading="lazy"></div><div class="tr-out"><span class="tr-k tr-ipo">Listed</span>Listed in Taiwan (TWSE) · 2022</div><div class="tr-y">Scouted 2019</div></li>
+      <li class="tr-tile" data-k="ipo"><div class="tr-lw has-name"><img class="tr-logo" src="assets/tr/deep-glint.svg" alt="Deep Glint" loading="lazy"><span class="tr-name">Deep Glint</span></div><div class="tr-out"><span class="tr-k tr-ipo">Listed</span>Listed on Shanghai STAR Market · 2022</div><div class="tr-y">Scouted 2015</div></li>
+      <li class="tr-tile" data-k="ipo"><div class="tr-lw"><img class="tr-logo tr-dark" src="assets/tr/aispeech.png" alt="AISpeech" loading="lazy"></div><div class="tr-out"><span class="tr-k tr-ipo">Listed</span>Shanghai STAR Market IPO · 2026</div><div class="tr-y">Scouted 2015</div></li>
+      <li class="tr-tile" data-k="acq"><div class="tr-lw"><img class="tr-logo tr-dark" src="assets/tr/savari.png" alt="Savari" loading="lazy"></div><div class="tr-out"><span class="tr-k tr-acq">Acquired</span>Acquired by HARMAN (Samsung)</div><div class="tr-y">Scouted 2017</div></li>
+      <li class="tr-tile" data-k="fund"><div class="tr-lw"><img class="tr-logo" src="assets/tr/divergent.png" alt="Divergent" loading="lazy"></div><div class="tr-out"><span class="tr-k tr-fund">Funded</span>Valued at $2.3B</div><div class="tr-y">Scouted 2017</div></li>
+      <li class="tr-tile" data-k="fund"><div class="tr-lw"><img class="tr-logo" src="assets/tr/sparkcognition.png" alt="SparkCognition" loading="lazy"></div><div class="tr-out"><span class="tr-k tr-fund">Funded</span>$123M Series D, unicorn valuation</div><div class="tr-y">Scouted 2017</div></li>
+      <li class="tr-tile" data-s="semi" data-k="fund"><div class="tr-lw has-name"><span class="tr-mark" aria-hidden="true">K</span><span class="tr-name">Kneron</span></div><div class="tr-out"><span class="tr-k tr-fund">Funded</span>Reported ~$1B valuation</div><div class="tr-y">Scouted 2022</div></li>
+      <li class="tr-tile" data-k="fund"><div class="tr-lw has-name"><img class="tr-logo" src="assets/tr/twelve.png" alt="Twelve" loading="lazy"><span class="tr-name">Twelve</span></div><div class="tr-out"><span class="tr-k tr-fund">Funded</span>$645M raised</div><div class="tr-y">Scouted 2018</div></li>
+      <li class="tr-tile" data-k="fund"><div class="tr-lw has-name"><img class="tr-logo" src="assets/tr/bluepha.png" alt="BluePHA" loading="lazy"><span class="tr-name">BluePHA</span></div><div class="tr-out"><span class="tr-k tr-fund">Funded</span>~$235M Series B</div><div class="tr-y">Scouted 2015</div></li>
+      <li class="tr-tile" data-k="fund"><div class="tr-lw"><img class="tr-logo" src="assets/tr/echodyne.png" alt="Echodyne" loading="lazy"></div><div class="tr-out"><span class="tr-k tr-fund">Funded</span>$135M round, co-led by Bill Gates</div><div class="tr-y">Scouted 2017</div></li>
+      <li class="tr-tile" data-s="semi" data-k="fund"><div class="tr-lw"><img class="tr-logo" src="assets/tr/mythic-logo.webp" alt="Mythic" loading="lazy"></div><div class="tr-out"><span class="tr-k tr-fund">Funded</span>$125M round</div><div class="tr-y">Scouted 2017</div></li>
+      <li class="tr-tile" data-k="fund"><div class="tr-lw"><img class="tr-logo" src="assets/tr/autox-logo.jpg" alt="AutoX" loading="lazy"></div><div class="tr-out"><span class="tr-k tr-fund">Funded</span>$100M Series A</div><div class="tr-y">Scouted 2017</div></li>
+      <li class="tr-tile" data-k="fund"><div class="tr-lw"><img class="tr-logo" src="assets/tr/24m.png" alt="24M" loading="lazy"></div><div class="tr-out"><span class="tr-k tr-fund">Funded</span>$87M Series H</div><div class="tr-y">Scouted 2017</div></li>
+      <li class="tr-tile" data-k="fund"><div class="tr-lw has-name"><img class="tr-logo" src="assets/tr/intuition-robotics.png" alt="Intuition Robotics" loading="lazy"><span class="tr-name">Intuition Robotics</span></div><div class="tr-out"><span class="tr-k tr-fund">Funded</span>$83M raised</div><div class="tr-y">Scouted 2019</div></li>
+      <li class="tr-tile" data-k="fund"><div class="tr-lw"><img class="tr-logo" src="assets/tr/inrix.png" alt="INRIX" loading="lazy"></div><div class="tr-out"><span class="tr-k tr-fund">Funded</span>$70M from Morgan Stanley IM</div><div class="tr-y">Scouted 2017</div></li>
+      <li class="tr-tile" data-k="fund"><div class="tr-lw"><img class="tr-logo tr-dark" src="assets/tr/landing-ai.svg" alt="Landing AI" loading="lazy"></div><div class="tr-out"><span class="tr-k tr-fund">Funded</span>$57M Series A</div><div class="tr-y">Scouted 2019</div></li>
+      <li class="tr-tile" data-s="semi" data-k="fund"><div class="tr-lw"><img class="tr-logo tr-dark" src="assets/tr/light-field-lab.png" alt="Light Field Lab" loading="lazy"></div><div class="tr-out"><span class="tr-k tr-fund">Funded</span>$50M Series B</div><div class="tr-y">Scouted 2018</div></li>
+      <li class="tr-tile" data-k="fund"><div class="tr-lw"><img class="tr-logo" src="assets/tr/isee.svg" alt="ISEE" loading="lazy"></div><div class="tr-out"><span class="tr-k tr-fund">Funded</span>$40M Series B, Founders Fund</div><div class="tr-y">Scouted 2018</div></li>
+      <li class="tr-tile" data-k="fund"><div class="tr-lw has-name"><img class="tr-logo" src="assets/tr/addionics.png" alt="Addionics" loading="lazy"><span class="tr-name">Addionics</span></div><div class="tr-out"><span class="tr-k tr-fund">Funded</span>$39M, co-led by GM Ventures</div><div class="tr-y">Scouted 2019</div></li>
+      <li class="tr-tile" data-k="fund"><div class="tr-lw"><img class="tr-logo tr-dark" src="assets/tr/clearmotion.svg" alt="ClearMotion" loading="lazy"></div><div class="tr-out"><span class="tr-k tr-fund">Funded</span>$39M, led by NIO Capital</div><div class="tr-y">Scouted 2017</div></li>
+      <li class="tr-tile" data-k="fund"><div class="tr-lw has-name"><span class="tr-mark" aria-hidden="true">L9</span><span class="tr-name">Log 9 Materials</span></div><div class="tr-out"><span class="tr-k tr-fund">Funded</span>$40M round</div><div class="tr-y">Scouted 2019</div></li>
+      <li class="tr-tile" data-k="acq"><div class="tr-lw"><img class="tr-logo" src="assets/tr/fiix.svg" alt="Fiix" loading="lazy"></div><div class="tr-out"><span class="tr-k tr-acq">Acquired</span>Acquired by Rockwell Automation</div><div class="tr-y">Scouted 2017</div></li>
+      <li class="tr-tile" data-k="acq"><div class="tr-lw has-name"><img class="tr-logo" src="assets/tr/veniam.png" alt="Veniam" loading="lazy"><span class="tr-name">Veniam</span></div><div class="tr-out"><span class="tr-k tr-acq">Acquired</span>Acquired by Nexar</div><div class="tr-y">Scouted 2017</div></li>
+      <li class="tr-tile" data-k="fund"><div class="tr-lw"><img class="tr-logo tr-dark" src="assets/tr/phantom-ai.svg" alt="Phantom AI" loading="lazy"></div><div class="tr-out"><span class="tr-k tr-fund">Funded</span>$36.5M Series C</div><div class="tr-y">Scouted 2018</div></li>
+      <li class="tr-tile" data-k="fund"><div class="tr-lw"><img class="tr-logo tr-dark" src="assets/tr/tron-future.svg" alt="Tron Future" loading="lazy"></div><div class="tr-out"><span class="tr-k tr-fund">Funded</span>~$28M Series A</div><div class="tr-y">Scouted 2022</div></li>
+      <li class="tr-tile" data-s="semi" data-k="ipo"><div class="tr-lw has-name"><img class="tr-logo" src="assets/tr/otobrite.svg" alt="" loading="lazy"><span class="tr-name">oToBrite</span></div><div class="tr-out"><span class="tr-k tr-ipo">Listed</span>Taiwan TPEx emerging board · 2021</div><div class="tr-y">Scouted 2022</div></li>
+    </ul>
+    <button class="tr-more" type="button" onclick="document.querySelector('.tr-grid').classList.add('all');this.remove()">Show all 46</button>
+    <p class="tr-note">Scouted for client programmes between 2015 and 2022. Outcomes are public company events, each checked against a published source. We do not claim credit for them.</p>
+  </div>
+</section>
+
+<section id="domains" class="section-white" data-screen-label="Technology domains">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Domains</span>
+      <h2 class="title">Where we go deep.</h2>
+      <p class="lede">Four technology areas we know at the level where the cost and the risk actually sit &mdash; the process step, the component, the qualification gate. Not industry verticals.</p>
+    </div>
+    <div class="domain-grid">
+      <div class="domain">
+        <div class="domain-photo"><image-slot id="dom-semi" src="assets/dom-semiconductors.jpg" fit="cover" credit="Silicon wafer, thin-film iridescence · Wikimedia Commons · CC BY-SA 4.0" credit-href="https://commons.wikimedia.org/wiki/File:Multicrystalline_silicon_wafer_with_thin_film_iridescence.jpg" placeholder="Semiconductors — drop a GaN wafer, MicroLED die under microscope, or epitaxy cleanroom photo"></image-slot></div>
+        <span class="domain-n">01 &middot; Semiconductors &amp; displays</span>
+        <h3>Compound semiconductor supply chains</h3>
+        <p>Wafer to pixel &mdash; epitaxy, chip, transfer, backplane, driver &mdash; and which step decides whether a programme is affordable.</p>
+        <div class="tags"><span>GaN &amp; GaN-on-Si epitaxy</span><span>MicroLED &amp; mass transfer</span><span>Driver ICs &amp; AEC-grade ASICs</span><span>Backplanes: LTPS, passive matrix, &micro;CMOS</span><span>Quantum-dot colour conversion</span></div>
+      </div>
+      <div class="domain">
+        <div class="domain-photo"><image-slot id="dom-ai" src="assets/dom-robotics.jpg" fit="cover" credit="Industrial robot integration · Wikimedia Commons · CC BY-SA 4.0" credit-href="https://commons.wikimedia.org/wiki/File:Automatix_Kuka_robot_being_integrated.agr.jpg" placeholder="AI &amp; robotics — drop a robot arm with vision system, or a machine-vision inspection cell"></image-slot></div>
+        <span class="domain-n">02 &middot; AI &amp; robotics</span>
+        <h3>Machine intelligence in moving machines</h3>
+        <p>We screened Japan's AI and robotics ecosystem for ABB Robotics &mdash; edge inference silicon, perception, reinforcement learning for motion &mdash; and wrote a technical dossier on every company that survived.</p>
+        <div class="tags"><span>Edge inference silicon</span><span>Perception &amp; sensor fusion</span><span>Reinforcement learning for motion</span><span>Machine vision &amp; 3D metrology</span><span>Cloud robotics &amp; fleet tooling</span></div>
+      </div>
+      <div class="domain">
+        <div class="domain-photo"><image-slot id="dom-optics" src="assets/dom-optics.jpg" fit="cover" credit="Laser optics bench · Idaho National Laboratory · CC BY 2.0" credit-href="https://commons.wikimedia.org/wiki/File:Laser_Optics_-_Idaho_National_Laboratory.jpg" placeholder="Optics &amp; sensing — drop a diffractive optic, lens array, or HUD light-engine photo"></image-slot></div>
+        <span class="domain-n">03 &middot; Optics, photonics &amp; sensing</span>
+        <h3>Light engines and hard-environment sensing</h3>
+        <p>Microoptics, diffractive and holographic elements, and the light engines behind head-up displays &mdash; plus sensing that survives an industrial environment. We took ZEISS Microoptics through automotive series-production readiness.</p>
+        <div class="tags"><span>Diffractive &amp; holographic optics</span><span>HUD and panoramic-HUD light engines</span><span>Radar &amp; lidar</span><span>High-temperature industrial sensing</span><span>Silicon photonics</span></div>
+      </div>
+      <div class="domain">
+        <div class="domain-photo"><image-slot id="dom-materials" src="assets/dom-materials.jpg" fit="cover" credit="Additive manufacturing · Wikimedia Commons · public domain" credit-href="https://commons.wikimedia.org/wiki/File:Building_the_future_with_innovative_manufacturing_(7335470).jpg" placeholder="Materials — drop a 3D-printed auxetic lattice or powder-bed-fusion part photo"></image-slot></div>
+        <span class="domain-n">04 &middot; Advanced materials &amp; manufacturing</span>
+        <h3>Materials that do something, and the base that builds them</h3>
+        <p>Smart materials, additive manufacturing, and the suppliers who can make them at price. We ran Audi's 4D printing project from a bare research field to four costed concepts on a gated investment path.</p>
+        <div class="tags"><span>Additive &amp; 4D printing</span><span>Auxetic structures &amp; metamaterials</span><span>Shape-memory polymers &amp; textiles</span><span>Advanced &amp; carbon materials</span><span>Interior surfaces &amp; shy tech</span></div>
+      </div>
+    </div>
+    <p class="footnote">These are named domains, not a menu. When a question falls outside them we say so, and point you to someone better placed.</p>
+  </div>
+</section>
+
+<section id="method" data-screen-label="How we work">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">How we work</span>
+      <h2 class="title">We run the work, not just the introductions.</h2>
+      <p class="lede">First we agree on the decision you need to make. Then we research the options, speak with the relevant suppliers and experts, and turn the findings into a practical next step. Our reports separate confirmed facts, estimates and supplier claims.</p>
+    </div>
+    <div class="principles">
+      <div class="principle">
+        <span class="prov">&#10003; VERIFIED &nbsp;&middot;&nbsp; &#9670; ESTIMATE &nbsp;&middot;&nbsp; SUPPLIER-STATED</span>
+        <h3>Every figure carries its provenance.</h3>
+        <p>Every chart is badged on its face: verified against a primary source, our own triangulation, or a vendor's claim recorded but unconfirmed. Where no honest figure exists we show a placeholder and say so.</p>
+      </div>
+      <div class="principle">
+        <h3>Primary research, on the record.</h3>
+        <p>Named expert interviews, supplier calls and trade-floor intelligence &mdash; a principal display engineer answering six written questions, a driver-IC house telling us the architecture everyone assumes is uneconomic at automotive screen size. Not a literature review with a logo on it.</p>
+      </div>
+      <div class="principle">
+        <h3>Models you can edit.</h3>
+        <p>Partner scorecards ship as working spreadsheets: weighted criteria, editable weights, ranking re-sorts when you change them. You get the model and the evidence tab behind every score, not just our conclusion.</p>
+      </div>
+      <div class="principle">
+        <h3>A range when the answer is a range.</h3>
+        <p>The biggest uncertainty in a business case is shown as a band, not a number. On one recent question the analyst view and the leading supplier's view were twofold apart. We published both, and named which decisions were safe inside either.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="speaking" data-screen-label="Speaking & events">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Speaking &amp; thought leadership</span>
+      <h2 class="title">Where we speak.</h2>
+      <p class="lede">Keynotes, moderation and judging at GMIC, GSMA Open Days, Mobile World Congress and APEC summits.</p>
+    </div>
+    <div class="talks" id="talks"><div class="talk"><div class="talk-year">2026</div><div class="talk-main"><h4>Tech Scouting in the Age of AI Agents</h4><div class="talk-host">Startup Island TAIWAN — Silicon Valley Hub · with Deeli AI</div></div><span class="talk-role">Panel</span></div>
+      <div class="talk"><div class="talk-year">2026</div><div class="talk-main"><h4>French Tech Taiwan Fireside Chat</h4><div class="talk-host">Business France × InFocus · Taipei</div></div><span class="talk-role">Fireside</span></div>
+      <div class="talk"><div class="talk-year">2025</div><div class="talk-main"><h4>Taiwan Landing &amp; Launch</h4><div class="talk-host">Taipei Computer Association (TCA)</div></div><span class="talk-role">Keynote</span></div>
+      <div class="talk"><div class="talk-year">2025</div><div class="talk-main"><h4>CES Global Accelerator Bootcamp</h4><div class="talk-host">Taiwan Tech Arena (TTA) · Taipei</div></div><span class="talk-role">Keynote</span></div>
+      <div class="talk"><div class="talk-year">2025</div><div class="talk-main"><h4>DATE Summit — “From Connection to Collaboration”</h4><div class="talk-host">Business Today · Taipei</div></div><span class="talk-role">Speaker</span></div>
+      <div class="talk"><div class="talk-year">2025</div><div class="talk-main"><h4>Canada–Taiwan CEO Forum &amp; Roundtable</h4><div class="talk-host">Canadian Trade Office · Taipei</div></div><span class="talk-role">Speaker</span></div>
+      <div class="talk"><div class="talk-year">2024</div><div class="talk-main"><h4>Mobileheroes Global Award Ceremony</h4><div class="talk-host">ITRI · Taipei</div></div><span class="talk-role">Fireside</span></div>
+      <div class="talk"><div class="talk-year">2024</div><div class="talk-main"><h4>IC Taiwan Forum @ COMPUTEX InnoVEX</h4><div class="talk-host">Taiwan Tech Arena · Taipei</div></div><span class="talk-role">Moderator</span></div>
+    </div>
+    <p class="footnote">Twenty-seven speaking engagements on record since 2014 &mdash; full list on request.</p>
+    <div class="speaking-visual"><img src="assets/gmic-bangalore-2014.png" alt="GMIC Bangalore 2014 speaker lineup featuring Volker Heistermann, Managing Director of Yushan Ventures"><span class="sv-cap">Global Mobile Internet Conference · Bangalore 2014 — featured speaker alongside InMobi, Kae Capital, Nazara &amp; True Global Ventures</span></div>
+    <div class="sv-gallery">
+      <figure><img src="assets/roadshow-workshop.jpg" alt="Yushan Ventures corporate innovation roadshow — a full room of executives during a How to find deals session"><figcaption>Corporate innovation roadshow — “How to find deals?” · a full house of executives</figcaption></figure>
+      <figure class="svf-contain"><img src="assets/startup-thailand-2016.jpg" alt="Startup Thailand 2016 workshop flyer — Integrating Cutting-Edge Startups and Technologies, organized by Yushan Ventures"><figcaption>Startup Thailand 2016 · Queen Sirikit Center, Bangkok — workshop hosted by Yushan</figcaption></figure>
+    </div>
+    <div class="clip-label" style="margin:34px 0 14px">Also on stage and on the jury</div>
+    <div class="stage-chips">
+      <span>Obama's Global Entrepreneurship Summit</span><span>Startup Weekend</span><span>MobileMonday Taipei</span><span>Audi Innovation Award</span>
+    </div>
+  </div>
+</section>
+
+<section id="story" class="section-white" data-screen-label="The arc">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">The story</span>
+      <h2 class="title">How we got here.</h2>
+      <p class="lede">Yushan built ecosystems, scouted technology for the world's largest industrial companies, advised venture funds, founded an accelerator — and the co-founder is back at the helm.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-year">2011</div>
+        <h3>Founded in Taipei — and lit the spark</h3>
+        <p>Yushan Ventures established to bridge global innovation and Asia's ecosystems. Introduced Startup Weekend to Taiwan and ran the MobileMonday Taipei chapter. In these early years Yushan also made a handful of direct angel investments of its own capital into Taiwanese startups — most since wound down; Lucent Sky, a web-security company, remains.</p>
+        <div class="logo-row"><img src="assets/startup-weekend-logo.png" alt="Startup Weekend" onerror="logoFail(this)"><span class="lw">MobileMonday Taipei</span></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2012–2018</div>
+        <h3>Co-built the APEC O2O Accelerator</h3>
+        <p>Conceived and co-built the APEC O2O accelerator with Taiwan's government — running startup programs around the world, from Nanjing to Lima.</p>
+        <div class="logo-row"><img src="assets/apec-logo.jpg" alt="APEC" onerror="logoFail(this)"></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2015</div>
+        <h3>Volkswagen Group, Audi &amp; Coca-Cola</h3>
+        <p>Became technology scouting partner to the Volkswagen Group and Audi — and introduced ProLogium, the Taiwanese solid-state lithium-ceramic battery maker, to Audi. Ran a China scouting engagement for Coca-Cola; toured 10 cities with GSMA on "The Rise of Asia's Innovation Machines".</p>
+        <div class="logo-row"><img src="assets/vw-logo.svg" alt="Volkswagen Group" onerror="logoFail(this)"><img src="assets/Audi_logo.png" alt="Audi" onerror="logoFail(this)"><img src="assets/cocacola-logo.svg" alt="Coca-Cola" onerror="logoFail(this)"><img src="assets/gsma-logo.svg" alt="GSMA" onerror="logoFail(this)"></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2015–2016</div>
+        <h3>VC partner to Malaysia's Smart Investment Facilitation</h3>
+        <p>Appointed VC partner to the Smart Investment Facilitation programme, run with MDEC and Cradle Fund. Opened with an Investor Readiness Workshop in Kuala Lumpur for twenty Malaysian startups, then coached the five with the strongest fundraising potential through to term sheets.</p>
+        <div class="logo-row"><img src="assets/mdec-logo.png" alt="MDEC" onerror="logoFail(this)"><span class="lw">Cradle Fund</span></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2018–2020</div>
+        <h3>Venture partner &amp; ABB / Siam Cement scouting</h3>
+        <p>Venture partner to HeidelbergCement's Foundamental fund; scouted vision tech in Japan for ABB's YuMi robot and high-temperature sensors for Siam Cement. Founded Mosaic Venture Lab in 2019, originally powered by Audi AG.</p>
+        <div class="logo-row"><img src="assets/foundamental-wordmark.png" alt="Foundamental" onerror="logoFail(this)"><img src="assets/heidelberg-logo.webp" alt="HeidelbergCement" onerror="logoFail(this)"><img src="assets/ABB_logo.png" alt="ABB" onerror="logoFail(this)"><img src="assets/scg-logo.webp" alt="Siam Cement Group" onerror="logoFail(this)"><img src="assets/mosaic-logo.png" alt="Mosaic Venture Lab" onerror="logoFail(this)"><img src="assets/moea-logo.png" alt="Ministry of Economic Affairs, Taiwan" onerror="logoFail(this)"></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2026</div>
+        <h3>Yushan rebooted</h3>
+        <p>With Mosaic running independently, the co-founder returns to Yushan full-time — scouting, investment advisory, and startup growth under one roof again.</p>
+      </div>
+    </div>
+    <div class="btns"><a href="case-studies.html" class="btn btn-outline-green">Full track record</a></div>
+  </div>
+</section>
+
+<section id="news" class="section-white" data-screen-label="News & press">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">News &amp; press</span>
+      <h2 class="title">Selected press.</h2>
+      <p class="lede">Cover story in Taiwan's trade authority magazine, received at the Presidential Office, and on the record in the Wall Street Journal and TechCrunch.</p>
+    </div>
+    <div class="clip-label">Recent coverage</div>
+    <div class="news-grid recent">
+      <a class="news-card" href="assets/press-taitra-a.jpg" target="_blank" rel="noopener"><div class="news-meta"><span class="news-date">Feb 2024</span><span class="news-src">經貿透視 Trade Insight · TAITRA</span></div><h3>Cover story: Taiwanese startups open a new chapter with Europe's majors</h3><p>A four-page interview in the trade authority's flagship magazine (No. 637) on brokering the PlayNitride × Continental MicroLED cockpit debut at CES.</p><span class="news-arrow">Read the feature ↗</span></a>
+      <a class="news-card" href="assets/press-lai-handshake.jpg" target="_blank" rel="noopener"><div class="news-meta"><span class="news-date">Jul 2024</span><span class="news-src">Presidential Office, Taipei</span></div><h3>Received by President Lai Ching-te</h3><p>Part of an international technology and investment delegation welcomed at the Presidential Office.</p><span class="news-arrow">View photo ↗</span></a>
+      <a class="news-card" href="https://www.linkedin.com/posts/volkerheistermann_mobilityinnovation-taiwanstartups-corporatepartnerships-activity-7376145240409198592-2vwx" target="_blank" rel="noopener"><div class="news-meta"><span class="news-date">Oct 2025</span><span class="news-src">European Chamber of Commerce Taiwan</span></div><h3>How European mobility leaders partner with Taiwanese startups</h3><p>Panel at the Regent Taipei with the Group CIO of Volkswagen Group Taiwan and the GM of automotive OEM sales at Robert Bosch Taiwan.</p><span class="news-arrow">Event ↗</span></a>
+      <a class="news-card" href="assets/press-taitra-c.jpg" target="_blank" rel="noopener"><div class="news-meta"><span class="news-date">2024</span><span class="news-src">工商時報 Commercial Times</span></div><h3>A top-three global auto-parts supplier lands in Taiwan</h3><p>On Continental building a next-generation supply chain in Taiwan through a venture-lab alliance.</p><span class="news-arrow">Read ↗</span></a>
+    </div>
+    <div class="press-photos">
+      <div class="case-photo"><img src="assets/press-lai-handshake.jpg" alt="Volker Heistermann shaking hands with President Lai Ching-te at the Presidential Office, Taipei"><span class="case-cap">With President Lai Ching-te · Presidential Office, Taipei · 2024</span></div>
+      <div class="case-photo"><img src="assets/press-lai-group.jpg" alt="Delegation group photo with President Lai Ching-te at the Presidential Office, Taipei"><span class="case-cap">Delegation reception · Presidential Office, Taipei · 2024</span></div>
+    </div>
+    <div class="clip-label" style="margin-top:38px">Selected clippings</div>
+    <div class="clip-gallery five">
+      <a class="clip" href="assets/press-taitra-cover.jpg" target="_blank" rel="noopener"><img src="assets/press-taitra-cover.jpg" alt="經貿透視 Trade Insight No.637 cover, February 2024"><span class="clip-cap"><span class="clip-title">“歐洲引領轉型浪潮” · cover</span><span class="clip-meta">經貿透視 Trade Insight · TAITRA · 2024</span></span></a>
+      <a class="clip" href="assets/press-taitra-a.jpg" target="_blank" rel="noopener"><img src="assets/press-taitra-a.jpg" alt="Trade Insight cover story page 78 — Taiwanese startups and Europe's majors"><span class="clip-cap"><span class="clip-title">“攜手歐洲大廠 臺灣新創開新局”</span><span class="clip-meta">經貿透視 · 封面故事 · 2024</span></span></a>
+      <a class="clip" href="assets/press-taitra-b.jpg" target="_blank" rel="noopener"><img src="assets/press-taitra-b.jpg" alt="Trade Insight cover story page 79 — interview portrait"><span class="clip-cap"><span class="clip-title">“有雷度才有機會呀！”</span><span class="clip-meta">經貿透視 · interview · 2024</span></span></a>
+      <a class="clip" href="assets/press-biznext.jpg" target="_blank" rel="noopener"><img src="assets/press-biznext.jpg" alt="Business Next 數位時代 — Startup Labs feature"><span class="clip-cap"><span class="clip-title">“Startup Labs · 串聯全球創意”</span><span class="clip-meta">數位時代 Business Next · 2013</span></span></a>
+      <a class="clip" href="assets/press-stuttgarter-2014.jpg" target="_blank" rel="noopener"><img src="assets/press-stuttgarter-2014.jpg" alt="Stuttgarter Zeitung 2014 — Schwäbische Engel suchen Bodenhaftung"><span class="clip-cap"><span class="clip-title">“Schwäbische Engel suchen Bodenhaftung”</span><span class="clip-meta">Stuttgarter Zeitung · 2014</span></span></a>
+    </div>
+    <p class="footnote center">Earlier coverage in the Wall Street Journal, TechCrunch, The Next Web, e27, AmCham Taiwan and INSIDE; recent podcast appearances on Startup Island TAIWAN, Startup DNA and Business Next.</p>
+  </div>
+</section>
+
+<section class="section-tint" data-screen-label="Mosaic Venture Lab">
+  <div class="wrap">
+    <div class="mosaic-band">
+      <div class="logo-tile"><img src="assets/mosaic-logo.png" alt="Mosaic Venture Lab"></div>
+      <div>
+        <span class="eyebrow">Our spin-off</span>
+        <h2 class="title">We founded Mosaic Venture Lab.</h2>
+        <p class="lede" style="margin-bottom:8px">Created in 2019 as Yushan's deep-tech accelerator and hands-on VC in Taipei — originally powered by Audi AG — Mosaic Venture Lab grew into an integrated startup-support ecosystem with 20+ professionals. Today it operates independently, with a focus on healthcare and biotech.</p>
+        <div class="btns"><a href="https://www.mvl.biz/" target="_blank" rel="noopener" class="btn btn-outline-green">Visit Mosaic Venture Lab</a></div>
+      </div>
+    </div>
+    <div class="case-photo" style="margin:34px 0 0"><img src="assets/audi-hackathon-2023.jpg" alt="Audi Innovation Award 2023 Hackathon"><span class="case-cap">Audi Innovation Award 2023 Hackathon · “Women Driving the Future of Mobility” — powered by Audi &amp; Mosaic Venture Lab, Taipei</span></div>
+  </div>
+</section>
+
+<section id="team" class="section-white" data-screen-label="Team">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Team</span>
+      <h2 class="title">Who we are.</h2>
+      <h3>Led by Volker Heistermann.</h3>
+      <p class="lede">Volker co-founded Yushan Ventures in Taiwan in 2011. He runs the business and works with our research team and specialist advisors on each engagement.</p>
+      <p class="lede">Eight people across the USA, Taiwan, Japan, Singapore, Malaysia and Germany: automotive engineers, semiconductor and display researchers, and venture investors.</p>
+    </div>
+    <div style="margin-top:8px"><span class="eyebrow" style="margin-bottom:0">Core team</span></div>
+    <div class="team-grid" style="grid-template-columns:1fr;max-width:680px;margin-top:14px">
+      <div class="team-card">
+        <image-slot id="photo-vh" src="assets/VH.jpeg" shape="circle" style="width:110px;height:110px" placeholder="VH photo"></image-slot>
+        <div>
+          <h3 style="margin-bottom:2px">Volker Heistermann</h3>
+          <div class="team-role">Co-founder &amp; Managing Director · San Francisco</div>
+          <p>Co-founded Yushan in Taipei in 2011 after 15 years in Silicon Valley — Google, AT&amp;T, and investment bank Rutberg &amp; Co. Former venture partner to the Trans Pacific Technology Fund and Foundamental; founded Mosaic Venture Lab; judge at Obama's Global Entrepreneurship Summit.</p>
+          <div class="team-links">
+            <a href="https://www.linkedin.com/in/volkerheistermann/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="mailto:vh@yushanventures.com">vh@yushanventures.com</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="team-mini-grid">
+      <div class="team-mini">
+        <image-slot id="photo-kh" src="assets/kyle-hu.jpg" shape="circle" placeholder="Photo"></image-slot>
+        <h3>Kyle Hu</h3>
+        <div class="team-role">Manager, Corporate Innovation and Partnerships · Taiwan</div>
+        <p>Supports Yushan's supply-chain consulting with research, business development and investment work in Taiwan.</p>
+        <div class="team-links"><a href="https://www.linkedin.com/in/kyle-hu-874456227/" target="_blank" rel="noopener">LinkedIn</a></div>
+      </div>
+      <div class="team-mini">
+        <image-slot id="photo-ko" src="assets/kazumi-otani.jpg" shape="circle" placeholder="Photo"></image-slot>
+        <h3>Kazumi Otani</h3>
+        <div class="team-role">Business Development Director · Japan</div>
+        <p>Leads Yushan business development in Japan. A cross-border startup mentor and go-to-market specialist in Asia's deep tech sector, focused on the Japan market.</p>
+        <div class="team-links"><a href="https://www.linkedin.com/in/kzmotn" target="_blank" rel="noopener">LinkedIn</a></div>
+      </div>
+      <div class="team-mini">
+        <image-slot id="photo-hl" src="assets/haley-lin.jpg" shape="circle" placeholder="Photo"></image-slot>
+        <h3>Haley Lin</h3>
+        <div class="team-role">Research Associate · Singapore</div>
+        <p>Supports Yushan's technology scouting and market-research engagements from Singapore, covering deep-tech companies and value chains across Southeast Asia.</p>
+      </div>
+    </div>
+    <div style="margin-top:48px"><span class="eyebrow" style="margin-bottom:0">Partners &amp; advisors</span></div>
+    <div class="team-mini-grid">
+      <div class="team-mini">
+        <image-slot id="photo-bb" src="assets/bruce-bateman.jpg" shape="circle" placeholder="Photo"></image-slot>
+        <h3>Bruce Bateman</h3>
+        <div class="team-role">Partner · Semiconductor Research Lead · Taiwan</div>
+        <p>A serial entrepreneur and IoT specialist who has spent his career in technology companies including Dell and PictureTel, Bruce leads Yushan's semiconductor research and scouting with decades of cross-border operating experience across Asia's technology and manufacturing sectors.</p>
+        <div class="team-links"><a href="https://www.linkedin.com/in/brucewbateman/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.brucebateman.com/" target="_blank" rel="noopener">Website</a></div>
+      </div>
+      <div class="team-mini">
+        <image-slot id="photo-vk" src="data:image/jpeg;base64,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" shape="circle" placeholder="Photo"></image-slot>
+        <h3>Dr.-Ing. Volker Kaese</h3>
+        <div class="team-role">Independent Consultant · Germany</div>
+        <p>Automotive engineering leader with deep OEM experience. Works with Yushan on technology research, supplier programs, and innovation consulting for European automotive clients.</p>
+        <div class="team-links"><a href="https://www.linkedin.com/in/volkerkaese/" target="_blank" rel="noopener">LinkedIn</a></div>
+      </div>
+      <div class="team-mini">
+        <image-slot id="photo-ken" src="assets/ken-huang.jpg" shape="circle" placeholder="Photo"></image-slot>
+        <h3>Ken Huang</h3>
+        <div class="team-role">Venture Partner · Malaysia</div>
+        <p>A venture capital investor based in Malaysia, Ken backs and scouts early-stage deep-tech founders and connects Yushan's portfolio and clients to capital and partners across Southeast Asia.</p>
+        <div class="team-links"><a href="https://www.linkedin.com/in/ken-huang-12638166/" target="_blank" rel="noopener">LinkedIn</a></div>
+      </div>
+      <div class="team-mini">
+        <image-slot id="photo-me" src="assets/melanie-edwards.jpg" shape="circle" placeholder="Photo"></image-slot>
+        <h3>Melanie Edwards</h3>
+        <div class="team-role">Advisor · Stanford University · USA</div>
+        <p>Brings Stanford research and Silicon Valley networks to Yushan's strategy and market-research engagements.</p>
+        <div class="team-links"><a href="https://www.linkedin.com/in/melanie--edwards" target="_blank" rel="noopener">LinkedIn</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg class="ridge" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 L0 60 L160 34 L300 52 L480 20 L640 46 L800 12 L960 42 L1120 26 L1280 50 L1440 32 L1440 70 Z" fill="#0b3318"></path></svg>
+<section id="contact" class="section-green on-green" style="padding-top:56px" data-screen-label="Contact CTA">
+  <div class="wrap" style="text-align:center;max-width:760px">
+    <span class="eyebrow" style="justify-content:center">Contact</span>
+    <h2 class="title">What do you need to build or decide?</h2>
+    <p class="lede" style="margin:0 auto">Tell us about the product, the supplier problem or the decision ahead. We will start with a conversation about where we can help.</p>
+    <div class="btns" style="justify-content:center">
+      <a href="mailto:vh@yushanventures.com" class="btn btn-white">Talk to Volker</a>
+      <a href="tel:+14152856800" class="btn btn-outline">+1-415-285-6800</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo"><img src="assets/yushan-logo.png" alt="Yushan Ventures"></div>
+        <p>Taiwan supply chain and build for hardware and physical-AI teams, technology strategy and scouting for corporates, and venture and investment advisory across Asia, Europe and the Americas.</p>
+      </div>
+      <div>
+        <h3>San Francisco Office</h3>
+        <p>San Francisco, California<br>United States<br><a href="tel:+14152856800">+1-415-285-6800</a></p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <p><a href="services.html">Services</a><br><a href="taiwan-supply-chain.html">Taiwan Supply Chain</a><br><a href="case-studies.html">Case Studies</a><br><a href="jobs.html">Jobs</a><br><a href="https://www.mvl.biz/" target="_blank" rel="noopener">Mosaic Venture Lab</a><br><a href="https://www.linkedin.com/company/yushan-ventures-inc/" target="_blank" rel="noopener">LinkedIn</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Yushan Ventures, Inc. All rights reserved.</span>
+      <span>Taiwan · USA · Japan · Germany · Southeast Asia</span>
+      <a href="#top" class="to-top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="yushan-map.js?v=260923b"></script>
+  
+<script src="linkedin-qr.js"></script>
+
+<script src="yushan-hero.js?v=260923b"></script>
+<script>document.querySelectorAll('.tr-chips button').forEach(function(b){b.addEventListener('click',function(){var f=b.dataset.f;document.querySelectorAll('.tr-chips button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('.tr-tile').forEach(function(t){t.hidden=!(f==='all'||t.dataset.k===f||(f==='semi'&&t.dataset.s==='semi')||(f==='work'&&t.dataset.w==='1'))});if(f!=='all'){document.querySelector('.tr-grid').classList.add('all');var m=document.querySelector('.tr-more');if(m)m.remove();}});});</script>
+<script>
+(function(){var t=document.getElementById('talks'),b=document.getElementById('talks-toggle');if(t&&b)b.addEventListener('click',function(){var col=t.classList.toggle('collapsed');b.textContent=col?'Show all 27 engagements':'Show fewer';});})();
+(function(){var rail=document.querySelector('.anchor-rail');if(!rail)return;var links=[].slice.call(rail.querySelectorAll('a'));var tg=links.map(function(a){return document.querySelector(a.getAttribute('href'));});function upd(){var y=window.scrollY+170,cur=-1;tg.forEach(function(t,i){if(t&&t.getBoundingClientRect().top+window.scrollY<=y)cur=i;});links.forEach(function(a,i){a.classList.toggle('here',i===cur);});}window.addEventListener('scroll',upd,{passive:true});upd();})();
+</script>
+</body>
+</html>

@@ -56,7 +56,7 @@
   </div>
 </nav>
 
-<div class="anchor-rail"><div class="anchor-rail-inner"><a href="#supply">Supply chain</a><a href="#foundry">Foundry access</a><a href="#practices">What we do</a><a href="#clients">Clients</a><a href="#footprint">Footprint</a><a href="#now">Now</a><a href="#work">Work</a><a href="#track">Track record</a><a href="#domains">Domains</a><a href="#method">How we work</a><a href="#speaking">Speaking</a><a href="#story">Story</a><a href="#news">Press</a><a href="#team">Team</a></div></div>
+<div class="anchor-rail"><div class="anchor-rail-inner"><div class="rg"><button type="button" class="rg-btn" aria-expanded="false">What we do</button><div class="rg-menu"><a href="#supply">Supply chain</a><a href="#foundry">Foundry access</a><a href="#practices">Practices</a><a href="#domains">Domains</a><a href="#method">How we work</a></div></div><div class="rg"><button type="button" class="rg-btn" aria-expanded="false">Our work</button><div class="rg-menu"><a href="#clients">Clients</a><a href="#footprint">Footprint</a><a href="#now">Now</a><a href="#work">Case studies</a><a href="#track">Track record</a></div></div><div class="rg"><button type="button" class="rg-btn" aria-expanded="false">About us</button><div class="rg-menu"><a href="#speaking">Speaking</a><a href="#story">Story</a><a href="#news">Press</a><a href="#team">Team</a></div></div></div></div>
 
 <header class="hero hx" data-screen-label="Hero">
   <svg class="hx-map" id="hx-map" aria-hidden="true"></svg>
@@ -721,7 +721,8 @@
 <script>document.querySelectorAll('.tr-chips button').forEach(function(b){b.addEventListener('click',function(){var f=b.dataset.f;document.querySelectorAll('.tr-chips button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('.tr-tile').forEach(function(t){t.hidden=!(f==='all'||t.dataset.k===f||(f==='semi'&&t.dataset.s==='semi')||(f==='work'&&t.dataset.w==='1'))});if(f!=='all'){document.querySelector('.tr-grid').classList.add('all');var m=document.querySelector('.tr-more');if(m)m.remove();}});});</script>
 <script>
 (function(){var t=document.getElementById('talks'),b=document.getElementById('talks-toggle');if(t&&b)b.addEventListener('click',function(){var col=t.classList.toggle('collapsed');b.textContent=col?'Show all 27 engagements':'Show fewer';});})();
-(function(){var rail=document.querySelector('.anchor-rail');if(!rail)return;var links=[].slice.call(rail.querySelectorAll('a'));var tg=links.map(function(a){return document.querySelector(a.getAttribute('href'));});function upd(){var y=window.scrollY+170,cur=-1;tg.forEach(function(t,i){if(t&&t.getBoundingClientRect().top+window.scrollY<=y)cur=i;});links.forEach(function(a,i){a.classList.toggle('here',i===cur);});}window.addEventListener('scroll',upd,{passive:true});upd();})();
+(function(){var rail=document.querySelector('.anchor-rail');if(!rail)return;var links=[].slice.call(rail.querySelectorAll('a'));var groups=[].slice.call(rail.querySelectorAll('.rg'));function upd(){var best=null,top=-Infinity;links.forEach(function(a){var t=document.querySelector(a.getAttribute('href'));if(!t)return;var r=t.getBoundingClientRect().top;if(r<=170&&r>top){top=r;best=a;}});links.forEach(function(a){a.classList.toggle('here',a===best);});groups.forEach(function(g){g.classList.toggle('here',!!best&&g.contains(best));});}window.addEventListener('scroll',upd,{passive:true});upd();})();
 </script>
+<script src="site-fx.js?v=261226"></script>
 </body>
 </html>
